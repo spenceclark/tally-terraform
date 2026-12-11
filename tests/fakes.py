@@ -142,9 +142,10 @@ class FakeSessions:
 
     def get(self, session_id: str) -> FakeSession:
         if session_id not in self.by_id:
+            # Like the real API (seen in Phase 0): an unknown session ID is a 400, not a 404.
             request = httpx2.Request("GET", f"https://api.anthropic.com/v1/sessions/{session_id}")
-            raise anthropic.NotFoundError(
-                "not found", response=httpx2.Response(404, request=request), body=None
+            raise anthropic.BadRequestError(
+                "invalid session id", response=httpx2.Response(400, request=request), body=None
             )
         return self.by_id[session_id]
 

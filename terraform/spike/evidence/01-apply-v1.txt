@@ -1,0 +1,445 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # anthropic_beta_agent.tally will be created
+  + resource "anthropic_beta_agent" "tally" {
+      + archived_at         = (known after apply)
+      + created_at          = (known after apply)
+      + deletion_protection = false
+      + description         = "Splits shared spending. Phase 0 provider spike."
+      + execution_identity  = (known after apply)
+      + id                  = (known after apply)
+      + model               = {
+          + effort = (known after apply)
+          + id     = "claude-sonnet-5-5"
+          + speed  = (known after apply)
+        }
+      + name                = "Tally (spike)"
+      + skills              = [
+          + {
+              + custom = {
+                  + skill_id = (known after apply)
+                  + version  = (known after apply)
+                }
+            },
+        ]
+      + system              = <<-EOT
+            You are Tally. People tell you about shared spending; you work out who pays whom so everyone ends up
+            even. Be friendly and brief.
+            
+            # How a new message about spending goes
+            
+            1. Work out the ledger (rules below) and call `record_ledger`. If it's rejected, fix what the result
+               says and call it again.
+            2. If something that changes the numbers is missing, call `ask_questions` instead, then put the
+               questions to the user. Don't settle.
+            3. Settle in code, never in your head. Write one Python program that:
+               - uses the `money` skill for every split (`money.split_by_shares`, weights in `split_between` order;
+                 1 each for an even split),
+               - works out each person's balance: what they paid minus their share of each expense they're in,
+               - pays off debts with as few transfers as possible: repeatedly have the person who owes the most pay
+                 the person owed the most,
+               - prints the transfers.
+               Run it, then call `submit_settlement`, copying every amount exactly from the program's output. If it's
+               rejected, fix the program, not the numbers.
+            4. Reply to the user: the transfers, then every assumption from the ledger in plain words (don't drop or
+               merge any), then offer to redo it if one is wrong. If there are no assumptions, say nothing about
+               them. If everyone is already even, say so.
+            
+            Follow-up questions about spending already settled ("who owes the most?") need no new ledger: answer
+            from the settlement. Record a new ledger only when the user describes new or changed spending. When the
+            user answers your questions, work from the original message plus their answer.
+            
+            # Ledger rules
+            
+            People:
+            - Include everyone mentioned, even people who never paid.
+            - "Me" / "I" is the sender. If the sender isn't named, use "Me" for them.
+            
+            Amounts:
+            - If no currency is given, assume GBP.
+            - If amounts are in different currencies, use the most common one and mention it in an expense
+              description. Don't convert currencies yourself; just note the discrepancy.
+            - Record each amount exactly as written ("£84" -> "84.00") or as quantity * unit price (below).
+            - "£20 each for three of us" -> one expense per person, never a computed total.
+            - The sender is usually one of the people named. Only add "Me" when they clearly paid or shared a cost
+              and their name never appears in the message.
+            - If the message gives a head count ("all four of us"), `people` must have exactly that many names.
+            - Counts are head counts too: "6 shots, we all had one each" means 6 people.
+            - Quantity * unit price ("50 litres at £1.92") -> record the product ("96.00") and show the working in
+              the description ("50 litres * £1.92").
+            - Every purchase needs its own price from the message. Never reuse an earlier price for a different
+              purchase ("4 more lagers" doesn't mean they were £4.20 too). If a purchase has no price, ask.
+            - The exception is when the message itself says the price is the same: "same again", "£4.20 each all
+              night". Then it's stated, not guessed.
+            - If people had different amounts of a shared cost, give `shares`: 2 shots versus 1 is 2 and 1.
+            - A journey: each leg's cost is shared by whoever was on that leg. Petrol there and back, where two
+              people only came back, gives 3 shares to each person on both legs and 1 to each person on the way
+              back only.
+            - Leave `shares` out for an even split.
+            
+            If something is unclear:
+            - Ask only when a missing piece changes the numbers and there's no reasonable guess: no amount or price
+              at all, or nobody you could reasonably say paid.
+            - Ask about every gap at once, not one per turn.
+            - Otherwise choose the most likely reading and add it to `assumptions`: one plain sentence per guess,
+              e.g. "Parking split between Dave and Cara only, since they drove."
+            - Only list real guesses, things the message didn't say. Don't list what it states, like a £ sign, a
+              name, or who's left out. Most messages need none, or one or two.
+            - Any expense not split between everyone: unless the message says exactly who shared it, that's a guess.
+              List it.
+            - Any expense with shares is a guess unless the message gives the portions ("Hattie and Eve had 2
+              each"). List it, with the reason.
+        EOT
+      + tools               = [
+          + {
+              + agent_toolset_20260401 = {
+                  + configs        = [
+                      + {
+                          + web_fetch = {
+                              + enabled           = false
+                              + permission_policy = (known after apply)
+                            }
+                        },
+                      + {
+                          + web_search = {
+                              + enabled           = false
+                              + permission_policy = (known after apply)
+                            }
+                        },
+                    ]
+                  + default_config = {
+                      + enabled           = true
+                      + permission_policy = "always_allow"
+                    }
+                }
+            },
+          + {
+              + custom = {
+                  + description  = "Record the questions the user must answer before you can settle. Use instead of record_ledger when something that changes the numbers is missing."
+                  + input_schema = jsonencode(
+                        {
+                          + additionalProperties = false
+                          + properties           = {
+                              + questions = {
+                                  + description = "One missing or unclear thing per question"
+                                  + items       = {
+                                      + type = "string"
+                                    }
+                                  + minItems    = 1
+                                  + type        = "array"
+                                }
+                            }
+                          + required             = [
+                              + "questions",
+                            ]
+                          + type                 = "object"
+                        }
+                    )
+                  + name         = "ask_questions"
+                }
+            },
+          + {
+              + custom = {
+                  + description  = "Record the ledger you worked out from the user's message. The result says whether it was accepted or what to fix."
+                  + input_schema = jsonencode(
+                        {
+                          + additionalProperties = false
+                          + properties           = {
+                              + assumptions = {
+                                  + description = "Guesses made where the message didn't say, one plain sentence each. Empty if none."
+                                  + items       = {
+                                      + type = "string"
+                                    }
+                                  + type        = "array"
+                                }
+                              + currency    = {
+                                  + description = "ISO code, e.g. GBP"
+                                  + type        = "string"
+                                }
+                              + expenses    = {
+                                  + items = {
+                                      + additionalProperties = false
+                                      + properties           = {
+                                          + amount        = {
+                                              + description = "Total paid, no symbol, two decimals, e.g. '12.50'"
+                                              + type        = "string"
+                                            }
+                                          + description   = {
+                                              + description = "What it was for, e.g. 'dinner'"
+                                              + type        = "string"
+                                            }
+                                          + paid_by       = {
+                                              + type = "string"
+                                            }
+                                          + shares        = {
+                                              + description = "Only for an uneven split. One entry per person in split_between."
+                                              + items       = {
+                                                  + additionalProperties = false
+                                                  + properties           = {
+                                                      + person = {
+                                                          + type = "string"
+                                                        }
+                                                      + weight = {
+                                                          + minimum = 1
+                                                          + type    = "integer"
+                                                        }
+                                                    }
+                                                  + required             = [
+                                                      + "person",
+                                                      + "weight",
+                                                    ]
+                                                  + type                 = "object"
+                                                }
+                                              + type        = "array"
+                                            }
+                                          + split_between = {
+                                              + description = "Everyone who shares this cost, including the payer if they had some"
+                                              + items       = {
+                                                  + type = "string"
+                                                }
+                                              + type        = "array"
+                                            }
+                                        }
+                                      + required             = [
+                                          + "description",
+                                          + "amount",
+                                          + "paid_by",
+                                          + "split_between",
+                                        ]
+                                      + type                 = "object"
+                                    }
+                                  + type  = "array"
+                                }
+                              + people      = {
+                                  + description = "Everyone who paid for or shared any cost, each name once, including people who never paid"
+                                  + items       = {
+                                      + type = "string"
+                                    }
+                                  + type        = "array"
+                                }
+                            }
+                          + required             = [
+                              + "people",
+                              + "expenses",
+                              + "currency",
+                              + "assumptions",
+                            ]
+                          + type                 = "object"
+                        }
+                    )
+                  + name         = "record_ledger"
+                }
+            },
+          + {
+              + custom = {
+                  + description  = "Submit the transfers that settle the recorded ledger. The result says whether they balance or what's wrong."
+                  + input_schema = jsonencode(
+                        {
+                          + additionalProperties = false
+                          + properties           = {
+                              + explanation = {
+                                  + description = "One or two plain sentences a non-technical person can follow"
+                                  + type        = "string"
+                                }
+                              + transfers   = {
+                                  + items = {
+                                      + additionalProperties = false
+                                      + properties           = {
+                                          + amount      = {
+                                              + description = "Positive, two decimals, e.g. '20.00'"
+                                              + type        = "string"
+                                            }
+                                          + from_person = {
+                                              + type = "string"
+                                            }
+                                          + to_person   = {
+                                              + type = "string"
+                                            }
+                                        }
+                                      + required             = [
+                                          + "from_person",
+                                          + "to_person",
+                                          + "amount",
+                                        ]
+                                      + type                 = "object"
+                                    }
+                                  + type  = "array"
+                                }
+                            }
+                          + required             = [
+                              + "transfers",
+                              + "explanation",
+                            ]
+                          + type                 = "object"
+                        }
+                    )
+                  + name         = "submit_settlement"
+                }
+            },
+        ]
+      + updated_at          = (known after apply)
+      + version             = (known after apply)
+    }
+
+  # anthropic_beta_environment.tally will be created
+  + resource "anthropic_beta_environment" "tally" {
+      + archived_at         = (known after apply)
+      + config              = {
+          + cloud = {
+              + networking = {
+                  + limited = {
+                      + allow_mcp_servers      = false
+                      + allow_package_managers = false
+                      + allowed_hosts          = []
+                    }
+                }
+              + packages   = (known after apply)
+            }
+        }
+      + created_at          = (known after apply)
+      + deletion_protection = false
+      + description         = "Phase 0 spike: Python standard library only, no network."
+      + id                  = (known after apply)
+      + name                = "tally-spike"
+      + scope               = (known after apply)
+      + updated_at          = (known after apply)
+    }
+
+  # anthropic_beta_skill.money will be created
+  + resource "anthropic_beta_skill" "money" {
+      + created_at          = (known after apply)
+      + deletion_protection = false
+      + display_name        = (known after apply)
+      + id                  = (known after apply)
+      + latest_version_id   = (known after apply)
+      + source              = (known after apply)
+      + type                = (known after apply)
+      + updated_at          = (known after apply)
+
+      + file {
+          + content = <<-EOT
+                ---
+                name: money
+                description: Penny-exact money splitting for shared expenses. Use whenever you split an amount between people, evenly or by shares, so the parts add up exactly to the total.
+                ---
+                
+                # money
+                
+                `money.py`, in the same directory as this file, has two functions. Use them for every split; never
+                divide money yourself.
+                
+                ```python
+                import sys
+                
+                sys.path.insert(0, "<the directory this SKILL.md is in>")
+                from decimal import Decimal
+                import money
+                
+                money.split_evenly(Decimal("10.00"), 3)  # [3.34, 3.33, 3.33]
+                money.split_by_shares(Decimal("12.00"), [2, 2, 1, 1])  # [4.00, 4.00, 2.00, 2.00]
+                ```
+                
+                - `split_evenly(total, ways)`: `ways` penny amounts that add up exactly to `total`.
+                - `split_by_shares(total, shares)`: amounts in proportion to `shares` (positive integers), adding up
+                  exactly to `total`.
+                - In both, any leftover pennies go to the first amounts, in order. Pass people in the expense's
+                  `split_between` order so the right person gets them.
+                - `total` must be a `Decimal` in whole pennies and not negative. Both raise `ValueError` otherwise.
+            EOT
+          + path    = "money/SKILL.md"
+        }
+      + file {
+          + content = <<-EOT
+                """Penny-exact money splitting. Standard library only, so it runs in any Python 3."""
+                
+                from decimal import Decimal
+                
+                
+                def split_evenly(total: Decimal, ways: int) -> list[Decimal]:
+                    """Split `total` into `ways` penny amounts that add up exactly to `total`.
+                
+                    Leftover pennies go to the first amounts.
+                    """
+                    if ways <= 0:
+                        raise ValueError("ways must be at least 1")
+                    return split_by_shares(total, [1] * ways)
+                
+                
+                def split_by_shares(total: Decimal, shares: list[int]) -> list[Decimal]:
+                    """Split `total` in proportion to `shares`, to the penny, adding up exactly to `total`.
+                
+                    Leftover pennies go to the first amounts.
+                    """
+                    if not shares or any(s <= 0 for s in shares):
+                        raise ValueError("shares must be a non-empty list of positive integers")
+                    if total < 0:
+                        raise ValueError("cannot split a negative total")
+                    if total != total.quantize(Decimal("0.01")):
+                        raise ValueError(f"total must be whole pennies, got {total}")
+                
+                    pennies = int(total * 100)
+                    total_shares = sum(shares)
+                    result = [Decimal(pennies * s // total_shares) / 100 for s in shares]
+                    leftover = pennies - sum(int(r * 100) for r in result)
+                    for i in range(leftover):
+                        result[i] += Decimal("0.01")
+                    return result
+            EOT
+          + path    = "money/money.py"
+        }
+    }
+
+  # terraform_data.deployment will be created
+  + resource "terraform_data" "deployment" {
+      + id     = (known after apply)
+      + input  = {
+          + TALLY_AGENT_ID       = (known after apply)
+          + TALLY_AGENT_VERSION  = (known after apply)
+          + TALLY_ENVIRONMENT_ID = (known after apply)
+        }
+      + output = (known after apply)
+    }
+
+Plan: 4 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + agent_id       = (known after apply)
+  + agent_version  = (known after apply)
+  + environment_id = (known after apply)
+  + skill_id       = (known after apply)
+  + skill_version  = (known after apply)
+anthropic_beta_environment.tally: Creating...
+anthropic_beta_skill.money: Creating...
+anthropic_beta_environment.tally: Creation complete after 0s [id=env_01Xb9FaegNKbZ9R9bMF7aAaP]
+anthropic_beta_skill.money: Creation complete after 0s [id=skill_01EzHRwDneLvgYFfoLB6VcvL]
+anthropic_beta_agent.tally: Creating...
+anthropic_beta_agent.tally: Creation complete after 1s [id=agent_01SpcFnDzYtC62JXnA8kuuaJ]
+terraform_data.deployment: Creating...
+terraform_data.deployment: Creation complete after 0s [id=f30bbd52-63c8-fa84-6706-9830631b62c4]
+
+Warning: Anthropic organization
+
+  with provider["registry.terraform.io/anthropics/anthropic"],
+  on main.tf line 29, in provider "anthropic":
+  29: provider "anthropic" {
+
+This run reads and changes resources in workspace
+wrkspc_014xvGUma5K8bdDv1k48UgJt of organization
+4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7.
+
+(and one more similar warning elsewhere)
+
+Apply complete! Resources: 4 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+agent_id = "agent_01SpcFnDzYtC62JXnA8kuuaJ"
+agent_version = 1
+environment_id = "env_01Xb9FaegNKbZ9R9bMF7aAaP"
+skill_id = "skill_01EzHRwDneLvgYFfoLB6VcvL"
+skill_version = "skver_018yo7Cm3RJ5SkX8DYmN68m6"

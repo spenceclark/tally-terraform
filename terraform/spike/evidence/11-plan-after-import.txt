@@ -1,0 +1,35 @@
+anthropic_beta_environment.tally: Refreshing state... [id=env_01Xb9FaegNKbZ9R9bMF7aAaP]
+anthropic_beta_skill.money: Refreshing state... [id=skill_01EzHRwDneLvgYFfoLB6VcvL]
+anthropic_beta_agent.tally: Refreshing state... [id=agent_01SpcFnDzYtC62JXnA8kuuaJ]
+terraform_data.deployment: Refreshing state... [id=f30bbd52-63c8-fa84-6706-9830631b62c4]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # anthropic_beta_agent.tally will be updated in-place
+  ~ resource "anthropic_beta_agent" "tally" {
+      ~ deletion_protection = true -> false
+        id                  = "agent_01SpcFnDzYtC62JXnA8kuuaJ"
+        name                = "Tally (spike)"
+        # (9 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 1 to change, 0 to destroy.
+
+Warning: Anthropic organization
+
+  with provider["registry.terraform.io/anthropics/anthropic"],
+  on main.tf line 29, in provider "anthropic":
+  29: provider "anthropic" {
+
+This run reads and changes resources in workspace
+wrkspc_014xvGUma5K8bdDv1k48UgJt of organization
+4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.

@@ -121,7 +121,11 @@ def create_app(
             raise HTTPException(502, f"The agent platform returned an error: {e}") from e
 
     def open_session(session_id: str) -> Conversation:
-        convo = Conversation.open(client, session_id)
+        try:
+            convo = Conversation.open(client, session_id)
+        except anthropic.BadRequestError as e:
+            # The platform answers 400, not 404, for an ID that doesn't exist (seen live, Phase 0).
+            raise HTTPException(404, "No such conversation") from e
         if convo.agent_id != settings.agent_id:
             raise HTTPException(404, "No such conversation")  # another agent's session
         return convo

@@ -1,0 +1,21 @@
+anthropic_beta_agent.tally: Importing from ID "agent_01SpcFnDzYtC62JXnA8kuuaJ"...
+anthropic_beta_agent.tally: Import prepared!
+  Prepared anthropic_beta_agent for import
+anthropic_beta_agent.tally: Refreshing state... [id=agent_01SpcFnDzYtC62JXnA8kuuaJ]
+
+Import successful!
+
+The resources that were imported are shown above. These resources are now in
+your Terraform state and will henceforth be managed by Terraform.
+
+
+Warning: Anthropic organization
+
+  with provider["registry.terraform.io/anthropics/anthropic"],
+  on E:\Code\TerraFormTally\terraform\spike\main.tf line 29, in provider "anthropic":
+  29: provider "anthropic" {
+
+This run reads and changes resources in workspace
+wrkspc_014xvGUma5K8bdDv1k48UgJt of organization
+4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7.
+

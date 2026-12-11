@@ -1,0 +1,5 @@
+agent 8kuuaJ v 4
+ledger restored: True | output restored: Settlement
+messages: [('user', 'Alice paid £60 for dinner for Alice, Bob'), ('assistant', 'Dinner came to £20 each, and Alice paid ')]
+tool-result events: 2 | verdict texts: ['Accepted.', 'Accepted.']
+unknown session -> BadRequestError 400

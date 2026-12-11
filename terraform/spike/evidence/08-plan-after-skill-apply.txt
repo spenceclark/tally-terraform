@@ -1,0 +1,19 @@
+anthropic_beta_skill.money: Refreshing state... [id=skill_01EzHRwDneLvgYFfoLB6VcvL]
+anthropic_beta_environment.tally: Refreshing state... [id=env_01Xb9FaegNKbZ9R9bMF7aAaP]
+anthropic_beta_agent.tally: Refreshing state... [id=agent_01SpcFnDzYtC62JXnA8kuuaJ]
+terraform_data.deployment: Refreshing state... [id=f30bbd52-63c8-fa84-6706-9830631b62c4]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+
+Warning: Anthropic organization
+
+  with provider["registry.terraform.io/anthropics/anthropic"],
+  on main.tf line 29, in provider "anthropic":
+  29: provider "anthropic" {
+
+This run reads and changes resources in workspace
+wrkspc_014xvGUma5K8bdDv1k48UgJt of organization
+4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7.

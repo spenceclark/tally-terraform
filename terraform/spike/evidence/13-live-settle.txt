@@ -1,0 +1,20 @@
+Dinner came to £20 each, and Alice paid the whole £60. To settle up:
+
+- **Bob pays Alice £20.00**
+- **Cara pays Alice £20.00**
+[agent v4 | end_turn | sandbox: True | $0.0400 | 10s running | sesn_01EqtMQfDmQwvyUPjFGrkPjb]
+{
+  "transfers": [
+    {
+      "from_person": "Bob",
+      "to_person": "Alice",
+      "amount": "20.00"
+    },
+    {
+      "from_person": "Cara",
+      "to_person": "Alice",
+      "amount": "20.00"
+    }
+  ],
+  "explanation": "Dinner was £60 split three ways, so £20 each. Alice paid, so Bob and Cara each pay her £20."
+}

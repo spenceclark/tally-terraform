@@ -1,0 +1,141 @@
+anthropic_beta_environment.tally: Refreshing state... [id=env_01Xb9FaegNKbZ9R9bMF7aAaP]
+anthropic_beta_skill.money: Refreshing state... [id=skill_01EzHRwDneLvgYFfoLB6VcvL]
+anthropic_beta_agent.tally: Refreshing state... [id=agent_01SpcFnDzYtC62JXnA8kuuaJ]
+terraform_data.deployment: Refreshing state... [id=f30bbd52-63c8-fa84-6706-9830631b62c4]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # anthropic_beta_agent.tally will be updated in-place
+  ~ resource "anthropic_beta_agent" "tally" {
+        id                  = "agent_01SpcFnDzYtC62JXnA8kuuaJ"
+        name                = "Tally (spike)"
+      ~ skills              = [
+          ~ {
+              ~ custom = {
+                  ~ version  = "skver_018yo7Cm3RJ5SkX8DYmN68m6" -> (known after apply)
+                    # (1 unchanged attribute hidden)
+                }
+            },
+        ]
+      ~ updated_at          = "2026-12-11T23:21:24.283375Z" -> (known after apply)
+      ~ version             = 2 -> (known after apply)
+        # (7 unchanged attributes hidden)
+    }
+
+  # anthropic_beta_skill.money will be updated in-place
+  ~ resource "anthropic_beta_skill" "money" {
+        id                  = "skill_01EzHRwDneLvgYFfoLB6VcvL"
+      ~ latest_version_id   = "skver_018yo7Cm3RJ5SkX8DYmN68m6" -> (known after apply)
+      ~ updated_at          = "2026-12-11T23:20:38.514897Z" -> (known after apply)
+        # (5 unchanged attributes hidden)
+
+      - file {
+          - content = <<-EOT
+                ---
+                name: money
+                description: Penny-exact money splitting for shared expenses. Use whenever you split an amount between people, evenly or by shares, so the parts add up exactly to the total.
+                ---
+                
+                # money
+                
+                `money.py`, in the same directory as this file, has two functions. Use them for every split; never
+                divide money yourself.
+                
+                ```python
+                import sys
+                
+                sys.path.insert(0, "<the directory this SKILL.md is in>")
+                from decimal import Decimal
+                import money
+                
+                money.split_evenly(Decimal("10.00"), 3)  # [3.34, 3.33, 3.33]
+                money.split_by_shares(Decimal("12.00"), [2, 2, 1, 1])  # [4.00, 4.00, 2.00, 2.00]
+                ```
+                
+                - `split_evenly(total, ways)`: `ways` penny amounts that add up exactly to `total`.
+                - `split_by_shares(total, shares)`: amounts in proportion to `shares` (positive integers), adding up
+                  exactly to `total`.
+                - In both, any leftover pennies go to the first amounts, in order. Pass people in the expense's
+                  `split_between` order so the right person gets them.
+                - `total` must be a `Decimal` in whole pennies and not negative. Both raise `ValueError` otherwise.
+            EOT -> null
+          - path    = "money/SKILL.md" -> null
+        }
+      + file {
+          + content = <<-EOT
+                ---
+                name: money
+                description: Penny-exact money splitting for shared expenses. Use whenever you split an amount between people, evenly or by shares, so the parts add up exactly to the total.
+                ---
+                
+                # money
+                
+                `money.py`, in the same directory as this file, has two functions. Use them for every split; never
+                divide money yourself.
+                
+                ```python
+                import sys
+                
+                sys.path.insert(0, "<the directory this SKILL.md is in>")
+                from decimal import Decimal
+                import money
+                
+                money.split_evenly(Decimal("10.00"), 3)  # [3.34, 3.33, 3.33]
+                money.split_by_shares(Decimal("12.00"), [2, 2, 1, 1])  # [4.00, 4.00, 2.00, 2.00]
+                ```
+                
+                - `split_evenly(total, ways)`: `ways` penny amounts that add up exactly to `total`.
+                - `split_by_shares(total, shares)`: amounts in proportion to `shares` (positive integers), adding up
+                  exactly to `total`.
+                - In both, any leftover pennies go to the first amounts, in order. Pass people in the expense's
+                  `split_between` order so the right person gets them.
+                - `total` must be a `Decimal` in whole pennies and not negative. Both raise `ValueError` otherwise.
+                
+                Both functions are deterministic: the same inputs always give the same amounts.
+            EOT
+          + path    = "money/SKILL.md"
+        }
+
+        # (1 unchanged block hidden)
+    }
+
+  # terraform_data.deployment will be updated in-place
+  ~ resource "terraform_data" "deployment" {
+        id     = "f30bbd52-63c8-fa84-6706-9830631b62c4"
+      ~ input  = {
+          ~ TALLY_AGENT_VERSION  = "2" -> (known after apply)
+            # (2 unchanged attributes hidden)
+        }
+      ~ output = {
+          - TALLY_AGENT_ID       = "agent_01SpcFnDzYtC62JXnA8kuuaJ"
+          - TALLY_AGENT_VERSION  = "2"
+          - TALLY_ENVIRONMENT_ID = "env_01Xb9FaegNKbZ9R9bMF7aAaP"
+        } -> (known after apply)
+    }
+
+Plan: 0 to add, 3 to change, 0 to destroy.
+
+Changes to Outputs:
+  ~ agent_version  = 2 -> (known after apply)
+  ~ skill_version  = "skver_018yo7Cm3RJ5SkX8DYmN68m6" -> (known after apply)
+
+Warning: Anthropic organization
+
+  with provider["registry.terraform.io/anthropics/anthropic"],
+  on main.tf line 29, in provider "anthropic":
+  29: provider "anthropic" {
+
+This run reads and changes resources in workspace
+wrkspc_014xvGUma5K8bdDv1k48UgJt of organization
+4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: C:/Users/spenc/AppData/Local/Temp/skill.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "C:/Users/spenc/AppData/Local/Temp/skill.tfplan"
