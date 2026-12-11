@@ -1,0 +1,9 @@
+sent the message, then 'died': sesn_01GKqAYkQFwervk4bJmxHqy4
+after 0s: session idle; agent called [], answered 0 -> waiting on the client
+follow-up via the web app took 12.8s; rejections=[]; agent v4
+follow-up reply: Eve pays the most. She owes Hattie £4.00, while Colin and Ben each owe £2.00. Hattie pays nothing, because she's the one being paid back.
+  [user] 'Hattie got 6 shots for £12. Hattie and Eve had 2 each, Colin and Ben had 1 each.'
+  [assistant] "To settle up, everyone pays Hattie back:\n\n- Eve pays Hattie £4.00\n- Colin pays Hattie £2.00\n- Ben pays Hattie £2.00\n\nEach shot came to £2. Hattie's own two shot"
+  [user] 'Who pays the most?'
+  [assistant] "Eve pays the most. She owes Hattie £4.00, while Colin and Ben each owe £2.00. Hattie pays nothing, because she's the one being paid back."
+restored output after both turns: Settlement {'Eve': Decimal('-4.00'), 'Hattie': Decimal('8.00'), 'Colin': Decimal('-2.00'), 'Ben': Decimal('-2.00')}

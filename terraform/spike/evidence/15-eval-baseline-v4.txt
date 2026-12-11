@@ -1,0 +1,203 @@
+ANTHROPIC_API_KEY is set and takes precedence over the SDK's profile / federation auto-discovery; unset ANTHROPIC_API_KEY to use the auto-discovered credential.
+Evaluating settle_async ---------------------------------------- 100% 0:00:00
+                           Evaluation Summary: tally                           
+┌───────────────────┬──────────────────────┬───────────────────────┬──────────┐
+│ Case ID           │ Metrics              │ Assertions            │ Duration │
+├───────────────────┼──────────────────────┼───────────────────────┼──────────┤
+│ even_split        │ cost_usd: 0.0161     │ NetBalancesMatch: ✔   │    11.9s │
+│                   │ output_tokens: 829   │ UsedSandbox: ✔        │          │
+│                   │ running_s: 9.77      │ LLMJudge: ✔           │          │
+│                   │                      │   Reason: The         │          │
+│                   │                      │ explanation is two    │          │
+│                   │                      │ short, plain          │          │
+│                   │                      │ sentences about       │          │
+│                   │                      │ splitting a bill and  │          │
+│                   │                      │ paying back, which a  │          │
+│                   │                      │ non-technical person  │          │
+│                   │                      │ could easily follow.  │          │
+│                   │                      │                       │          │
+│                   │                      │                       │          │
+├───────────────────┼──────────────────────┼───────────────────────┼──────────┤
+│ all_square        │ cost_usd: 0.0410     │ NetBalancesMatch: ✔   │    14.2s │
+│                   │ output_tokens: 879   │ UsedSandbox: ✔        │          │
+│                   │ running_s: 12.2      │ LLMJudge: ✔           │          │
+│                   │                      │   Reason: The         │          │
+│                   │                      │ output's explanation  │          │
+│                   │                      │ is one short,         │          │
+│                   │                      │ plain-language        │          │
+│                   │                      │ sentence ('Alice and  │          │
+│                   │                      │ Bob each paid £20 for │          │
+│                   │                      │ the other's lunch, so │          │
+│                   │                      │ they're already       │          │
+│                   │                      │ even') that a         │          │
+│                   │                      │ non-technical person  │          │
+│                   │                      │ could easily follow.  │          │
+│                   │                      │                       │          │
+│                   │                      │                       │          │
+├───────────────────┼──────────────────────┼───────────────────────┼──────────┤
+│ missing_amount    │ cost_usd: 0.0283     │ IsInstance: ✔         │     4.8s │
+│                   │ output_tokens: 239   │ LLMJudge: ✔           │          │
+│                   │ running_s: 2.82      │   Reason: The output  │          │
+│                   │                      │ is a single short     │          │
+│                   │                      │ question, 'How much   │          │
+│                   │                      │ was the Uber that Bob │          │
+│                   │                      │ paid for?', which a   │          │
+│                   │                      │ non-technical person  │          │
+│                   │                      │ could easily follow.  │          │
+│                   │                      │                       │          │
+│                   │                      │                       │          │
+├───────────────────┼──────────────────────┼───────────────────────┼──────────┤
+│ missing_price     │ cost_usd: 0.00624    │ IsInstance: ✔         │     6.5s │
+│                   │ output_tokens: 314   │ LLMJudge: ✔           │          │
+│                   │ running_s: 4.57      │   Reason: The output  │          │
+│                   │                      │ is a single short     │          │
+│                   │                      │ question in plain,    │          │
+│                   │                      │ everyday language     │          │
+│                   │                      │ that a non-technical  │          │
+│                   │                      │ person could easily   │          │
+│                   │                      │ follow.               │          │
+│                   │                      │                       │          │
+│                   │                      │                       │          │
+├───────────────────┼──────────────────────┼───────────────────────┼──────────┤
+│ payer_not_sharing │ cost_usd: 0.0209     │ NetBalancesMatch: ✔   │    12.2s │
+│                   │ output_tokens: 1,133 │ UsedSandbox: ✔        │          │
+│                   │ running_s: 10.2      │ LLMJudge: ✔           │          │
+│                   │                      │   Reason: The         │          │
+│                   │                      │ explanation is one    │          │
+│                   │                      │ short sentence in     │          │
+│                   │                      │ plain language        │          │
+│                   │                      │ ('Alice paid £45 for  │          │
+│                   │                      │ each of Bob's and     │          │
+│                   │                      │ Cara's tickets, so    │          │
+│                   │                      │ each of them pays     │          │
+│                   │                      │ Alice back £45') that │          │
+│                   │                      │ a non-technical       │          │
+│                   │                      │ person can easily     │          │
+│                   │                      │ follow.               │          │
+│                   │                      │                       │          │
+│                   │                      │                       │          │
+├───────────────────┼──────────────────────┼───────────────────────┼──────────┤
+│ pennies           │ cost_usd: 0.0164     │ NetBalancesMatch: ✔   │    11.0s │
+│                   │ output_tokens: 854   │ UsedSandbox: ✔        │          │
+│                   │ running_s: 8.94      │ LLMJudge: ✔           │          │
+│                   │                      │   Reason: The         │          │
+│                   │                      │ explanation is brief  │          │
+│                   │                      │ and plain: it says    │          │
+│                   │                      │ Alice paid £10 for    │          │
+│                   │                      │ snacks split three    │          │
+│                   │                      │ ways, so Bob and Cara │          │
+│                   │                      │ each owe £3.33, which │          │
+│                   │                      │ a non-technical       │          │
+│                   │                      │ reader can follow.    │          │
+│                   │                      │                       │          │
+│                   │                      │                       │          │
+├───────────────────┼──────────────────────┼───────────────────────┼──────────┤
+│ chain             │ cost_usd: 0.0166     │ NetBalancesMatch: ✔   │    11.3s │
+│                   │ output_tokens: 867   │ UsedSandbox: ✔        │          │
+│                   │ running_s: 9.44      │ LLMJudge: ✔           │          │
+│                   │                      │   Reason: The         │          │
+│                   │                      │ explanation is one    │          │
+│                   │                      │ short, plain-language │          │
+│                   │                      │ sentence about who    │          │
+│                   │                      │ paid for what and who │          │
+│                   │                      │ owes whom, which a    │          │
+│                   │                      │ non-technical person  │          │
+│                   │                      │ could easily follow.  │          │
+│                   │                      │                       │          │
+│                   │                      │                       │          │
+├───────────────────┼──────────────────────┼───────────────────────┼──────────┤
+│ readme            │ cost_usd: 0.0228     │ NetBalancesMatch: ✔   │    13.0s │
+│                   │ output_tokens: 1,249 │ UsedSandbox: ✔        │          │
+│                   │ running_s: 11.1      │ LLMJudge: ✔           │          │
+│                   │                      │   Reason: The         │          │
+│                   │                      │ explanation is a      │          │
+│                   │                      │ single short sentence │          │
+│                   │                      │ in plain language     │          │
+│                   │                      │ about who owes Alice  │          │
+│                   │                      │ what, which a         │          │
+│                   │                      │ non-technical person  │          │
+│                   │                      │ could easily follow.  │          │
+│                   │                      │                       │          │
+│                   │                      │                       │          │
+├───────────────────┼──────────────────────┼───────────────────────┼──────────┤
+│ weekend           │ cost_usd: 0.0179     │ NetBalancesMatch: ✔   │    14.0s │
+│                   │ output_tokens: 957   │ UsedSandbox: ✔        │          │
+│                   │ running_s: 11.9      │ LLMJudge: ✔           │          │
+│                   │                      │   Reason: The         │          │
+│                   │                      │ explanation is two    │          │
+│                   │                      │ short sentences using │          │
+│                   │                      │ plain money language  │          │
+│                   │                      │ (total, each share,   │          │
+│                   │                      │ who paid what, who is │          │
+│                   │                      │ owed or owes), which  │          │
+│                   │                      │ a non-technical       │          │
+│                   │                      │ reader could follow.  │          │
+│                   │                      │                       │          │
+│                   │                      │                       │          │
+├───────────────────┼──────────────────────┼───────────────────────┼──────────┤
+│ road_trip         │ cost_usd: 0.0204     │ NetBalancesMatch: ✔   │    15.5s │
+│                   │ output_tokens: 1,071 │ UsedSandbox: ✔        │          │
+│                   │ running_s: 13.4      │ LLMJudge: ✔           │          │
+│                   │                      │   Reason: The         │          │
+│                   │                      │ explanation is two    │          │
+│                   │                      │ short sentences in    │          │
+│                   │                      │ plain language with   │          │
+│                   │                      │ simple numbers, and a │          │
+│                   │                      │ non-technical reader  │          │
+│                   │                      │ could follow how the  │          │
+│                   │                      │ payments were worked  │          │
+│                   │                      │ out.                  │          │
+│                   │                      │                       │          │
+│                   │                      │                       │          │
+├───────────────────┼──────────────────────┼───────────────────────┼──────────┤
+│ uneven_round      │ cost_usd: 0.0166     │ NetBalancesMatch: ✔   │    12.3s │
+│                   │ output_tokens: 993   │ UsedSandbox: ✔        │          │
+│                   │ running_s: 10.2      │ LLMJudge: ✔           │          │
+│                   │                      │   Reason: The         │          │
+│                   │                      │ explanation is a      │          │
+│                   │                      │ single short sentence │          │
+│                   │                      │ using plain language  │          │
+│                   │                      │ about who paid what   │          │
+│                   │                      │ and who owes Hattie,  │          │
+│                   │                      │ which a non-technical │          │
+│                   │                      │ person could easily   │          │
+│                   │                      │ follow.               │          │
+│                   │                      │                       │          │
+│                   │                      │                       │          │
+├───────────────────┼──────────────────────┼───────────────────────┼──────────┤
+│ petrol_legs       │ cost_usd: 0.0265     │ NetBalancesMatch: ✔   │    18.5s │
+│                   │ output_tokens: 1,555 │ UsedSandbox: ✔        │          │
+│                   │ running_s: 16.6      │ LLMJudge: ✔           │          │
+│                   │                      │   Reason: The         │          │
+│                   │                      │ explanation is two    │          │
+│                   │                      │ short plain sentences │          │
+│                   │                      │ about who paid and    │          │
+│                   │                      │ who owes what, which  │          │
+│                   │                      │ a non-technical       │          │
+│                   │                      │ person could easily   │          │
+│                   │                      │ follow.               │          │
+│                   │                      │                       │          │
+│                   │                      │                       │          │
+├───────────────────┼──────────────────────┼───────────────────────┼──────────┤
+│ whatsapp          │ cost_usd: 0.0204     │ NetBalancesMatch: ✔   │    13.4s │
+│                   │ output_tokens: 1,163 │ UsedSandbox: ✔        │          │
+│                   │ running_s: 11.4      │ LLMJudge: ✔           │          │
+│                   │                      │   Reason: The         │          │
+│                   │                      │ explanation is one    │          │
+│                   │                      │ short sentence in     │          │
+│                   │                      │ plain language about  │          │
+│                   │                      │ who is owed what and  │          │
+│                   │                      │ who pays whom, which  │          │
+│                   │                      │ a non-technical       │          │
+│                   │                      │ person could easily   │          │
+│                   │                      │ follow.               │          │
+│                   │                      │                       │          │
+│                   │                      │                       │          │
+├───────────────────┼──────────────────────┼───────────────────────┼──────────┤
+│ Averages          │ cost_usd: 0.0208     │ 100.0% ✔              │    12.2s │
+│                   │ output_tokens: 931.0 │                       │          │
+│                   │ running_s: 10.2      │                       │          │
+└───────────────────┴──────────────────────┴───────────────────────┴──────────┘
+agent v4; validator rejections across all cases: 0
+13/13 cases pass the deterministic checks; 0 errored; total $0.27
+PASSED

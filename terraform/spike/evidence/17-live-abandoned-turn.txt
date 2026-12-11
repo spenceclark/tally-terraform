@@ -1,0 +1,10 @@
+sent the message, then 'died': sesn_01PN52TVXuVF7FbY3oEf4FvC
+after 7s: agent called ['record_ledger']; last idle stop_reason=requires_action; results sent: 0  -> blocked on the client
+20s later: status=idle, active_seconds=5.507 (idle time isn't billed)
+follow-up via the web app took 5.4s; rejections=[]
+follow-up reply: Cara owes the most. She's the only one who owes anything: £15.00, to Alice. Bob is even and Alice is owed £15.00.
+turns: ['user', 'assistant', 'user', 'assistant']
+first-turn reply: Cara pays Alice £15.00.
+
+Alice covered Bob's £15 share of lunch, and Bob covered Cara's £15 share of the cinema. Bob's two amounts cancel out, so he's even. Tha
+restored settlement: {'Cara': Decimal('-15.00'), 'Alice': Decimal('15.00')}
