@@ -1,0 +1,42 @@
+{
+  "name": "submit_settlement",
+  "description": "Submit the transfers that settle the recorded ledger. The result says whether they balance or what's wrong.",
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "transfers",
+      "explanation"
+    ],
+    "properties": {
+      "transfers": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from_person",
+            "to_person",
+            "amount"
+          ],
+          "properties": {
+            "from_person": {
+              "type": "string"
+            },
+            "to_person": {
+              "type": "string"
+            },
+            "amount": {
+              "type": "string",
+              "description": "Positive, two decimals, e.g. '20.00'"
+            }
+          }
+        }
+      },
+      "explanation": {
+        "type": "string",
+        "description": "One or two plain sentences a non-technical person can follow"
+      }
+    }
+  }
+}

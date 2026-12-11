@@ -1,0 +1,66 @@
+[project]
+name = "tally"
+version = "0.1.0"
+description = "Tally on Claude Managed Agents, released to Kubernetes and the agent platform together with Terraform."
+readme = "README.md"
+authors = [
+    { name = "Spencer Clark", email = "spenceclark@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "anthropic>=2.17.0",
+    # <0.166: with FastAPI 0.166 and 0.167, logfire 6.2.0's FastAPI instrumentation raises
+    # AttributeError ('NoneType' object has no attribute 'scope'); 0.165.2 is fine.
+    # Guarded by tests/test_web.py::test_the_app_starts_with_logfire_instrumentation.
+    "fastapi>=0.165.1,<0.166",
+    "logfire[fastapi]>=6.2.0",
+    "pydantic>=2.14.4",
+    "pydantic-ai-slim[anthropic]>=2.79.0",
+    "pydantic-evals>=2.79.0",
+    "pydantic-settings>=2.16.3",
+    "uvicorn>=0.55.0",
+]
+
+[project.scripts]
+tally = "tally.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.13,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+# ---------------------------------------------------------------- ruff
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "SIM", "RUF", "PT"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+# ---------------------------------------------------------------- pyright
+[tool.pyright]
+pythonVersion = "3.14"
+typeCheckingMode = "strict"
+venvPath = "."
+venv = ".venv"
+include = ["src", "tests"]
+
+# ---------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = [
+    "ignore:No logs or spans will be created:UserWarning",
+    "ignore:Instrumentation will have no effect:UserWarning",  # the one test with Logfire on
+]

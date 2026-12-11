@@ -1,0 +1,22 @@
+# Only pyproject.toml, uv.lock, README.md and src/ go into the image.
+.env
+.env.*
+.logfire/
+.venv/
+__pycache__/
+*.py[oc]
+.ruff_cache/
+.pytest_cache/
+build/
+dist/
+.git/
+.github/
+.claude/
+.vscode/
+agent/
+terraform/
+tests/
+*.md
+!README.md
+Dockerfile
+.dockerignore

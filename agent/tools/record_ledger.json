@@ -1,0 +1,88 @@
+{
+  "name": "record_ledger",
+  "description": "Record the ledger you worked out from the user's message. The result says whether it was accepted or what to fix.",
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "people",
+      "expenses",
+      "currency",
+      "assumptions"
+    ],
+    "properties": {
+      "people": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Everyone who paid for or shared any cost, each name once, including people who never paid"
+      },
+      "currency": {
+        "type": "string",
+        "description": "ISO code, e.g. GBP"
+      },
+      "assumptions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Guesses made where the message didn't say, one plain sentence each. Empty if none."
+      },
+      "expenses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "description",
+            "amount",
+            "paid_by",
+            "split_between"
+          ],
+          "properties": {
+            "description": {
+              "type": "string",
+              "description": "What it was for, e.g. 'dinner'"
+            },
+            "amount": {
+              "type": "string",
+              "description": "Total paid, no symbol, two decimals, e.g. '12.50'"
+            },
+            "paid_by": {
+              "type": "string"
+            },
+            "split_between": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Everyone who shares this cost, including the payer if they had some"
+            },
+            "shares": {
+              "type": "array",
+              "description": "Only for an uneven split. One entry per person in split_between.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "person",
+                  "weight"
+                ],
+                "properties": {
+                  "person": {
+                    "type": "string"
+                  },
+                  "weight": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

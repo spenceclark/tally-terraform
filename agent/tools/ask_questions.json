@@ -1,0 +1,21 @@
+{
+  "name": "ask_questions",
+  "description": "Record the questions the user must answer before you can settle. Use instead of record_ledger when something that changes the numbers is missing.",
+  "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "questions"
+    ],
+    "properties": {
+      "questions": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string"
+        },
+        "description": "One missing or unclear thing per question"
+      }
+    }
+  }
+}
