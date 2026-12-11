@@ -2,7 +2,7 @@
 
 Tally, the bill splitter, released to two platforms from one commit: the agent to Claude Managed
 Agents and the web app to Kubernetes, both with Terraform and GitHub Actions. Work in progress for
-the article "One Commit, Two Platforms" (plan: `terraform-article-outline.md`).
+the article "One Commit, Two Platforms".
 
 Built from two earlier versions:
 - [Tally](https://github.com/spenceclark/Tally): the self-hosted original. The chat page and
