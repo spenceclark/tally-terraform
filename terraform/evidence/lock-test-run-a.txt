@@ -1,0 +1,24 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # time_sleep.hold_the_lock will be created
+  + resource "time_sleep" "hold_the_lock" {
+      + create_duration = "60s"
+      + id              = (known after apply)
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+time_sleep.hold_the_lock: Creating...
+time_sleep.hold_the_lock: Still creating... [00m10s elapsed]
+time_sleep.hold_the_lock: Still creating... [00m20s elapsed]
+time_sleep.hold_the_lock: Still creating... [00m30s elapsed]
+time_sleep.hold_the_lock: Still creating... [00m40s elapsed]
+time_sleep.hold_the_lock: Still creating... [00m50s elapsed]
+time_sleep.hold_the_lock: Creation complete after 1m0s [id=2026-12-11T23:43:49Z]
+
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+run A exit 0

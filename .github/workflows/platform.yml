@@ -1,0 +1,136 @@
+# The platform workflow: creates and destroys the Kubernetes cluster (terraform/platform).
+#
+# It only runs when started by hand, never on a push: the cluster is long-lived infrastructure,
+# not part of a release. A release (Phase 3) deploys *onto* whatever cluster this made.
+#
+# The repository is public, so are these logs: nothing here prints a kubeconfig, state, or a
+# sensitive output.
+
+name: platform
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "plan, apply (create or update the cluster), or destroy"
+        type: choice
+        options: [plan, apply, destroy]
+        default: plan
+      confirm:
+        description: "To destroy, type: destroy tally"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+# One queue for everything that changes production, shared with the release workflow.
+# Never cancel a run part-way: a half-applied Terraform run is worse than a late one.
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  platform:
+    name: ${{ inputs.action }}
+    runs-on: ubuntu-24.04
+    environment: production
+    timeout-minutes: 30
+    # Job-level, not workflow-level: the secrets and variables belong to the production
+    # environment, which only this job runs in.
+    env:
+      TF_IN_AUTOMATION: "1"
+      TF_INPUT: "0"
+      # The S3 backend reads the Spaces key pair from the AWS variable names.
+      AWS_ACCESS_KEY_ID: ${{ secrets.SPACES_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.SPACES_SECRET_ACCESS_KEY }}
+      DIGITALOCEAN_TOKEN: ${{ secrets.DIGITALOCEAN_TOKEN }}
+      TF_VAR_region: ${{ vars.DO_REGION }}
+    defaults:
+      run:
+        working-directory: terraform/platform
+    steps:
+      - name: Refuse a destroy without the confirmation
+        if: inputs.action == 'destroy' && inputs.confirm != 'destroy tally'
+        working-directory: ${{ github.workspace }}
+        run: |
+          echo "::error::To destroy the cluster, start the run again with confirm = 'destroy tally'."
+          exit 1
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+
+      - name: terraform init
+        run: terraform init -lockfile=readonly
+
+      - name: terraform plan
+        if: inputs.action != 'destroy'
+        run: |
+          set +e
+          terraform plan -out=platform.tfplan -detailed-exitcode
+          code=$?
+          set -e
+          case $code in
+            0) echo "changes=false" >> "$GITHUB_OUTPUT"; echo "No changes." ;;
+            2) echo "changes=true" >> "$GITHUB_OUTPUT" ;;
+            *) exit $code ;;
+          esac
+        id: plan
+
+      - name: terraform apply
+        if: inputs.action == 'apply' && steps.plan.outputs.changes == 'true'
+        run: terraform apply platform.tfplan
+
+      - name: terraform destroy
+        if: inputs.action == 'destroy'
+        run: terraform destroy -auto-approve
+
+      # --- Checks against the real account, so the run's result means something. ---
+
+      - uses: digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f # v2.5.2
+        if: inputs.action != 'plan'
+        with:
+          version: 1.173.0
+          token: ${{ secrets.DIGITALOCEAN_TOKEN }}
+
+      - uses: azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e # v5.2.0
+        if: inputs.action == 'apply'
+        with:
+          version: v1.37.0
+
+      - name: Check the cluster is reachable and has room for the app
+        if: inputs.action == 'apply'
+        run: |
+          name=$(terraform output -raw cluster_name)
+          # A short-lived token in the runner's own kubeconfig; it is never printed.
+          doctl kubernetes cluster kubeconfig save "$name" --expiry-seconds 900 > /dev/null
+          kubectl wait --for=condition=Ready nodes --all --timeout=5m
+          {
+            echo "## Cluster \`$name\`"
+            echo
+            echo '```'
+            kubectl get nodes
+            echo
+            kubectl get nodes -o custom-columns='NODE:.metadata.name,ALLOCATABLE_CPU:.status.allocatable.cpu,ALLOCATABLE_MEMORY:.status.allocatable.memory'
+            echo
+            kubectl describe nodes | sed -n '/Allocated resources:/,/Events:/p' | sed '$d'
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Check nothing billable is left
+        if: inputs.action == 'destroy'
+        run: |
+          left=$(doctl kubernetes cluster list --format Name --no-header | grep -cx tally || true)
+          if [ "$left" != "0" ]; then
+            echo "::error::A cluster named tally still exists."
+            exit 1
+          fi
+          # Counts only: the names are account-wide and the logs are public.
+          lbs=$(doctl compute load-balancer list --format Name --no-header | grep -c . || true)
+          volumes=$(doctl compute volume list --format Name --no-header | grep -c . || true)
+          echo "No cluster named tally remains. Load balancers on the account: $lbs. Volumes: $volumes." \
+            | tee -a "$GITHUB_STEP_SUMMARY"

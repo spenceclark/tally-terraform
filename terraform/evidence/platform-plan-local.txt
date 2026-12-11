@@ -1,0 +1,89 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # digitalocean_kubernetes_cluster.tally will be created
+  + resource "digitalocean_kubernetes_cluster" "tally" {
+      + auto_upgrade                     = false
+      + cluster_subnet                   = (known after apply)
+      + created_at                       = (known after apply)
+      + destroy_all_associated_resources = true
+      + endpoint                         = (known after apply)
+      + gpu_operator_ready               = false
+      + ha                               = false
+      + id                               = (known after apply)
+      + ipv4_address                     = (known after apply)
+      + isolated_workers                 = false
+      + kube_config                      = (sensitive value)
+      + max_pods_per_node                = (known after apply)
+      + name                             = "tally"
+      + region                           = "ams3"
+      + registry_integration             = false
+      + service_subnet                   = (known after apply)
+      + status                           = (known after apply)
+      + surge_upgrade                    = false
+      + tags                             = [
+          + "tally",
+          + "terraform",
+        ]
+      + updated_at                       = (known after apply)
+      + urn                              = (known after apply)
+      + version                          = "1.37.2-do.1"
+      + vpc_uuid                         = (known after apply)
+      + worker_subnet_uuid               = (known after apply)
+
+      + amd_gpu_device_metrics_exporter_plugin (known after apply)
+
+      + amd_gpu_device_plugin (known after apply)
+
+      + amd_gpu_dra_driver (known after apply)
+
+      + control_plane_firewall (known after apply)
+
+      + coredns_autoscaler (known after apply)
+
+      + maintenance_policy (known after apply)
+
+      + nfs_csi_plugin (known after apply)
+
+      + node_pool {
+          + actual_node_count = (known after apply)
+          + auto_scale        = false
+          + id                = (known after apply)
+          + name              = "default"
+          + node_count        = 1
+          + nodes             = (known after apply)
+          + size              = "s-1vcpu-2gb"
+          + tags              = [
+              + "tally",
+            ]
+        }
+
+      + nvidia_gpu_device_plugin (known after apply)
+
+      + nvidia_gpu_dra_driver (known after apply)
+
+      + p2p_oci_registry_plugin (known after apply)
+
+      + rdma_shared_device_plugin (known after apply)
+
+      + routing_agent (known after apply)
+
+      + sso (known after apply)
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + cluster_id         = (known after apply)
+  + cluster_name       = "tally"
+  + kubernetes_version = "1.37.2-do.1"
+  + region             = "ams3"
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
