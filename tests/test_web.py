@@ -18,7 +18,13 @@ from .fakes import (
     text_content,
 )
 
-SETTINGS = Settings(agent_id="agent_test", agent_version=2, environment_id="env_test", commit="abc")
+SETTINGS = Settings(
+    agent_id="agent_test",
+    agent_version=2,
+    environment_id="env_test",
+    request_timeout_seconds=120,
+    commit="abc",
+)
 
 
 @pytest.fixture
