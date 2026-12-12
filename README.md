@@ -101,16 +101,22 @@ dependencies runs the **release** workflow:
    that agent version.
 5. **evaluate**: the 15 eval cases must pass.
 
-All production changes share one queue, and a run is never cancelled part-way. Old conversations
+All production runs share one concurrency group: one runs at a time, and a run is never cancelled
+part-way. GitHub keeps only the newest waiting run, so merges in quick succession can skip one. Old conversations
 stay readable after a release, but they're read-only on the new version (see *Agent versions*).
 
 ### Rollback
 
-To put an earlier release back exactly, run the **release** workflow by hand with three values
-from that release's manifest (in its job summary): `image` (the digest), `commit` and
-`agent_version`. It skips the checks, build and evals, re-applies that image pinned to that agent
-version, and smoke-tests it. The agent itself isn't changed, so no new version is published, and
-conversations from that version are writable again.
+To put an earlier release's image and agent version back, run the **release** workflow by hand
+with three values from that release's manifest (in its job summary): `image` (the digest), `commit`
+and `agent_version`. It skips the checks, build and evals, applies `main`'s Terraform with that
+image pinned to that agent version, and smoke-tests it. Conversations from that version are
+writable again.
+
+Everything else comes from `main`, so this isn't the earlier release exactly. Any change `main` has
+made to the Deployment stays in place. If `main`'s agent files match the published agent, nothing
+is republished; if they differ, the apply also publishes a new agent version (that the pods don't
+use).
 
 A rollback isn't sticky: the next release from `main` deploys `main` again. Fix `main` (or revert
 the change) before merging anything else. Don't roll back by reverting the agent's Terraform: that
