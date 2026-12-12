@@ -115,7 +115,7 @@ def create_app(
     observability: bool = True,
 ) -> FastAPI:
     """Build the app. Tests pass a fake client and `observability=False`."""
-    client = client_factory()
+    client = client_factory().with_options(timeout=settings.request_timeout_seconds)
     app = FastAPI(title="Tally", description="Chat with Tally, a managed agent.")
     if observability:
         logfire.instrument_fastapi(app, excluded_urls="/healthz")

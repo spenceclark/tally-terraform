@@ -25,6 +25,9 @@ class Settings(BaseSettings):
     )
     environment_id: str = Field(description="The container environment, e.g. 'env_01...'")
     commit: str = Field(default="dev", description="Git SHA of this release, shown by /version")
+    request_timeout_seconds: PositiveInt = Field(
+        description="How long one call to the platform may take before the app gives up"
+    )
     budget_cents: PositiveInt = Field(
         default=50, description="Per-session spend ceiling in US cents, enforced by the platform"
     )

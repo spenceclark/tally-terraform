@@ -180,6 +180,9 @@ class FakeAnthropic:
         self.sessions = FakeSessions(script)
         self.beta = SimpleNamespace(sessions=self.sessions)
 
+    def with_options(self, **_: Any) -> FakeAnthropic:
+        return self
+
     def as_client(self) -> anthropic.Anthropic:
         return cast(anthropic.Anthropic, self)
 

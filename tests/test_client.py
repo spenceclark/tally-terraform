@@ -15,7 +15,12 @@ from .fakes import EVEN_SPLIT, LEDGER, REPLY, SETTLEMENT, FakeAnthropic, Step, t
 
 @pytest.fixture
 def settings() -> Settings:
-    return Settings(agent_id="agent_test", agent_version=2, environment_id="env_test")
+    return Settings(
+        agent_id="agent_test",
+        agent_version=2,
+        environment_id="env_test",
+        request_timeout_seconds=120,
+    )
 
 
 def verdicts(fake: FakeAnthropic, session_id: str) -> list[str]:
