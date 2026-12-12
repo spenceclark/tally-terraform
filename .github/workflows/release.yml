@@ -223,6 +223,9 @@ jobs:
   verify:
     name: smoke test the deployed app
     needs: deploy
+    # Explicit, or a rollback (whose build was skipped) would skip this too: GitHub skips a job
+    # when anything upstream was skipped, unless the job says otherwise.
+    if: ${{ !cancelled() && needs.deploy.result == 'success' }}
     runs-on: ubuntu-24.04
     environment: production
     timeout-minutes: 10
