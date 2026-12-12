@@ -1,0 +1,28 @@
+# Pods in namespace tally, sampled every second from a laptop (UTC, 12 Dec); a line only when something changed.
+# Covers the V3 release (11:25), the rollback (11:31) and the fix forward (11:36). vN = tally/agent-version label.
+11:23:12 tally-544bb549-v9799 1/1 Running restarts=0 v2; 
+11:25:42 tally-544bb549-v9799 1/1 Running restarts=0 v2; tally-56fbf6d999-bltdj 0/1 ContainerCreating restarts=0 v3; 
+11:25:51 tally-544bb549-v9799 1/1 Running restarts=0 v2; tally-56fbf6d999-bltdj 0/1 Running restarts=0 v3; 
+11:25:56 tally-544bb549-v9799 1/1 Running restarts=0 v2; tally-56fbf6d999-bltdj 0/1 Running restarts=1 v3; 
+11:26:00 tally-544bb549-v9799 1/1 Running restarts=0 v2; tally-56fbf6d999-bltdj 0/1 Error restarts=1 v3; 
+11:26:02 tally-544bb549-v9799 1/1 Running restarts=0 v2; tally-56fbf6d999-bltdj 0/1 CrashLoopBackOff restarts=1 v3; 
+11:26:13 tally-544bb549-v9799 1/1 Running restarts=0 v2; tally-56fbf6d999-bltdj 0/1 Running restarts=2 v3; 
+11:26:18 tally-544bb549-v9799 1/1 Running restarts=0 v2; tally-56fbf6d999-bltdj 0/1 Error restarts=2 v3; 
+11:26:21 tally-544bb549-v9799 1/1 Running restarts=0 v2; tally-56fbf6d999-bltdj 0/1 CrashLoopBackOff restarts=2 v3; 
+11:26:42 tally-544bb549-v9799 1/1 Running restarts=0 v2; tally-56fbf6d999-bltdj 0/1 Running restarts=3 v3; 
+11:26:46 tally-544bb549-v9799 1/1 Running restarts=0 v2; tally-56fbf6d999-bltdj 0/1 Error restarts=3 v3; 
+11:27:02 tally-544bb549-v9799 1/1 Running restarts=0 v2; tally-56fbf6d999-bltdj 0/1 CrashLoopBackOff restarts=3 v3; 
+11:27:30 tally-544bb549-v9799 1/1 Running restarts=0 v2; tally-56fbf6d999-bltdj 0/1 Running restarts=4 v3; 
+11:27:34 tally-544bb549-v9799 1/1 Running restarts=0 v2; tally-56fbf6d999-bltdj 0/1 Error restarts=4 v3; 
+11:27:42 tally-544bb549-v9799 1/1 Running restarts=0 v2; tally-56fbf6d999-bltdj 0/1 CrashLoopBackOff restarts=4 v3; 
+11:28:55 tally-544bb549-v9799 1/1 Running restarts=0 v2; tally-56fbf6d999-bltdj 0/1 Running restarts=5 v3; 
+11:28:59 tally-544bb549-v9799 1/1 Running restarts=0 v2; tally-56fbf6d999-bltdj 0/1 Error restarts=5 v3; 
+11:29:02 tally-544bb549-v9799 1/1 Running restarts=0 v2; tally-56fbf6d999-bltdj 0/1 CrashLoopBackOff restarts=5 v3; 
+11:31:21 tally-544bb549-v9799 1/1 Running restarts=0 v2; tally-56fbf6d999-bltdj 0/1 Terminating restarts=5 v3; 
+11:31:24 tally-544bb549-v9799 1/1 Running restarts=0 v2; 
+--- fix-forward release
+11:36:22 tally-544bb549-v9799 1/1 Running restarts=0 v2; tally-9845b5dcf-qhsh4 0/1 ContainerCreating restarts=0 v3; 
+11:36:33 tally-544bb549-v9799 1/1 Running restarts=0 v2; tally-9845b5dcf-qhsh4 0/1 Running restarts=0 v3; 
+11:36:45 tally-544bb549-v9799 1/1 Running restarts=0 v2; tally-9845b5dcf-qhsh4 1/1 Running restarts=0 v3; 
+11:36:49 tally-544bb549-v9799 1/1 Terminating restarts=0 v2; tally-9845b5dcf-qhsh4 1/1 Running restarts=0 v3; 
+11:36:56 tally-9845b5dcf-qhsh4 1/1 Running restarts=0 v3; 

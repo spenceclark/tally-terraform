@@ -1,0 +1,544 @@
+# Experiment, step 4: rollback to 45b82cd + agent v2 while V3 was crash-looping.
+# https://github.com/spenceclark/tally-terraform/actions/runs/48968998014
+terraform apply	Set up job	﻿2026-12-12T11:31:00.7641140Z Current runner version: '2.338.2'
+terraform apply	Set up job	2026-12-12T11:31:00.7679243Z ##[group]Runner Image Provisioner
+terraform apply	Set up job	2026-12-12T11:31:00.7681192Z Hosted Compute Agent
+terraform apply	Set up job	2026-12-12T11:31:00.7682167Z Version: 20261111.635
+terraform apply	Set up job	2026-12-12T11:31:00.7683397Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+terraform apply	Set up job	2026-12-12T11:31:00.7684604Z Build Date: 2026-11-11T01:49:01Z
+terraform apply	Set up job	2026-12-12T11:31:00.7685627Z Worker ID: {f5777456-a93c-4635-82f2-28f0087c1283}
+terraform apply	Set up job	2026-12-12T11:31:00.7686921Z Region: eastus2
+terraform apply	Set up job	2026-12-12T11:31:00.7687912Z Cloud: Azure
+terraform apply	Set up job	2026-12-12T11:31:00.7688814Z ##[endgroup]
+terraform apply	Set up job	2026-12-12T11:31:00.7690836Z ##[group]Operating System
+terraform apply	Set up job	2026-12-12T11:31:00.7691824Z Ubuntu
+terraform apply	Set up job	2026-12-12T11:31:00.7693091Z 24.04.5
+terraform apply	Set up job	2026-12-12T11:31:00.7693911Z LTS
+terraform apply	Set up job	2026-12-12T11:31:00.7694820Z ##[endgroup]
+terraform apply	Set up job	2026-12-12T11:31:00.7695654Z ##[group]Runner Image
+terraform apply	Set up job	2026-12-12T11:31:00.7696648Z Image: ubuntu-24.04
+terraform apply	Set up job	2026-12-12T11:31:00.7697463Z Version: 20261129.29.1
+terraform apply	Set up job	2026-12-12T11:31:00.7699084Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+terraform apply	Set up job	2026-12-12T11:31:00.7701761Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+terraform apply	Set up job	2026-12-12T11:31:00.7704315Z ##[endgroup]
+terraform apply	Set up job	2026-12-12T11:31:00.7705885Z ##[group]GITHUB_TOKEN Permissions
+terraform apply	Set up job	2026-12-12T11:31:00.7709186Z Contents: read
+terraform apply	Set up job	2026-12-12T11:31:00.7710085Z Metadata: read
+terraform apply	Set up job	2026-12-12T11:31:00.7711018Z ##[endgroup]
+terraform apply	Set up job	2026-12-12T11:31:00.7714078Z Secret source: Actions
+terraform apply	Set up job	2026-12-12T11:31:00.7715570Z Cache mode: write
+terraform apply	Set up job	2026-12-12T11:31:00.7717110Z Prepare workflow directory
+terraform apply	Set up job	2026-12-12T11:31:00.8496506Z Prepare all required actions
+terraform apply	Set up job	2026-12-12T11:31:00.8601133Z Getting action download info
+terraform apply	Set up job	2026-12-12T11:31:01.2134900Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+terraform apply	Set up job	2026-12-12T11:31:01.3438050Z Download action repository 'hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e' (SHA:dfe3c3f87815947d99a8997f908cb6525fc44e9e)
+terraform apply	Set up job	2026-12-12T11:31:01.5255811Z Download action repository 'digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f' (SHA:3cb3953159719656269e044e0e24ca16dd2a690f)
+terraform apply	Set up job	2026-12-12T11:31:01.6812116Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+terraform apply	Set up job	2026-12-12T11:31:01.9473502Z Complete job name: terraform apply
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-12T11:31:02.0467998Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.0469860Z with:
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.0471008Z   repository: spenceclark/tally-terraform
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.0480513Z   token: ***
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.0481614Z   ssh-strict: true
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.0482870Z   ssh-user: git
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.0484012Z   persist-credentials: true
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.0485136Z   clean: true
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.0486225Z   sparse-checkout-cone-mode: true
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.0487414Z   fetch-depth: 1
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.0488430Z   fetch-tags: false
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.0489477Z   show-progress: true
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.0490588Z   lfs: false
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.0491542Z   submodules: false
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.0494141Z   allow-unsafe-pr-checkout: false
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.0495773Z env:
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.0496657Z   CLUSTER: tally
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.0497727Z   TF_IN_AUTOMATION: 1
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.0498737Z   TF_INPUT: 0
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.0500036Z   AWS_ACCESS_KEY_ID: ***
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.0501477Z   AWS_SECRET_ACCESS_KEY: ***
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.0503203Z   TF_VAR_anthropic_organization_id: 4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.0505079Z   TF_VAR_anthropic_workspace_id: wrkspc_014xvGUma5K8bdDv1k48UgJt
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.0507551Z   TF_VAR_image: ghcr.io/spenceclark/tally-terraform@sha256:76fc8819307f80e5f5467fdde996bb3139991109ac0b927feb8d9625824a0da4
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.0510159Z   TF_VAR_commit: 45b82cd8670361ee23585dfad6be78fe82b9a76d
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.0511716Z   TF_VAR_pinned_agent_version: 2
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.0512985Z ##[endgroup]
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.3157421Z Syncing repository: spenceclark/tally-terraform
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.3160323Z ##[group]Getting Git version info
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.3162053Z Working directory is '/home/runner/work/tally-terraform/tally-terraform'
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.3164626Z [command]/usr/bin/git version
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.4155717Z git version 2.56.1
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.4177284Z ##[endgroup]
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.4241124Z Deleting the contents of '/home/runner/work/tally-terraform/tally-terraform'
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.4246097Z ##[group]Determining repository object format
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.4249893Z ##[endgroup]
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.4252866Z ##[group]Initializing the repository
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.4255720Z [command]/usr/bin/git init /home/runner/work/tally-terraform/tally-terraform
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.4703016Z hint: Using 'master' as the name for the initial branch. This default branch name
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.4706115Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.4708878Z hint: to use in all of your new repositories, which will suppress this warning,
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.4710790Z hint: call:
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.4712081Z hint:
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.4715430Z hint:
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.4716705Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.4719035Z hint: 'development'. The just-created branch can be renamed via this command:
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.4720580Z hint:
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.4721680Z hint: 	git branch -m <name>
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.4723043Z hint:
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.4727226Z Initialized empty Git repository in /home/runner/work/tally-terraform/tally-terraform/.git/
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.4731344Z [command]/usr/bin/git remote add origin https://github.com/spenceclark/tally-terraform
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.4780432Z ##[endgroup]
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.4783342Z ##[group]Disabling automatic garbage collection
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.4819804Z ##[endgroup]
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.4821852Z ##[group]Setting up auth
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.5849548Z ##[endgroup]
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.5851237Z ##[group]Fetching the repository
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.5863162Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +0f34cf640031559b03fc6cb02681b5c2da7fc01f:refs/remotes/origin/main
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.8562155Z From https://github.com/spenceclark/tally-terraform
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.8564321Z  * [new ref]         0f34cf640031559b03fc6cb02681b5c2da7fc01f -> origin/main
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.8575898Z [command]/usr/bin/git branch --list --remote origin/main
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.8610367Z   origin/main
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.8619931Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.8645398Z 0f34cf640031559b03fc6cb02681b5c2da7fc01f
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.8649935Z ##[endgroup]
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.8652636Z ##[group]Determining the checkout info
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.8655362Z ##[endgroup]
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.8656511Z [command]/usr/bin/git sparse-checkout disable
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.8745353Z ##[group]Checking out the ref
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.8747862Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.8923082Z Switched to a new branch 'main'
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.8929036Z branch 'main' set up to track 'origin/main'.
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.8934240Z ##[endgroup]
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.8973705Z [command]/usr/bin/git log -1 --format=%H
+terraform apply	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:02.8997032Z 0f34cf640031559b03fc6cb02681b5c2da7fc01f
+terraform apply	A rollback names a whole release	﻿2026-12-12T11:31:02.9297684Z ##[group]Run if [ -z "$COMMIT" ] || [ -z "$AGENT_VERSION" ]; then
+terraform apply	A rollback names a whole release	2026-12-12T11:31:02.9299497Z if [ -z "$COMMIT" ] || [ -z "$AGENT_VERSION" ]; then
+terraform apply	A rollback names a whole release	2026-12-12T11:31:02.9301561Z   echo "::error::A rollback needs image, commit and agent_version, all from one release manifest."
+terraform apply	A rollback names a whole release	2026-12-12T11:31:02.9303614Z   exit 1
+terraform apply	A rollback names a whole release	2026-12-12T11:31:02.9304610Z fi
+terraform apply	A rollback names a whole release	2026-12-12T11:31:02.9338955Z shell: /usr/bin/bash -e {0}
+terraform apply	A rollback names a whole release	2026-12-12T11:31:02.9340125Z env:
+terraform apply	A rollback names a whole release	2026-12-12T11:31:02.9341022Z   CLUSTER: tally
+terraform apply	A rollback names a whole release	2026-12-12T11:31:02.9342040Z   TF_IN_AUTOMATION: 1
+terraform apply	A rollback names a whole release	2026-12-12T11:31:02.9343340Z   TF_INPUT: 0
+terraform apply	A rollback names a whole release	2026-12-12T11:31:02.9344631Z   AWS_ACCESS_KEY_ID: ***
+terraform apply	A rollback names a whole release	2026-12-12T11:31:02.9345950Z   AWS_SECRET_ACCESS_KEY: ***
+terraform apply	A rollback names a whole release	2026-12-12T11:31:02.9347378Z   TF_VAR_anthropic_organization_id: 4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7
+terraform apply	A rollback names a whole release	2026-12-12T11:31:02.9349061Z   TF_VAR_anthropic_workspace_id: wrkspc_014xvGUma5K8bdDv1k48UgJt
+terraform apply	A rollback names a whole release	2026-12-12T11:31:02.9351415Z   TF_VAR_image: ghcr.io/spenceclark/tally-terraform@sha256:76fc8819307f80e5f5467fdde996bb3139991109ac0b927feb8d9625824a0da4
+terraform apply	A rollback names a whole release	2026-12-12T11:31:02.9353955Z   TF_VAR_commit: 45b82cd8670361ee23585dfad6be78fe82b9a76d
+terraform apply	A rollback names a whole release	2026-12-12T11:31:02.9355350Z   TF_VAR_pinned_agent_version: 2
+terraform apply	A rollback names a whole release	2026-12-12T11:31:02.9356544Z   COMMIT: 45b82cd8670361ee23585dfad6be78fe82b9a76d
+terraform apply	A rollback names a whole release	2026-12-12T11:31:02.9357813Z   AGENT_VERSION: 2
+terraform apply	A rollback names a whole release	2026-12-12T11:31:02.9358719Z ##[endgroup]
+terraform apply	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	﻿2026-12-12T11:31:02.9568709Z ##[group]Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e
+terraform apply	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:31:02.9570373Z with:
+terraform apply	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:31:02.9571263Z   terraform_version: 1.17.3
+terraform apply	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:31:02.9572759Z   terraform_wrapper: false
+terraform apply	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:31:02.9573941Z   cli_config_credentials_hostname: app.terraform.io
+terraform apply	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:31:02.9575230Z env:
+terraform apply	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:31:02.9576072Z   CLUSTER: tally
+terraform apply	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:31:02.9576976Z   TF_IN_AUTOMATION: 1
+terraform apply	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:31:02.9577995Z   TF_INPUT: 0
+terraform apply	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:31:02.9579139Z   AWS_ACCESS_KEY_ID: ***
+terraform apply	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:31:02.9580520Z   AWS_SECRET_ACCESS_KEY: ***
+terraform apply	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:31:02.9581871Z   TF_VAR_anthropic_organization_id: 4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7
+terraform apply	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:31:02.9583806Z   TF_VAR_anthropic_workspace_id: wrkspc_014xvGUma5K8bdDv1k48UgJt
+terraform apply	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:31:02.9586061Z   TF_VAR_image: ghcr.io/spenceclark/tally-terraform@sha256:76fc8819307f80e5f5467fdde996bb3139991109ac0b927feb8d9625824a0da4
+terraform apply	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:31:02.9588170Z   TF_VAR_commit: 45b82cd8670361ee23585dfad6be78fe82b9a76d
+terraform apply	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:31:02.9589685Z   TF_VAR_pinned_agent_version: 2
+terraform apply	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:31:02.9590801Z ##[endgroup]
+terraform apply	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:31:03.4380792Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/a9fab333-65e4-48fb-b057-60914a89f175
+terraform apply	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	﻿2026-12-12T11:31:04.3870615Z ##[group]Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f
+terraform apply	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:04.3871317Z with:
+terraform apply	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:04.3871780Z   version: 1.173.0
+terraform apply	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:04.3872870Z   token: ***
+terraform apply	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:04.3873412Z   no_auth: false
+terraform apply	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:04.3873811Z env:
+terraform apply	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:04.3874289Z   CLUSTER: tally
+terraform apply	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:04.3874689Z   TF_IN_AUTOMATION: 1
+terraform apply	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:04.3875156Z   TF_INPUT: 0
+terraform apply	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:04.3875643Z   AWS_ACCESS_KEY_ID: ***
+terraform apply	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:04.3876213Z   AWS_SECRET_ACCESS_KEY: ***
+terraform apply	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:04.3876816Z   TF_VAR_anthropic_organization_id: 4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7
+terraform apply	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:04.3877481Z   TF_VAR_anthropic_workspace_id: wrkspc_014xvGUma5K8bdDv1k48UgJt
+terraform apply	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:04.3878332Z   TF_VAR_image: ghcr.io/spenceclark/tally-terraform@sha256:76fc8819307f80e5f5467fdde996bb3139991109ac0b927feb8d9625824a0da4
+terraform apply	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:04.3879208Z   TF_VAR_commit: 45b82cd8670361ee23585dfad6be78fe82b9a76d
+terraform apply	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:04.3879821Z   TF_VAR_pinned_agent_version: 2
+terraform apply	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:04.3880373Z ##[endgroup]
+terraform apply	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:04.4529359Z (node:2347) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+terraform apply	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:04.4531198Z (Use `node --trace-deprecation ...` to show where the warning was created)
+terraform apply	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:04.9519092Z [command]/usr/bin/tar xz --warning=no-unknown-keyword -C /home/runner/work/_temp/f6de61f5-f860-4318-a896-7838102bdae8 -f /home/runner/work/_temp/ca06aff7-8dea-4aa5-9f66-86bfe3f44793
+terraform apply	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:05.4431052Z >>> doctl version v1.173.0 installed to /opt/hostedtoolcache/doctl/1.173.0/x64
+terraform apply	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:05.4435213Z [command]/opt/hostedtoolcache/doctl/1.173.0/x64/doctl auth init -t ***
+terraform apply	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:05.4709192Z Using token for context default
+terraform apply	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:05.4710062Z 
+terraform apply	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:05.6568100Z Validating token... ✔
+terraform apply	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:05.6568693Z 
+terraform apply	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:09.5313282Z >>> Successfully logged into doctl
+terraform apply	Get cluster credentials	﻿2026-12-12T11:31:09.5423515Z ##[group]Run echo "KUBE_CONFIG_PATH=$RUNNER_TEMP/kubeconfig" >> "$GITHUB_ENV"
+terraform apply	Get cluster credentials	2026-12-12T11:31:09.5424851Z echo "KUBE_CONFIG_PATH=$RUNNER_TEMP/kubeconfig" >> "$GITHUB_ENV"
+terraform apply	Get cluster credentials	2026-12-12T11:31:09.5425476Z KUBECONFIG="$RUNNER_TEMP/kubeconfig" \
+terraform apply	Get cluster credentials	2026-12-12T11:31:09.5426117Z   doctl kubernetes cluster kubeconfig save "$CLUSTER" --expiry-seconds 1800 > /dev/null
+terraform apply	Get cluster credentials	2026-12-12T11:31:09.5458308Z shell: /usr/bin/bash -e {0}
+terraform apply	Get cluster credentials	2026-12-12T11:31:09.5458909Z env:
+terraform apply	Get cluster credentials	2026-12-12T11:31:09.5459271Z   CLUSTER: tally
+terraform apply	Get cluster credentials	2026-12-12T11:31:09.5459645Z   TF_IN_AUTOMATION: 1
+terraform apply	Get cluster credentials	2026-12-12T11:31:09.5460064Z   TF_INPUT: 0
+terraform apply	Get cluster credentials	2026-12-12T11:31:09.5460486Z   AWS_ACCESS_KEY_ID: ***
+terraform apply	Get cluster credentials	2026-12-12T11:31:09.5461028Z   AWS_SECRET_ACCESS_KEY: ***
+terraform apply	Get cluster credentials	2026-12-12T11:31:09.5461484Z   TF_VAR_anthropic_organization_id: 4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7
+terraform apply	Get cluster credentials	2026-12-12T11:31:09.5462131Z   TF_VAR_anthropic_workspace_id: wrkspc_014xvGUma5K8bdDv1k48UgJt
+terraform apply	Get cluster credentials	2026-12-12T11:31:09.5463270Z   TF_VAR_image: ghcr.io/spenceclark/tally-terraform@sha256:76fc8819307f80e5f5467fdde996bb3139991109ac0b927feb8d9625824a0da4
+terraform apply	Get cluster credentials	2026-12-12T11:31:09.5464128Z   TF_VAR_commit: 45b82cd8670361ee23585dfad6be78fe82b9a76d
+terraform apply	Get cluster credentials	2026-12-12T11:31:09.5464553Z   TF_VAR_pinned_agent_version: 2
+terraform apply	Get cluster credentials	2026-12-12T11:31:09.5464993Z ##[endgroup]
+terraform apply	Get cluster credentials	2026-12-12T11:31:10.0255209Z W1212 11:31:10.025186    2373 loader.go:222] Config not found: /home/runner/work/_temp/kubeconfig
+terraform apply	Get cluster credentials	2026-12-12T11:31:10.0256890Z Notice: Adding cluster credentials to kubeconfig file found in "/home/runner/work/_temp/kubeconfig"
+terraform apply	Get cluster credentials	2026-12-12T11:31:10.0257847Z Notice: Setting current-context to do-ams3-tally
+terraform apply	Get cluster credentials	2026-12-12T11:31:10.0258835Z W1212 11:31:10.025335    2373 loader.go:222] Config not found: /home/runner/work/_temp/kubeconfig
+terraform apply	Get cluster credentials	2026-12-12T11:31:10.0259832Z W1212 11:31:10.025355    2373 loader.go:222] Config not found: /home/runner/work/_temp/kubeconfig
+terraform apply	Run terraform init -lockfile=readonly	﻿2026-12-12T11:31:10.0335625Z ##[group]Run terraform init -lockfile=readonly
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:10.0336190Z terraform init -lockfile=readonly
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:10.0365087Z shell: /usr/bin/bash -e {0}
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:10.0365538Z env:
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:10.0365929Z   CLUSTER: tally
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:10.0366255Z   TF_IN_AUTOMATION: 1
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:10.0366649Z   TF_INPUT: 0
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:10.0367132Z   AWS_ACCESS_KEY_ID: ***
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:10.0367564Z   AWS_SECRET_ACCESS_KEY: ***
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:10.0368162Z   TF_VAR_anthropic_organization_id: 4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:10.0368711Z   TF_VAR_anthropic_workspace_id: wrkspc_014xvGUma5K8bdDv1k48UgJt
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:10.0369485Z   TF_VAR_image: ghcr.io/spenceclark/tally-terraform@sha256:76fc8819307f80e5f5467fdde996bb3139991109ac0b927feb8d9625824a0da4
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:10.0370140Z   TF_VAR_commit: 45b82cd8670361ee23585dfad6be78fe82b9a76d
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:10.0370654Z   TF_VAR_pinned_agent_version: 2
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:10.0371057Z   KUBE_CONFIG_PATH: /home/runner/work/_temp/kubeconfig
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:10.0371653Z ##[endgroup]
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:10.0724773Z Initializing the backend...
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:10.3635451Z 
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:10.3636260Z Successfully configured the backend "s3"! Terraform will automatically
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:10.3637512Z use this backend unless the backend configuration changes.
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:10.3643018Z 
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:10.7826953Z Initializing provider plugins...
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:10.7828087Z - Reusing version 0.1.0 of anthropics/anthropic from the dependency lock file
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:10.8654938Z - Reusing version 3.6.0 of hashicorp/kubernetes from the dependency lock file
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:11.0021695Z - Installing hashicorp/kubernetes v3.6.0...
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:11.9606555Z - Installed hashicorp/kubernetes v3.6.0 (signed by HashiCorp)
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:12.2707240Z - Installing anthropics/anthropic v0.1.0...
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:13.3160849Z - Installed anthropics/anthropic v0.1.0 (self-signed, key ID A229288ECF8B0305)
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:13.3161988Z Partner and community providers are signed by their developers.
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:13.3163432Z If you'd like to know more about provider signing, you can read about it here:
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:13.3164780Z https://developer.hashicorp.com/terraform/cli/plugins/signing
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:13.3165494Z 
+terraform apply	Run terraform init -lockfile=readonly	2026-12-12T11:31:13.3167030Z Terraform has been successfully initialized!
+terraform apply	terraform plan	﻿2026-12-12T11:31:13.3237181Z ##[group]Run terraform plan -out=release.tfplan
+terraform apply	terraform plan	2026-12-12T11:31:13.3237880Z terraform plan -out=release.tfplan
+terraform apply	terraform plan	2026-12-12T11:31:13.3267062Z shell: /usr/bin/bash -e {0}
+terraform apply	terraform plan	2026-12-12T11:31:13.3267736Z env:
+terraform apply	terraform plan	2026-12-12T11:31:13.3268094Z   CLUSTER: tally
+terraform apply	terraform plan	2026-12-12T11:31:13.3268497Z   TF_IN_AUTOMATION: 1
+terraform apply	terraform plan	2026-12-12T11:31:13.3268833Z   TF_INPUT: 0
+terraform apply	terraform plan	2026-12-12T11:31:13.3269400Z   AWS_ACCESS_KEY_ID: ***
+terraform apply	terraform plan	2026-12-12T11:31:13.3269950Z   AWS_SECRET_ACCESS_KEY: ***
+terraform apply	terraform plan	2026-12-12T11:31:13.3270424Z   TF_VAR_anthropic_organization_id: 4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7
+terraform apply	terraform plan	2026-12-12T11:31:13.3271172Z   TF_VAR_anthropic_workspace_id: wrkspc_014xvGUma5K8bdDv1k48UgJt
+terraform apply	terraform plan	2026-12-12T11:31:13.3271865Z   TF_VAR_image: ghcr.io/spenceclark/tally-terraform@sha256:76fc8819307f80e5f5467fdde996bb3139991109ac0b927feb8d9625824a0da4
+terraform apply	terraform plan	2026-12-12T11:31:13.3272897Z   TF_VAR_commit: 45b82cd8670361ee23585dfad6be78fe82b9a76d
+terraform apply	terraform plan	2026-12-12T11:31:13.3273331Z   TF_VAR_pinned_agent_version: 2
+terraform apply	terraform plan	2026-12-12T11:31:13.3273819Z   KUBE_CONFIG_PATH: /home/runner/work/_temp/kubeconfig
+terraform apply	terraform plan	2026-12-12T11:31:13.3274681Z   ANTHROPIC_API_KEY: ***
+terraform apply	terraform plan	2026-12-12T11:31:13.3275531Z   TF_VAR_anthropic_runtime_api_key: ***
+terraform apply	terraform plan	2026-12-12T11:31:13.3276067Z   TF_VAR_logfire_token: ***
+terraform apply	terraform plan	2026-12-12T11:31:13.3276496Z ##[endgroup]
+terraform apply	terraform plan	2026-12-12T11:31:14.7802629Z kubernetes_namespace_v1.tally: Refreshing state... [id=tally]
+terraform apply	terraform plan	2026-12-12T11:31:14.9189885Z anthropic_beta_environment.tally: Refreshing state... [id=env_01SXABrGWYxCX8Z7DL6eQZtv]
+terraform apply	terraform plan	2026-12-12T11:31:14.9196304Z anthropic_beta_skill.money: Refreshing state... [id=skill_011wvigVTf3JkHwgkr88UD49]
+terraform apply	terraform plan	2026-12-12T11:31:15.0565038Z anthropic_beta_agent.tally: Refreshing state... [id=agent_01XPc6TsdtDjFGXMQJaoup9P]
+terraform apply	terraform plan	2026-12-12T11:31:15.3994927Z kubernetes_secret_v1.tally: Refreshing state... [id=tally/tally]
+terraform apply	terraform plan	2026-12-12T11:31:15.4001742Z kubernetes_service_v1.tally: Refreshing state... [id=tally/tally]
+terraform apply	terraform plan	2026-12-12T11:31:15.6186464Z kubernetes_deployment_v1.tally: Refreshing state... [id=tally/tally]
+terraform apply	terraform plan	2026-12-12T11:31:15.8936843Z 
+terraform apply	terraform plan	2026-12-12T11:31:15.8938183Z Terraform used the selected providers to generate the following execution
+terraform apply	terraform plan	2026-12-12T11:31:15.8939047Z plan. Resource actions are indicated with the following symbols:
+terraform apply	terraform plan	2026-12-12T11:31:15.8939971Z   ~ update in-place
+terraform apply	terraform plan	2026-12-12T11:31:15.8940267Z 
+terraform apply	terraform plan	2026-12-12T11:31:15.8940431Z Terraform will perform the following actions:
+terraform apply	terraform plan	2026-12-12T11:31:15.8940745Z 
+terraform apply	terraform plan	2026-12-12T11:31:15.8941184Z   # kubernetes_deployment_v1.tally will be updated in-place
+terraform apply	terraform plan	2026-12-12T11:31:15.8942217Z   ~ resource "kubernetes_deployment_v1" "tally" {
+terraform apply	terraform plan	2026-12-12T11:31:15.8943026Z         id               = "tally/tally"
+terraform apply	terraform plan	2026-12-12T11:31:15.8943825Z         # (1 unchanged attribute hidden)
+terraform apply	terraform plan	2026-12-12T11:31:15.8944191Z 
+terraform apply	terraform plan	2026-12-12T11:31:15.8944467Z       ~ spec {
+terraform apply	terraform plan	2026-12-12T11:31:15.8945241Z             # (5 unchanged attributes hidden)
+terraform apply	terraform plan	2026-12-12T11:31:15.8945611Z 
+terraform apply	terraform plan	2026-12-12T11:31:15.8945929Z           ~ template {
+terraform apply	terraform plan	2026-12-12T11:31:15.8946569Z               ~ metadata {
+terraform apply	terraform plan	2026-12-12T11:31:15.8947447Z                   ~ labels           = {
+terraform apply	terraform plan	2026-12-12T11:31:15.8948352Z                       ~ "tally/agent-version"    = "3" -> "2"
+terraform apply	terraform plan	2026-12-12T11:31:15.8949369Z                         # (1 unchanged element hidden)
+terraform apply	terraform plan	2026-12-12T11:31:15.8950038Z                     }
+terraform apply	terraform plan	2026-12-12T11:31:15.8950703Z                     name             = null
+terraform apply	terraform plan	2026-12-12T11:31:15.8951506Z                     # (6 unchanged attributes hidden)
+terraform apply	terraform plan	2026-12-12T11:31:15.8952956Z                 }
+terraform apply	terraform plan	2026-12-12T11:31:15.8953611Z               ~ spec {
+terraform apply	terraform plan	2026-12-12T11:31:15.8954285Z                     # (18 unchanged attributes hidden)
+terraform apply	terraform plan	2026-12-12T11:31:15.8954884Z 
+terraform apply	terraform plan	2026-12-12T11:31:15.8955224Z                   ~ container {
+terraform apply	terraform plan	2026-12-12T11:31:15.8957370Z                       ~ image                      = "ghcr.io/spenceclark/tally-terraform@sha256:6b23dcc393758a76643d3c48523a1b23bb500df4648cda118166d26e1a18817e" -> "ghcr.io/spenceclark/tally-terraform@sha256:76fc8819307f80e5f5467fdde996bb3139991109ac0b927feb8d9625824a0da4"
+terraform apply	terraform plan	2026-12-12T11:31:15.8959859Z                         name                       = "tally"
+terraform apply	terraform plan	2026-12-12T11:31:15.8960668Z                         # (10 unchanged attributes hidden)
+terraform apply	terraform plan	2026-12-12T11:31:15.8961091Z 
+terraform apply	terraform plan	2026-12-12T11:31:15.8961449Z                       ~ env {
+terraform apply	terraform plan	2026-12-12T11:31:15.8962234Z                             name  = "TALLY_AGENT_VERSION"
+terraform apply	terraform plan	2026-12-12T11:31:15.8963285Z                           ~ value = "3" -> "2"
+terraform apply	terraform plan	2026-12-12T11:31:15.8964022Z                         }
+terraform apply	terraform plan	2026-12-12T11:31:15.8964762Z                       ~ env {
+terraform apply	terraform plan	2026-12-12T11:31:15.8965447Z                             name  = "TALLY_COMMIT"
+terraform apply	terraform plan	2026-12-12T11:31:15.8966743Z                           ~ value = "0f34cf640031559b03fc6cb02681b5c2da7fc01f" -> "45b82cd8670361ee23585dfad6be78fe82b9a76d"
+terraform apply	terraform plan	2026-12-12T11:31:15.8967903Z                         }
+terraform apply	terraform plan	2026-12-12T11:31:15.8968255Z 
+terraform apply	terraform plan	2026-12-12T11:31:15.8968633Z                         # (10 unchanged blocks hidden)
+terraform apply	terraform plan	2026-12-12T11:31:15.8969368Z                     }
+terraform apply	terraform plan	2026-12-12T11:31:15.8969662Z 
+terraform apply	terraform plan	2026-12-12T11:31:15.8969972Z                     # (1 unchanged block hidden)
+terraform apply	terraform plan	2026-12-12T11:31:15.8970620Z                 }
+terraform apply	terraform plan	2026-12-12T11:31:15.8971086Z             }
+terraform apply	terraform plan	2026-12-12T11:31:15.8971404Z 
+terraform apply	terraform plan	2026-12-12T11:31:15.8971723Z             # (2 unchanged blocks hidden)
+terraform apply	terraform plan	2026-12-12T11:31:15.8972327Z         }
+terraform apply	terraform plan	2026-12-12T11:31:15.8972702Z 
+terraform apply	terraform plan	2026-12-12T11:31:15.8973073Z         # (2 unchanged blocks hidden)
+terraform apply	terraform plan	2026-12-12T11:31:15.8973535Z     }
+terraform apply	terraform plan	2026-12-12T11:31:15.8973795Z 
+terraform apply	terraform plan	2026-12-12T11:31:15.8974193Z Plan: 0 to add, 1 to change, 0 to destroy.
+terraform apply	terraform plan	2026-12-12T11:31:15.8974680Z 
+terraform apply	terraform plan	2026-12-12T11:31:15.8974966Z Changes to Outputs:
+terraform apply	terraform plan	2026-12-12T11:31:15.8975491Z   ~ release = {
+terraform apply	terraform plan	2026-12-12T11:31:15.8976207Z       ~ agent_latest   = 2 -> 3
+terraform apply	terraform plan	2026-12-12T11:31:15.8977104Z         # (10 unchanged attributes hidden)
+terraform apply	terraform plan	2026-12-12T11:31:15.8977798Z     }
+terraform apply	terraform plan	2026-12-12T11:31:15.8978693Z ╷
+terraform apply	terraform plan	2026-12-12T11:31:15.8980890Z │ Warning: Anthropic organization
+terraform apply	terraform plan	2026-12-12T11:31:15.8981971Z │ 
+terraform apply	terraform plan	2026-12-12T11:31:15.8983726Z │   with provider["registry.terraform.io/anthropics/anthropic"],
+terraform apply	terraform plan	2026-12-12T11:31:15.8986515Z │   on main.tf line 126, in provider "anthropic":
+terraform apply	terraform plan	2026-12-12T11:31:15.8987359Z │  126: provider "anthropic" {
+terraform apply	terraform plan	2026-12-12T11:31:15.8988096Z │ 
+terraform apply	terraform plan	2026-12-12T11:31:15.8988729Z │ This run reads and changes resources in workspace
+terraform apply	terraform plan	2026-12-12T11:31:15.8989392Z │ wrkspc_014xvGUma5K8bdDv1k48UgJt of organization
+terraform apply	terraform plan	2026-12-12T11:31:15.8989930Z │ 4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7.
+terraform apply	terraform plan	2026-12-12T11:31:15.8990580Z ╵
+terraform apply	terraform apply	﻿2026-12-12T11:31:16.1371722Z ##[group]Run terraform apply release.tfplan
+terraform apply	terraform apply	2026-12-12T11:31:16.1372265Z terraform apply release.tfplan
+terraform apply	terraform apply	2026-12-12T11:31:16.1399925Z shell: /usr/bin/bash -e {0}
+terraform apply	terraform apply	2026-12-12T11:31:16.1400445Z env:
+terraform apply	terraform apply	2026-12-12T11:31:16.1400831Z   CLUSTER: tally
+terraform apply	terraform apply	2026-12-12T11:31:16.1401191Z   TF_IN_AUTOMATION: 1
+terraform apply	terraform apply	2026-12-12T11:31:16.1401556Z   TF_INPUT: 0
+terraform apply	terraform apply	2026-12-12T11:31:16.1402073Z   AWS_ACCESS_KEY_ID: ***
+terraform apply	terraform apply	2026-12-12T11:31:16.1402690Z   AWS_SECRET_ACCESS_KEY: ***
+terraform apply	terraform apply	2026-12-12T11:31:16.1403195Z   TF_VAR_anthropic_organization_id: 4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7
+terraform apply	terraform apply	2026-12-12T11:31:16.1403832Z   TF_VAR_anthropic_workspace_id: wrkspc_014xvGUma5K8bdDv1k48UgJt
+terraform apply	terraform apply	2026-12-12T11:31:16.1404541Z   TF_VAR_image: ghcr.io/spenceclark/tally-terraform@sha256:76fc8819307f80e5f5467fdde996bb3139991109ac0b927feb8d9625824a0da4
+terraform apply	terraform apply	2026-12-12T11:31:16.1405275Z   TF_VAR_commit: 45b82cd8670361ee23585dfad6be78fe82b9a76d
+terraform apply	terraform apply	2026-12-12T11:31:16.1405754Z   TF_VAR_pinned_agent_version: 2
+terraform apply	terraform apply	2026-12-12T11:31:16.1406181Z   KUBE_CONFIG_PATH: /home/runner/work/_temp/kubeconfig
+terraform apply	terraform apply	2026-12-12T11:31:16.1407038Z   ANTHROPIC_API_KEY: ***
+terraform apply	terraform apply	2026-12-12T11:31:16.1407798Z   TF_VAR_anthropic_runtime_api_key: ***
+terraform apply	terraform apply	2026-12-12T11:31:16.1408365Z   TF_VAR_logfire_token: ***
+terraform apply	terraform apply	2026-12-12T11:31:16.1408735Z ##[endgroup]
+terraform apply	terraform apply	2026-12-12T11:31:17.5581462Z kubernetes_deployment_v1.tally: Modifying... [id=tally/tally]
+terraform apply	terraform apply	2026-12-12T11:31:18.2461328Z kubernetes_deployment_v1.tally: Modifications complete after 0s [id=tally/tally]
+terraform apply	terraform apply	2026-12-12T11:31:18.4844825Z ╷
+terraform apply	terraform apply	2026-12-12T11:31:18.4849356Z │ Warning: Anthropic organization
+terraform apply	terraform apply	2026-12-12T11:31:18.4850227Z │ 
+terraform apply	terraform apply	2026-12-12T11:31:18.4851651Z │   with provider["registry.terraform.io/anthropics/anthropic"],
+terraform apply	terraform apply	2026-12-12T11:31:18.4852834Z │   on main.tf line 126, in provider "anthropic":
+terraform apply	terraform apply	2026-12-12T11:31:18.4853931Z │  126: provider "anthropic" {
+terraform apply	terraform apply	2026-12-12T11:31:18.4854664Z │ 
+terraform apply	terraform apply	2026-12-12T11:31:18.4856498Z │ This run reads and changes resources in workspace
+terraform apply	terraform apply	2026-12-12T11:31:18.4857693Z │ wrkspc_014xvGUma5K8bdDv1k48UgJt of organization
+terraform apply	terraform apply	2026-12-12T11:31:18.4860475Z │ 4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7.
+terraform apply	terraform apply	2026-12-12T11:31:18.4861212Z ╵
+terraform apply	terraform apply	2026-12-12T11:31:18.7054418Z 
+terraform apply	terraform apply	2026-12-12T11:31:18.7055122Z Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+terraform apply	terraform apply	2026-12-12T11:31:18.7055688Z 
+terraform apply	terraform apply	2026-12-12T11:31:18.7056080Z Outputs:
+terraform apply	terraform apply	2026-12-12T11:31:18.7056228Z 
+terraform apply	terraform apply	2026-12-12T11:31:18.7056412Z release = {
+terraform apply	terraform apply	2026-12-12T11:31:18.7056882Z   "agent_id" = "agent_01XPc6TsdtDjFGXMQJaoup9P"
+terraform apply	terraform apply	2026-12-12T11:31:18.7057278Z   "agent_latest" = 3
+terraform apply	terraform apply	2026-12-12T11:31:18.7057694Z   "agent_version" = 2
+terraform apply	terraform apply	2026-12-12T11:31:18.7058066Z   "commit" = "45b82cd8670361ee23585dfad6be78fe82b9a76d"
+terraform apply	terraform apply	2026-12-12T11:31:18.7058540Z   "deployment" = "tally"
+terraform apply	terraform apply	2026-12-12T11:31:18.7058920Z   "environment_id" = "env_01SXABrGWYxCX8Z7DL6eQZtv"
+terraform apply	terraform apply	2026-12-12T11:31:18.7059654Z   "image" = "ghcr.io/spenceclark/tally-terraform@sha256:76fc8819307f80e5f5467fdde996bb3139991109ac0b927feb8d9625824a0da4"
+terraform apply	terraform apply	2026-12-12T11:31:18.7060294Z   "namespace" = "tally"
+terraform apply	terraform apply	2026-12-12T11:31:18.7060636Z   "pinned" = true
+terraform apply	terraform apply	2026-12-12T11:31:18.7061018Z   "skill_id" = "skill_011wvigVTf3JkHwgkr88UD49"
+terraform apply	terraform apply	2026-12-12T11:31:18.7061475Z   "skill_version" = "skver_01B6KM41Hi6REpLdTcrojUAW"
+terraform apply	terraform apply	2026-12-12T11:31:18.7061910Z }
+terraform apply	Record the release	﻿2026-12-12T11:31:18.7140183Z ##[group]Run release=$(terraform output -json release)
+terraform apply	Record the release	2026-12-12T11:31:18.7141056Z release=$(terraform output -json release)
+terraform apply	Record the release	2026-12-12T11:31:18.7141798Z echo "release=$release" >> "$GITHUB_OUTPUT"
+terraform apply	Record the release	2026-12-12T11:31:18.7142648Z {
+terraform apply	Record the release	2026-12-12T11:31:18.7143187Z   echo "## Release"
+terraform apply	Record the release	2026-12-12T11:31:18.7143793Z   echo
+terraform apply	Record the release	2026-12-12T11:31:18.7144277Z   echo '```json'
+terraform apply	Record the release	2026-12-12T11:31:18.7144832Z   echo "$release" | jq .
+terraform apply	Record the release	2026-12-12T11:31:18.7145316Z   echo '```'
+terraform apply	Record the release	2026-12-12T11:31:18.7145951Z } >> "$GITHUB_STEP_SUMMARY"
+terraform apply	Record the release	2026-12-12T11:31:18.7146604Z echo "$release" | jq . > "$RUNNER_TEMP/release.json"
+terraform apply	Record the release	2026-12-12T11:31:18.7183802Z shell: /usr/bin/bash -e {0}
+terraform apply	Record the release	2026-12-12T11:31:18.7184424Z env:
+terraform apply	Record the release	2026-12-12T11:31:18.7184738Z   CLUSTER: tally
+terraform apply	Record the release	2026-12-12T11:31:18.7185145Z   TF_IN_AUTOMATION: 1
+terraform apply	Record the release	2026-12-12T11:31:18.7185473Z   TF_INPUT: 0
+terraform apply	Record the release	2026-12-12T11:31:18.7185968Z   AWS_ACCESS_KEY_ID: ***
+terraform apply	Record the release	2026-12-12T11:31:18.7186600Z   AWS_SECRET_ACCESS_KEY: ***
+terraform apply	Record the release	2026-12-12T11:31:18.7187458Z   TF_VAR_anthropic_organization_id: 4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7
+terraform apply	Record the release	2026-12-12T11:31:18.7188233Z   TF_VAR_anthropic_workspace_id: wrkspc_014xvGUma5K8bdDv1k48UgJt
+terraform apply	Record the release	2026-12-12T11:31:18.7189370Z   TF_VAR_image: ghcr.io/spenceclark/tally-terraform@sha256:76fc8819307f80e5f5467fdde996bb3139991109ac0b927feb8d9625824a0da4
+terraform apply	Record the release	2026-12-12T11:31:18.7190396Z   TF_VAR_commit: 45b82cd8670361ee23585dfad6be78fe82b9a76d
+terraform apply	Record the release	2026-12-12T11:31:18.7191004Z   TF_VAR_pinned_agent_version: 2
+terraform apply	Record the release	2026-12-12T11:31:18.7191515Z   KUBE_CONFIG_PATH: /home/runner/work/_temp/kubeconfig
+terraform apply	Record the release	2026-12-12T11:31:18.7191956Z ##[endgroup]
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	﻿2026-12-12T11:31:19.5643436Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.5644025Z with:
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.5644399Z   name: release-0f34cf640031559b03fc6cb02681b5c2da7fc01f
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.5644928Z   path: /home/runner/work/_temp/release.json
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.5645339Z   if-no-files-found: warn
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.5645708Z   compression-level: 6
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.5646215Z   overwrite: false
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.5646608Z   include-hidden-files: false
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.5646984Z   archive: true
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.5647335Z env:
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.5647646Z   CLUSTER: tally
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.5648017Z   TF_IN_AUTOMATION: 1
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.5648350Z   TF_INPUT: 0
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.5648857Z   AWS_ACCESS_KEY_ID: ***
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.5649304Z   AWS_SECRET_ACCESS_KEY: ***
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.5649801Z   TF_VAR_anthropic_organization_id: 4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.5650359Z   TF_VAR_anthropic_workspace_id: wrkspc_014xvGUma5K8bdDv1k48UgJt
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.5651220Z   TF_VAR_image: ghcr.io/spenceclark/tally-terraform@sha256:76fc8819307f80e5f5467fdde996bb3139991109ac0b927feb8d9625824a0da4
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.5651886Z   TF_VAR_commit: 45b82cd8670361ee23585dfad6be78fe82b9a76d
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.5652527Z   TF_VAR_pinned_agent_version: 2
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.5653109Z   KUBE_CONFIG_PATH: /home/runner/work/_temp/kubeconfig
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.5653592Z ##[endgroup]
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.7060067Z With the provided path, there will be 1 file uploaded
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.7064724Z Artifact name is valid!
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.7065275Z Root directory input is valid!
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.9010983Z Uploading artifact: release-0f34cf640031559b03fc6cb02681b5c2da7fc01f.zip
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.9047958Z Beginning upload of artifact content to blob storage
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.9738805Z Uploaded bytes 475
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.9879564Z Finished uploading artifact content to blob storage!
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.9880760Z SHA256 digest of uploaded artifact is 032af32fd27c1ae25a260571ee5798d2f1cbead716ce8e175dbae9dc9b285c15
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:19.9882056Z Finalizing artifact upload
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:20.4817124Z Artifact release-0f34cf640031559b03fc6cb02681b5c2da7fc01f successfully finalized. Artifact ID 16614377182
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:20.4818676Z Artifact release-0f34cf640031559b03fc6cb02681b5c2da7fc01f has been successfully uploaded! Final size is 475 bytes. Artifact ID is 16614377182
+terraform apply	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-12T11:31:20.4821485Z Artifact download URL: https://github.com/spenceclark/tally-terraform/actions/runs/48968998014/artifacts/16614377182
+terraform apply	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:20.5893193Z [command]/usr/bin/git version
+terraform apply	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:31:20.5935770Z git version 2.56.1
+terraform apply	Complete job	﻿2026-12-12T11:31:20.7119991Z Evaluate and set job outputs
+terraform apply	Complete job	2026-12-12T11:31:20.7127973Z Set output 'release'
+smoke test the deployed app	Set up job	﻿2026-12-12T11:31:32.1072399Z Current runner version: '2.338.2'
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1097917Z ##[group]Runner Image Provisioner
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1098845Z Hosted Compute Agent
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1099563Z Version: 20261111.635
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1100248Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1101263Z Build Date: 2026-11-11T01:49:01Z
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1102053Z Worker ID: {e8c20fd9-1426-43a7-9858-33066e08ac4b}
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1102794Z Region: westus3
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1103356Z Cloud: Azure
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1103990Z ##[endgroup]
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1105564Z ##[group]Operating System
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1106315Z Ubuntu
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1106873Z 24.04.5
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1107405Z LTS
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1108016Z ##[endgroup]
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1108631Z ##[group]Runner Image
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1109342Z Image: ubuntu-24.04
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1109937Z Version: 20261129.29.1
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1111272Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1113179Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1114226Z ##[endgroup]
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1115360Z ##[group]GITHUB_TOKEN Permissions
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1117527Z Contents: read
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1118234Z Metadata: read
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1119235Z ##[endgroup]
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1121616Z Secret source: Actions
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1122583Z Cache mode: write
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1123701Z Prepare workflow directory
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1699624Z Prepare all required actions
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.1770045Z Getting action download info
+smoke test the deployed app	Set up job	2026-12-12T11:31:32.5799813Z Download action repository 'digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f' (SHA:3cb3953159719656269e044e0e24ca16dd2a690f)
+smoke test the deployed app	Set up job	2026-12-12T11:31:33.0158516Z Download action repository 'azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e' (SHA:bda439f5f36b99b262ebdcd3613869bddb064c8e)
+smoke test the deployed app	Set up job	2026-12-12T11:31:33.5104833Z Complete job name: smoke test the deployed app
+smoke test the deployed app	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	﻿2026-12-12T11:31:33.5854161Z ##[group]Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f
+smoke test the deployed app	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:33.5855459Z with:
+smoke test the deployed app	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:33.5855954Z   version: 1.173.0
+smoke test the deployed app	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:33.5856838Z   token: ***
+smoke test the deployed app	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:33.5857326Z   no_auth: false
+smoke test the deployed app	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:33.5858022Z env:
+smoke test the deployed app	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:33.5858489Z   CLUSTER: tally
+smoke test the deployed app	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:33.5861669Z   RELEASE: {"agent_id":"agent_01XPc6TsdtDjFGXMQJaoup9P","agent_latest":3,"agent_version":2,"commit":"45b82cd8670361ee23585dfad6be78fe82b9a76d","deployment":"tally","environment_id":"env_01SXABrGWYxCX8Z7DL6eQZtv","image":"ghcr.io/spenceclark/tally-terraform@sha256:76fc8819307f80e5f5467fdde996bb3139991109ac0b927feb8d9625824a0da4","namespace":"tally","pinned":true,"skill_id":"skill_011wvigVTf3JkHwgkr88UD49","skill_version":"skver_01B6KM41Hi6REpLdTcrojUAW"}
+smoke test the deployed app	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:33.5864805Z ##[endgroup]
+smoke test the deployed app	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:33.8687366Z (node:2235) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+smoke test the deployed app	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:33.8692143Z (Use `node --trace-deprecation ...` to show where the warning was created)
+smoke test the deployed app	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:34.4624350Z [command]/usr/bin/tar xz --warning=no-unknown-keyword -C /home/runner/work/_temp/1168fcea-fc2e-4fa7-8156-2145d039dfce -f /home/runner/work/_temp/8e05b7be-efbd-4241-ab21-9e6be1323f9c
+smoke test the deployed app	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:34.7737114Z >>> doctl version v1.173.0 installed to /opt/hostedtoolcache/doctl/1.173.0/x64
+smoke test the deployed app	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:34.7746520Z [command]/opt/hostedtoolcache/doctl/1.173.0/x64/doctl auth init -t ***
+smoke test the deployed app	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:34.8015405Z Using token for context default
+smoke test the deployed app	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:34.8016428Z 
+smoke test the deployed app	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:35.0879682Z Validating token... ✔
+smoke test the deployed app	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:35.0881520Z 
+smoke test the deployed app	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:31:38.9352361Z >>> Successfully logged into doctl
+smoke test the deployed app	Run azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e	﻿2026-12-12T11:31:38.9574387Z ##[group]Run azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e
+smoke test the deployed app	Run azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e	2026-12-12T11:31:38.9575165Z with:
+smoke test the deployed app	Run azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e	2026-12-12T11:31:38.9575417Z   version: v1.37.0
+smoke test the deployed app	Run azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e	2026-12-12T11:31:38.9575729Z   downloadBaseURL: https://dl.k8s.io
+smoke test the deployed app	Run azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e	2026-12-12T11:31:38.9576041Z env:
+smoke test the deployed app	Run azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e	2026-12-12T11:31:38.9576268Z   CLUSTER: tally
+smoke test the deployed app	Run azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e	2026-12-12T11:31:38.9577921Z   RELEASE: {"agent_id":"agent_01XPc6TsdtDjFGXMQJaoup9P","agent_latest":3,"agent_version":2,"commit":"45b82cd8670361ee23585dfad6be78fe82b9a76d","deployment":"tally","environment_id":"env_01SXABrGWYxCX8Z7DL6eQZtv","image":"ghcr.io/spenceclark/tally-terraform@sha256:76fc8819307f80e5f5467fdde996bb3139991109ac0b927feb8d9625824a0da4","namespace":"tally","pinned":true,"skill_id":"skill_011wvigVTf3JkHwgkr88UD49","skill_version":"skver_01B6KM41Hi6REpLdTcrojUAW"}
+smoke test the deployed app	Run azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e	2026-12-12T11:31:38.9579624Z ##[endgroup]
+smoke test the deployed app	Smoke test	﻿2026-12-12T11:31:39.4893664Z ##[group]Run doctl kubernetes cluster kubeconfig save "$CLUSTER" --expiry-seconds 900 > /dev/null
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4894491Z doctl kubernetes cluster kubeconfig save "$CLUSTER" --expiry-seconds 900 > /dev/null
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4895015Z ns=$(jq -r .namespace <<< "$RELEASE")
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4895399Z kubectl -n "$ns" rollout status deployment/tally --timeout=2m
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4895847Z kubectl -n "$ns" get pods -L tally/agent-version
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4896198Z 
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4896529Z kubectl -n "$ns" port-forward service/tally 8080:80 > /dev/null 2>&1 &
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4897141Z for _ in $(seq 30); do curl -fsS http://127.0.0.1:8080/healthz > /dev/null 2>&1 && break; sleep 1; done
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4897595Z 
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4897834Z # The pod reports the pairing the apply made.
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4898230Z version=$(curl -fsS http://127.0.0.1:8080/version)
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4898622Z echo "/version: $version"
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4898891Z jq -e --argjson r "$RELEASE" '
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4899319Z   .commit == $r.commit and .agent_id == $r.agent_id and .agent_version == $r.agent_version
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4899914Z ' <<< "$version" > /dev/null || { echo "::error::/version doesn't match the release"; exit 1; }
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4900340Z 
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4900702Z # One real conversation through the pod, using the current contract: a repayment must
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4901595Z # come back as data, which only happens if pod and agent agree on `record_ledger`.
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4902193Z reply=$(curl -fsS --max-time 180 -X POST http://127.0.0.1:8080/api/conversations \
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4902676Z   -H 'Content-Type: application/json' \
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4903224Z   -d '{"question": "Alice paid £30 for lunch for Alice, Bob and Cara. Bob has already paid her back £10."}')
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4903762Z jq -e --argjson r "$RELEASE" '
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4904098Z   .settled and .agent_version == $r.agent_version
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4904476Z   and ((has("repaid") | not) or (.repaid | length) == 1)
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4905094Z ' <<< "$reply" > /dev/null || { echo "::error::The smoke conversation didn't settle with the repayment"; echo "$reply"; exit 1; }
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4905849Z echo "Settled on agent v$(jq -r .agent_version <<< "$reply"): $(jq -r .reply <<< "$reply" | head -c 300)"
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4952071Z shell: /usr/bin/bash -e {0}
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4952352Z env:
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4952546Z   CLUSTER: tally
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4954620Z   RELEASE: {"agent_id":"agent_01XPc6TsdtDjFGXMQJaoup9P","agent_latest":3,"agent_version":2,"commit":"45b82cd8670361ee23585dfad6be78fe82b9a76d","deployment":"tally","environment_id":"env_01SXABrGWYxCX8Z7DL6eQZtv","image":"ghcr.io/spenceclark/tally-terraform@sha256:76fc8819307f80e5f5467fdde996bb3139991109ac0b927feb8d9625824a0da4","namespace":"tally","pinned":true,"skill_id":"skill_011wvigVTf3JkHwgkr88UD49","skill_version":"skver_01B6KM41Hi6REpLdTcrojUAW"}
+smoke test the deployed app	Smoke test	2026-12-12T11:31:39.4956301Z ##[endgroup]
+smoke test the deployed app	Smoke test	2026-12-12T11:31:40.2335155Z Notice: Adding cluster credentials to kubeconfig file found in "/home/runner/.kube/config"
+smoke test the deployed app	Smoke test	2026-12-12T11:31:40.2336179Z Notice: Setting current-context to do-ams3-tally
+smoke test the deployed app	Smoke test	2026-12-12T11:31:41.5588654Z deployment "tally" successfully rolled out
+smoke test the deployed app	Smoke test	2026-12-12T11:31:42.2283245Z NAME                   READY   STATUS    RESTARTS   AGE   AGENT-VERSION
+smoke test the deployed app	Smoke test	2026-12-12T11:31:42.2284226Z tally-544bb549-v9799   1/1     Running   0          13m   2
+smoke test the deployed app	Smoke test	2026-12-12T11:31:45.2365571Z /version: {"commit":"45b82cd8670361ee23585dfad6be78fe82b9a76d","agent_id":"agent_01XPc6TsdtDjFGXMQJaoup9P","agent_version":2,"environment_id":"env_01SXABrGWYxCX8Z7DL6eQZtv"}
+smoke test the deployed app	Smoke test	2026-12-12T11:31:56.1606931Z Settled on agent v2: **Cara pays Alice £10.00.**
+smoke test the deployed app	Smoke test	2026-12-12T11:31:56.1607580Z 
+smoke test the deployed app	Smoke test	2026-12-12T11:31:56.1608500Z Lunch came to £10 each. Bob already paid Alice £10, so that covers his share and he's even. Cara hasn't paid yet, so she owes Alice her £10.
+smoke test the deployed app	Complete job	2026-12-12T11:31:56.2088123Z Terminate orphan process: pid (2322) (kubectl)

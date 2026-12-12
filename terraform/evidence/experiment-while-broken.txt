@@ -1,0 +1,11 @@
+# While V3 was crash-looping (11:30 UTC): /version through the Service, and a new chat.
+{"commit":"45b82cd8670361ee23585dfad6be78fe82b9a76d","agent_id":"agent_01XPc6TsdtDjFGXMQJaoup9P","agent_version":2,"environment_id":"env_01SXABrGWYxCX8Z7DL6eQZtv"}
+{"id":"sesn_0111jSAz8DgUy9wdAouyXSJq","agent_version":2,"settled":true,"repaid":[{"from_person":"Eve","to_person":"Dan","amount":"5.00"}],"reply":"Eve pays Dan **£15.00**.\n\nThe £40 taxi splits evenly, so Eve's share is £20. She already paid Dan back £5, so that comes off. £15 is what's left."}
+
+# Agent versions at that moment: latest 3; v3's prompt has the V3 edit, v1 and v2 don't.
+
+# The v3 pod's crash (last lines of kubectl logs --previous). The truncated input_value ended with the last
+# 22 characters of the Logfire token; they are replaced here. Fixed in PR #7 with hide_input_in_errors.
+pydantic_core._pydantic_core.ValidationError: 1 validation error for Settings
+request_timeout_seconds
+  Field required [type=missing, input_value={'agent_id': 'agent_01XPc...[22 characters of the Logfire token removed]'}, input_type=dict]
