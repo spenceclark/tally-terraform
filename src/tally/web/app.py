@@ -18,6 +18,7 @@ The session pinned its version at creation, and this release's checks only under
 version's tool contract, so an older conversation is read-only here, and vice versa.
 """
 
+import logging
 from collections.abc import Callable, Generator
 from contextlib import contextmanager
 from datetime import datetime
@@ -40,6 +41,16 @@ TITLE_LENGTH = 60
 type SessionId = Annotated[
     str, PathParam(pattern=r"^sesn_[A-Za-z0-9]{1,64}$", description="A session ID, 'sesn_...'")
 ]
+
+
+class HideHealthChecks(logging.Filter):
+    """Drops /healthz from uvicorn's access log: Kubernetes probes it every few seconds, which
+    would otherwise be nearly every line. (uvicorn's access record args are
+    `(client, method, path, http_version, status)`.)"""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        args = record.args
+        return not (isinstance(args, tuple) and len(args) >= 3 and args[2] == "/healthz")
 
 
 class Release(BaseModel):

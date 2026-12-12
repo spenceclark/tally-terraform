@@ -110,3 +110,26 @@ def test_an_unknown_conversation_is_not_found(client: TestClient) -> None:
 )
 def test_bad_requests_are_rejected(client: TestClient, path: str, body: dict[str, str]) -> None:
     assert client.post(path, json=body).status_code == 422
+
+
+def test_health_checks_are_kept_out_of_the_access_log() -> None:
+    import logging
+
+    from tally.web.app import HideHealthChecks
+
+    def access(path: str) -> logging.LogRecord:
+        return logging.LogRecord(
+            "uvicorn.access",
+            logging.INFO,
+            __file__,
+            0,
+            '%s - "%s %s HTTP/%s" %d',
+            ("10.0.0.1:1234", "GET", path, "1.1", 200),
+            None,
+        )
+
+    hide = HideHealthChecks()
+    assert not hide.filter(access("/healthz"))
+    assert hide.filter(access("/version"))
+    assert hide.filter(access("/healthz?full=1"))  # only the exact probe path is hidden
+    assert hide.filter(logging.LogRecord("x", logging.INFO, __file__, 0, "no args", None, None))

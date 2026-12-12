@@ -52,11 +52,18 @@ def main() -> None:
         sys.exit("ANTHROPIC_API_KEY is not set (environment or .env)")
 
     if args.command == "serve":
+        import copy
+
         import uvicorn
+        from uvicorn.config import LOGGING_CONFIG
 
         from tally.web.app import create_app
 
-        uvicorn.run(create_app(settings), host=args.host, port=args.port)
+        # uvicorn's own logging, minus the probes' /healthz lines in the access log.
+        log_config = copy.deepcopy(LOGGING_CONFIG)
+        log_config["filters"] = {"hide_health_checks": {"()": "tally.web.app.HideHealthChecks"}}
+        log_config["handlers"]["access"]["filters"] = ["hide_health_checks"]
+        uvicorn.run(create_app(settings), host=args.host, port=args.port, log_config=log_config)
         return
     if args.command == "eval":
         from tally.evals import main as run_evals
