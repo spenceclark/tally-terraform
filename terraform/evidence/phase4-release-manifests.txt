@@ -1,0 +1,4 @@
+# Release manifests (terraform output release). V1 as last released (5172364), then V2.
+{"agent_id":"agent_01XPc6TsdtDjFGXMQJaoup9P","agent_version":1,"commit":"517236486572be03484c4c5ae31d94fe3c28c0be","deployment":"tally","environment_id":"env_01SXABrGWYxCX8Z7DL6eQZtv","image":"ghcr.io/spenceclark/tally-terraform@sha256:7baab503234214c99f545dca5b92f076f22f3e35f2ce76e2275dbb3a5f9b3ae9","namespace":"tally","skill_id":"skill_011wvigVTf3JkHwgkr88UD49","skill_version":"skver_01B6KM41Hi6REpLdTcrojUAW"}
+{"agent_id":"agent_01XPc6TsdtDjFGXMQJaoup9P","agent_version":2,"commit":"8c663322819e3f55058292fedbc8210046dab54b","deployment":"tally","environment_id":"env_01SXABrGWYxCX8Z7DL6eQZtv","image":"ghcr.io/spenceclark/tally-terraform@sha256:8cb0d5a28d9f7a98a914e8a19e00826d19f24a997761c9308ae26c44f9ddcaf6","namespace":"tally","skill_id":"skill_011wvigVTf3JkHwgkr88UD49","skill_version":"skver_01B6KM41Hi6REpLdTcrojUAW"}
+

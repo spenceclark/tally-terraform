@@ -1,0 +1,2687 @@
+# Release run 3 (merge of PR #3, 8c66332, V2: repayments): https://github.com/spenceclark/tally-terraform/actions/runs/48962875792
+# Post-job cleanup omitted.
+checks / lint, types, tests | ﻿2026-12-12T10:23:34.0104018Z Current runner version: '2.338.2'
+checks / lint, types, tests | ##[group]Runner Image Provisioner
+checks / lint, types, tests | Hosted Compute Agent
+checks / lint, types, tests | Version: 20261111.635
+checks / lint, types, tests | Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+checks / lint, types, tests | Build Date: 2026-11-11T01:49:01Z
+checks / lint, types, tests | Worker ID: {56825650-0d1f-4287-abf0-4a831d098e7b}
+checks / lint, types, tests | Region: us-east-1
+checks / lint, types, tests | Cloud: AWS
+checks / lint, types, tests | ##[endgroup]
+checks / lint, types, tests | ##[group]Operating System
+checks / lint, types, tests | Ubuntu
+checks / lint, types, tests | 24.04.5
+checks / lint, types, tests | LTS
+checks / lint, types, tests | ##[endgroup]
+checks / lint, types, tests | ##[group]Runner Image
+checks / lint, types, tests | Image: ubuntu-24.04
+checks / lint, types, tests | Version: 20261129.29.1
+checks / lint, types, tests | Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+checks / lint, types, tests | Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+checks / lint, types, tests | ##[endgroup]
+checks / lint, types, tests | ##[group]GITHUB_TOKEN Permissions
+checks / lint, types, tests | Contents: read
+checks / lint, types, tests | Metadata: read
+checks / lint, types, tests | ##[endgroup]
+checks / lint, types, tests | Secret source: Actions
+checks / lint, types, tests | Cache mode: write
+checks / lint, types, tests | Prepare workflow directory
+checks / lint, types, tests | Prepare all required actions
+checks / lint, types, tests | Getting action download info
+checks / lint, types, tests | Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+checks / lint, types, tests | Download action repository 'astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951' (SHA:36300bab3f61b84e19f32b6bd26b7897f3c7e951)
+checks / lint, types, tests | Uses: spenceclark/tally-terraform/.github/workflows/checks.yml@refs/heads/main (8c663322819e3f55058292fedbc8210046dab54b)
+checks / lint, types, tests | Complete job name: checks / lint, types, tests
+checks / lint, types, tests | ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+checks / lint, types, tests | with:
+checks / lint, types, tests |   repository: spenceclark/tally-terraform
+checks / lint, types, tests |   token: ***
+checks / lint, types, tests |   ssh-strict: true
+checks / lint, types, tests |   ssh-user: git
+checks / lint, types, tests |   persist-credentials: true
+checks / lint, types, tests |   clean: true
+checks / lint, types, tests |   sparse-checkout-cone-mode: true
+checks / lint, types, tests |   fetch-depth: 1
+checks / lint, types, tests |   fetch-tags: false
+checks / lint, types, tests |   show-progress: true
+checks / lint, types, tests |   lfs: false
+checks / lint, types, tests |   submodules: false
+checks / lint, types, tests |   allow-unsafe-pr-checkout: false
+checks / lint, types, tests | ##[endgroup]
+checks / lint, types, tests | Syncing repository: spenceclark/tally-terraform
+checks / lint, types, tests | ##[group]Getting Git version info
+checks / lint, types, tests | Working directory is '/home/runner/work/tally-terraform/tally-terraform'
+checks / lint, types, tests | [command]/usr/bin/git version
+checks / lint, types, tests | git version 2.56.1
+checks / lint, types, tests | ##[endgroup]
+checks / lint, types, tests | Deleting the contents of '/home/runner/work/tally-terraform/tally-terraform'
+checks / lint, types, tests | ##[group]Determining repository object format
+checks / lint, types, tests | ##[endgroup]
+checks / lint, types, tests | ##[group]Initializing the repository
+checks / lint, types, tests | [command]/usr/bin/git init /home/runner/work/tally-terraform/tally-terraform
+checks / lint, types, tests | hint: Using 'master' as the name for the initial branch. This default branch name
+checks / lint, types, tests | hint: will change to "main" in Git 3.0. To configure the initial branch name
+checks / lint, types, tests | hint: to use in all of your new repositories, which will suppress this warning,
+checks / lint, types, tests | hint: call:
+checks / lint, types, tests | hint:
+checks / lint, types, tests | hint: 
+checks / lint, types, tests | hint:
+checks / lint, types, tests | hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+checks / lint, types, tests | hint: 'development'. The just-created branch can be renamed via this command:
+checks / lint, types, tests | hint:
+checks / lint, types, tests | hint: 
+checks / lint, types, tests | hint:
+checks / lint, types, tests | Initialized empty Git repository in /home/runner/work/tally-terraform/tally-terraform/.git/
+checks / lint, types, tests | [command]/usr/bin/git remote add origin https://github.com/spenceclark/tally-terraform
+checks / lint, types, tests | ##[endgroup]
+checks / lint, types, tests | ##[group]Disabling automatic garbage collection
+checks / lint, types, tests | ##[endgroup]
+checks / lint, types, tests | ##[group]Setting up auth
+checks / lint, types, tests | ##[endgroup]
+checks / lint, types, tests | ##[group]Fetching the repository
+checks / lint, types, tests | [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8c663322819e3f55058292fedbc8210046dab54b:refs/remotes/origin/main
+checks / lint, types, tests | From https://github.com/spenceclark/tally-terraform
+checks / lint, types, tests |  * [new ref]         8c663322819e3f55058292fedbc8210046dab54b -> origin/main
+checks / lint, types, tests | [command]/usr/bin/git branch --list --remote origin/main
+checks / lint, types, tests |   origin/main
+checks / lint, types, tests | [command]/usr/bin/git rev-parse refs/remotes/origin/main
+checks / lint, types, tests | 8c663322819e3f55058292fedbc8210046dab54b
+checks / lint, types, tests | ##[endgroup]
+checks / lint, types, tests | ##[group]Determining the checkout info
+checks / lint, types, tests | ##[endgroup]
+checks / lint, types, tests | [command]/usr/bin/git sparse-checkout disable
+checks / lint, types, tests | ##[group]Checking out the ref
+checks / lint, types, tests | [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+checks / lint, types, tests | Switched to a new branch 'main'
+checks / lint, types, tests | branch 'main' set up to track 'origin/main'.
+checks / lint, types, tests | ##[endgroup]
+checks / lint, types, tests | [command]/usr/bin/git log -1 --format=%H
+checks / lint, types, tests | 8c663322819e3f55058292fedbc8210046dab54b
+checks / lint, types, tests | ##[group]Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+checks / lint, types, tests | with:
+checks / lint, types, tests |   enable-cache: true
+checks / lint, types, tests |   activate-environment: false
+checks / lint, types, tests |   no-project: false
+checks / lint, types, tests |   working-directory: /home/runner/work/tally-terraform/tally-terraform
+checks / lint, types, tests |   require-checksums: false
+checks / lint, types, tests |   github-token: ***
+checks / lint, types, tests |   cache-dependency-glob: **/*requirements*.txt
+checks / lint, types, tests | **/*requirements*.in
+checks / lint, types, tests | **/*constraints*.txt
+checks / lint, types, tests | **/*constraints*.in
+checks / lint, types, tests | **/pyproject.toml
+checks / lint, types, tests | **/uv.lock
+checks / lint, types, tests | **/*.py.lock
+checks / lint, types, tests | 
+checks / lint, types, tests |   restore-cache: true
+checks / lint, types, tests |   save-cache: auto
+checks / lint, types, tests |   prune-cache: false
+checks / lint, types, tests |   cache-python: false
+checks / lint, types, tests |   ignore-nothing-to-cache: false
+checks / lint, types, tests |   ignore-empty-workdir: false
+checks / lint, types, tests |   download-from-astral-mirror: true
+checks / lint, types, tests |   add-problem-matchers: true
+checks / lint, types, tests |   quiet: false
+checks / lint, types, tests |   resolution-strategy: highest
+checks / lint, types, tests | ##[endgroup]
+checks / lint, types, tests | Trying to find version for uv in: /home/runner/work/tally-terraform/tally-terraform/uv.toml
+checks / lint, types, tests | Could not find file: /home/runner/work/tally-terraform/tally-terraform/uv.toml
+checks / lint, types, tests | Trying to find version for uv in: /home/runner/work/tally-terraform/tally-terraform/pyproject.toml
+checks / lint, types, tests | Could not determine uv version from uv.toml or pyproject.toml. Falling back to latest.
+checks / lint, types, tests | Fetching manifest data from https://releases.astral.sh/github/versions/main/v1/uv.ndjson ...
+checks / lint, types, tests | Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.13.14/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+checks / lint, types, tests | [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/d623358f-451e-46ce-b057-c57187df72a3 -f /home/runner/work/_temp/06fe5343-721d-49ad-aca6-f23baa509bd0
+checks / lint, types, tests | Added /home/runner/.local/bin to the path
+checks / lint, types, tests | Added /opt/hostedtoolcache/uv/0.13.14/x86_64 to the path
+checks / lint, types, tests | Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+checks / lint, types, tests | Added /home/runner/work/_temp/uv-python-dir to the path
+checks / lint, types, tests | Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+checks / lint, types, tests | Successfully installed uv version 0.13.14
+checks / lint, types, tests | Searching files using cache dependency glob: /home/runner/work/tally-terraform/tally-terraform/**/*requirements*.txt,/home/runner/work/tally-terraform/tally-terraform/**/*requirements*.in,/home/runner/work/tally-terraform/tally-terraform/**/*constraints*.txt,/home/runner/work/tally-terraform/tally-terraform/**/*constraints*.in,/home/runner/work/tally-terraform/tally-terraform/**/pyproject.toml,/home/runner/work/tally-terraform/tally-terraform/**/uv.lock,/home/runner/work/tally-terraform/tally-terraform/**/*.py.lock
+checks / lint, types, tests | /home/runner/work/tally-terraform/tally-terraform/pyproject.toml
+checks / lint, types, tests | /home/runner/work/tally-terraform/tally-terraform/uv.lock
+checks / lint, types, tests | Found 2 files to hash.
+checks / lint, types, tests | Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-unknown-e382a11ddf9a6926cea64b9fd895bae639b3fa909bb6f428576d2f2c8c698f88
+checks / lint, types, tests | Cache hit for: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-unknown-e382a11ddf9a6926cea64b9fd895bae639b3fa909bb6f428576d2f2c8c698f88
+checks / lint, types, tests | Received 33233783 of 33233783 (100.0%), 114.0 MBs/sec
+checks / lint, types, tests | Cache Size: ~32 MB (33233783 B)
+checks / lint, types, tests | [command]/usr/bin/tar -xf /home/runner/work/_temp/38368f22-66b8-49fb-b217-354d0892d31a/cache.tzst -P -C /home/runner/work/tally-terraform/tally-terraform --use-compress-program unzstd
+checks / lint, types, tests | Cache restored successfully
+checks / lint, types, tests | cache restored from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-unknown-e382a11ddf9a6926cea64b9fd895bae639b3fa909bb6f428576d2f2c8c698f88
+checks / lint, types, tests | ##[group]Run uv sync --locked
+checks / lint, types, tests | uv sync --locked
+checks / lint, types, tests | shell: /usr/bin/bash -e {0}
+checks / lint, types, tests | env:
+checks / lint, types, tests |   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+checks / lint, types, tests |   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+checks / lint, types, tests | ##[endgroup]
+checks / lint, types, tests | Downloading cpython-3.14.10-linux-x86_64-gnu (download) (35.2MiB)
+checks / lint, types, tests |  Downloaded cpython-3.14.10-linux-x86_64-gnu (download)
+checks / lint, types, tests | Using CPython 3.14.10
+checks / lint, types, tests | Creating virtual environment at: .venv
+checks / lint, types, tests | Resolved 69 packages in 0.63ms
+checks / lint, types, tests |    Building tally @ file:///home/runner/work/tally-terraform/tally-terraform
+checks / lint, types, tests | warning: `build_system.requires = ["uv-build>=0.12.13,<0.13.0"]` does not contain the current uv version 0.13.14
+checks / lint, types, tests |       Built tally @ file:///home/runner/work/tally-terraform/tally-terraform
+checks / lint, types, tests | Prepared 1 package in 2ms
+checks / lint, types, tests | Installed 67 packages in 61ms
+checks / lint, types, tests |  + annotated-doc==0.0.7
+checks / lint, types, tests |  + annotated-types==0.8.0
+checks / lint, types, tests |  + anthropic==2.20.0
+checks / lint, types, tests |  + anyio==4.16.0
+checks / lint, types, tests |  + asgiref==3.13.0
+checks / lint, types, tests |  + certifi==2026.11.20
+checks / lint, types, tests |  + charset-normalizer==3.5.3
+checks / lint, types, tests |  + click==8.5.1
+checks / lint, types, tests |  + docstring-parser==0.18.0
+checks / lint, types, tests |  + executing==2.3.0
+checks / lint, types, tests |  + fastapi==0.165.2
+checks / lint, types, tests |  + genai-prices==0.3.0
+checks / lint, types, tests |  + googleapis-common-protos==1.76.0
+checks / lint, types, tests |  + griffelib==2.4.1
+checks / lint, types, tests |  + h11==0.16.0
+checks / lint, types, tests |  + httpcore==1.0.9
+checks / lint, types, tests |  + httpcore2==2.18.1
+checks / lint, types, tests |  + httpx==0.29.0
+checks / lint, types, tests |  + httpx2==2.18.1
+checks / lint, types, tests |  + idna==3.22
+checks / lint, types, tests |  + iniconfig==2.3.1
+checks / lint, types, tests |  + jiter==0.19.0
+checks / lint, types, tests |  + logfire==6.2.0
+checks / lint, types, tests |  + logfire-api==6.2.0
+checks / lint, types, tests |  + logfire-cli==0.1.22
+checks / lint, types, tests |  + logfire-sdk==6.2.0
+checks / lint, types, tests |  + markdown-it-py==4.3.0
+checks / lint, types, tests |  + mdurl==0.1.2
+checks / lint, types, tests |  + nodeenv==1.12.0
+checks / lint, types, tests |  + opentelemetry-api==1.45.3
+checks / lint, types, tests |  + opentelemetry-exporter-http-transport==0.66b3
+checks / lint, types, tests |  + opentelemetry-exporter-otlp-common==0.66b3
+checks / lint, types, tests |  + opentelemetry-exporter-otlp-proto-common==1.45.3
+checks / lint, types, tests |  + opentelemetry-exporter-otlp-proto-http==1.45.3
+checks / lint, types, tests |  + opentelemetry-instrumentation==0.66b3
+checks / lint, types, tests |  + opentelemetry-instrumentation-asgi==0.66b3
+checks / lint, types, tests |  + opentelemetry-instrumentation-fastapi==0.66b3
+checks / lint, types, tests |  + opentelemetry-proto==1.45.3
+checks / lint, types, tests |  + opentelemetry-sdk==1.45.3
+checks / lint, types, tests |  + opentelemetry-semantic-conventions==0.66b3
+checks / lint, types, tests |  + opentelemetry-util-http==0.66b3
+checks / lint, types, tests |  + packaging==26.4
+checks / lint, types, tests |  + pluggy==1.7.0
+checks / lint, types, tests |  + protobuf==7.37.0
+checks / lint, types, tests |  + pydantic==2.14.4
+checks / lint, types, tests |  + pydantic-ai-slim==2.81.0
+checks / lint, types, tests |  + pydantic-core==2.50.5
+checks / lint, types, tests |  + pydantic-evals==2.81.0
+checks / lint, types, tests |  + pydantic-graph==2.81.0
+checks / lint, types, tests |  + pydantic-settings==2.16.4
+checks / lint, types, tests |  + pygments==2.21.0
+checks / lint, types, tests |  + pyright==1.1.414
+checks / lint, types, tests |  + pytest==9.2.0
+checks / lint, types, tests |  + python-dotenv==1.2.4
+checks / lint, types, tests |  + pyyaml==6.0.4
+checks / lint, types, tests |  + requests==2.34.2
+checks / lint, types, tests |  + rich==15.0.0
+checks / lint, types, tests |  + ruff==0.17.7
+checks / lint, types, tests |  + sniffio==1.3.1
+checks / lint, types, tests |  + starlette==1.10.0
+checks / lint, types, tests |  + tally==0.1.0 (from file:///home/runner/work/tally-terraform/tally-terraform)
+checks / lint, types, tests |  + truststore==0.10.5
+checks / lint, types, tests |  + typing-extensions==4.16.0
+checks / lint, types, tests |  + typing-inspection==0.4.5
+checks / lint, types, tests |  + urllib3==2.8.0
+checks / lint, types, tests |  + uvicorn==0.56.0
+checks / lint, types, tests |  + wrapt==2.5.2
+checks / lint, types, tests | ##[group]Run uv run ruff check
+checks / lint, types, tests | uv run ruff check
+checks / lint, types, tests | shell: /usr/bin/bash -e {0}
+checks / lint, types, tests | env:
+checks / lint, types, tests |   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+checks / lint, types, tests |   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+checks / lint, types, tests | ##[endgroup]
+checks / lint, types, tests | All checks passed!
+checks / lint, types, tests | ##[group]Run uv run ruff format --check
+checks / lint, types, tests | uv run ruff format --check
+checks / lint, types, tests | shell: /usr/bin/bash -e {0}
+checks / lint, types, tests | env:
+checks / lint, types, tests |   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+checks / lint, types, tests |   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+checks / lint, types, tests | ##[endgroup]
+checks / lint, types, tests | 20 files already formatted
+checks / lint, types, tests | ##[group]Run uv run pyright
+checks / lint, types, tests | uv run pyright
+checks / lint, types, tests | shell: /usr/bin/bash -e {0}
+checks / lint, types, tests | env:
+checks / lint, types, tests |   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+checks / lint, types, tests |   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+checks / lint, types, tests | ##[endgroup]
+checks / lint, types, tests | 0 errors, 0 warnings, 0 informations
+checks / lint, types, tests | ##[group]Run uv run pytest -q
+checks / lint, types, tests | uv run pytest -q
+checks / lint, types, tests | shell: /usr/bin/bash -e {0}
+checks / lint, types, tests | env:
+checks / lint, types, tests |   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+checks / lint, types, tests |   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+checks / lint, types, tests | ##[endgroup]
+checks / lint, types, tests | .......................................                                  [100%]
+checks / lint, types, tests | 39 passed in 2.43s
+checks / lint, types, tests | UV_CACHE_DIR is already set to /home/runner/work/_temp/setup-uv-cache
+checks / lint, types, tests | UV_PYTHON_INSTALL_DIR is already set to /home/runner/work/_temp/uv-python-dir
+checks / lint, types, tests | Cache hit occurred on key setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-unknown-e382a11ddf9a6926cea64b9fd895bae639b3fa909bb6f428576d2f2c8c698f88, not saving cache.
+checks / lint, types, tests | [command]/usr/bin/git version
+checks / lint, types, tests | git version 2.56.1
+checks / terraform fmt and validate | ﻿2026-12-12T10:23:33.9874811Z Current runner version: '2.338.2'
+checks / terraform fmt and validate | ##[group]Runner Image Provisioner
+checks / terraform fmt and validate | Hosted Compute Agent
+checks / terraform fmt and validate | Version: 20261111.635
+checks / terraform fmt and validate | Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+checks / terraform fmt and validate | Build Date: 2026-11-11T01:49:01Z
+checks / terraform fmt and validate | Worker ID: {5250a905-e735-4ed8-bc80-b3c3b613bef7}
+checks / terraform fmt and validate | Region: eastus
+checks / terraform fmt and validate | Cloud: Azure
+checks / terraform fmt and validate | ##[endgroup]
+checks / terraform fmt and validate | ##[group]Operating System
+checks / terraform fmt and validate | Ubuntu
+checks / terraform fmt and validate | 24.04.5
+checks / terraform fmt and validate | LTS
+checks / terraform fmt and validate | ##[endgroup]
+checks / terraform fmt and validate | ##[group]Runner Image
+checks / terraform fmt and validate | Image: ubuntu-24.04
+checks / terraform fmt and validate | Version: 20261129.29.1
+checks / terraform fmt and validate | Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+checks / terraform fmt and validate | Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+checks / terraform fmt and validate | ##[endgroup]
+checks / terraform fmt and validate | ##[group]GITHUB_TOKEN Permissions
+checks / terraform fmt and validate | Contents: read
+checks / terraform fmt and validate | Metadata: read
+checks / terraform fmt and validate | ##[endgroup]
+checks / terraform fmt and validate | Secret source: Actions
+checks / terraform fmt and validate | Cache mode: write
+checks / terraform fmt and validate | Prepare workflow directory
+checks / terraform fmt and validate | Prepare all required actions
+checks / terraform fmt and validate | Getting action download info
+checks / terraform fmt and validate | Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+checks / terraform fmt and validate | Download action repository 'hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e' (SHA:dfe3c3f87815947d99a8997f908cb6525fc44e9e)
+checks / terraform fmt and validate | Uses: spenceclark/tally-terraform/.github/workflows/checks.yml@refs/heads/main (8c663322819e3f55058292fedbc8210046dab54b)
+checks / terraform fmt and validate | Complete job name: checks / terraform fmt and validate
+checks / terraform fmt and validate | ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+checks / terraform fmt and validate | with:
+checks / terraform fmt and validate |   repository: spenceclark/tally-terraform
+checks / terraform fmt and validate |   token: ***
+checks / terraform fmt and validate |   ssh-strict: true
+checks / terraform fmt and validate |   ssh-user: git
+checks / terraform fmt and validate |   persist-credentials: true
+checks / terraform fmt and validate |   clean: true
+checks / terraform fmt and validate |   sparse-checkout-cone-mode: true
+checks / terraform fmt and validate |   fetch-depth: 1
+checks / terraform fmt and validate |   fetch-tags: false
+checks / terraform fmt and validate |   show-progress: true
+checks / terraform fmt and validate |   lfs: false
+checks / terraform fmt and validate |   submodules: false
+checks / terraform fmt and validate |   allow-unsafe-pr-checkout: false
+checks / terraform fmt and validate | ##[endgroup]
+checks / terraform fmt and validate | Syncing repository: spenceclark/tally-terraform
+checks / terraform fmt and validate | ##[group]Getting Git version info
+checks / terraform fmt and validate | Working directory is '/home/runner/work/tally-terraform/tally-terraform'
+checks / terraform fmt and validate | [command]/usr/bin/git version
+checks / terraform fmt and validate | git version 2.56.1
+checks / terraform fmt and validate | ##[endgroup]
+checks / terraform fmt and validate | Deleting the contents of '/home/runner/work/tally-terraform/tally-terraform'
+checks / terraform fmt and validate | ##[group]Determining repository object format
+checks / terraform fmt and validate | ##[endgroup]
+checks / terraform fmt and validate | ##[group]Initializing the repository
+checks / terraform fmt and validate | [command]/usr/bin/git init /home/runner/work/tally-terraform/tally-terraform
+checks / terraform fmt and validate | hint: Using 'master' as the name for the initial branch. This default branch name
+checks / terraform fmt and validate | hint: will change to "main" in Git 3.0. To configure the initial branch name
+checks / terraform fmt and validate | hint: to use in all of your new repositories, which will suppress this warning,
+checks / terraform fmt and validate | hint: call:
+checks / terraform fmt and validate | hint:
+checks / terraform fmt and validate | hint: 
+checks / terraform fmt and validate | hint:
+checks / terraform fmt and validate | hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+checks / terraform fmt and validate | hint: 'development'. The just-created branch can be renamed via this command:
+checks / terraform fmt and validate | hint:
+checks / terraform fmt and validate | hint: 
+checks / terraform fmt and validate | hint:
+checks / terraform fmt and validate | Initialized empty Git repository in /home/runner/work/tally-terraform/tally-terraform/.git/
+checks / terraform fmt and validate | [command]/usr/bin/git remote add origin https://github.com/spenceclark/tally-terraform
+checks / terraform fmt and validate | ##[endgroup]
+checks / terraform fmt and validate | ##[group]Disabling automatic garbage collection
+checks / terraform fmt and validate | ##[endgroup]
+checks / terraform fmt and validate | ##[group]Setting up auth
+checks / terraform fmt and validate | ##[endgroup]
+checks / terraform fmt and validate | ##[group]Fetching the repository
+checks / terraform fmt and validate | [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8c663322819e3f55058292fedbc8210046dab54b:refs/remotes/origin/main
+checks / terraform fmt and validate | From https://github.com/spenceclark/tally-terraform
+checks / terraform fmt and validate |  * [new ref]         8c663322819e3f55058292fedbc8210046dab54b -> origin/main
+checks / terraform fmt and validate | [command]/usr/bin/git branch --list --remote origin/main
+checks / terraform fmt and validate |   origin/main
+checks / terraform fmt and validate | [command]/usr/bin/git rev-parse refs/remotes/origin/main
+checks / terraform fmt and validate | 8c663322819e3f55058292fedbc8210046dab54b
+checks / terraform fmt and validate | ##[endgroup]
+checks / terraform fmt and validate | ##[group]Determining the checkout info
+checks / terraform fmt and validate | ##[endgroup]
+checks / terraform fmt and validate | [command]/usr/bin/git sparse-checkout disable
+checks / terraform fmt and validate | ##[group]Checking out the ref
+checks / terraform fmt and validate | [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+checks / terraform fmt and validate | Switched to a new branch 'main'
+checks / terraform fmt and validate | branch 'main' set up to track 'origin/main'.
+checks / terraform fmt and validate | ##[endgroup]
+checks / terraform fmt and validate | [command]/usr/bin/git log -1 --format=%H
+checks / terraform fmt and validate | 8c663322819e3f55058292fedbc8210046dab54b
+checks / terraform fmt and validate | ##[group]Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e
+checks / terraform fmt and validate | with:
+checks / terraform fmt and validate |   terraform_version: 1.17.3
+checks / terraform fmt and validate |   terraform_wrapper: false
+checks / terraform fmt and validate |   cli_config_credentials_hostname: app.terraform.io
+checks / terraform fmt and validate | ##[endgroup]
+checks / terraform fmt and validate | [command]/usr/bin/unzip -o -q /home/runner/work/_temp/a11d54a0-0ff1-47b4-ae8c-97f2f18d6d54
+checks / terraform fmt and validate | ##[group]Run terraform fmt -check -recursive terraform
+checks / terraform fmt and validate | terraform fmt -check -recursive terraform
+checks / terraform fmt and validate | shell: /usr/bin/bash -e {0}
+checks / terraform fmt and validate | ##[endgroup]
+checks / terraform fmt and validate | ##[group]Run for stack in platform application; do
+checks / terraform fmt and validate | for stack in platform application; do
+checks / terraform fmt and validate |   terraform -chdir="terraform/$stack" init -backend=false -lockfile=readonly -input=false > /dev/null
+checks / terraform fmt and validate |   terraform -chdir="terraform/$stack" validate
+checks / terraform fmt and validate | done
+checks / terraform fmt and validate | shell: /usr/bin/bash -e {0}
+checks / terraform fmt and validate | ##[endgroup]
+checks / terraform fmt and validate | Success! The configuration is valid.
+checks / terraform fmt and validate | 
+checks / terraform fmt and validate | Success! The configuration is valid.
+checks / terraform fmt and validate | 
+checks / terraform fmt and validate | [command]/usr/bin/git version
+checks / terraform fmt and validate | git version 2.56.1
+build and push the image | ﻿2026-12-12T10:23:59.2611436Z Current runner version: '2.338.2'
+build and push the image | ##[group]Runner Image Provisioner
+build and push the image | Hosted Compute Agent
+build and push the image | Version: 20261111.635
+build and push the image | Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+build and push the image | Build Date: 2026-11-11T01:49:01Z
+build and push the image | Worker ID: {dcf9494f-011b-45d6-a720-04e58278f5bf}
+build and push the image | Region: us-east-1
+build and push the image | Cloud: AWS
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Operating System
+build and push the image | Ubuntu
+build and push the image | 24.04.5
+build and push the image | LTS
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Runner Image
+build and push the image | Image: ubuntu-24.04
+build and push the image | Version: 20261129.29.1
+build and push the image | Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+build and push the image | Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+build and push the image | ##[endgroup]
+build and push the image | ##[group]GITHUB_TOKEN Permissions
+build and push the image | Contents: read
+build and push the image | Metadata: read
+build and push the image | Packages: write
+build and push the image | ##[endgroup]
+build and push the image | Secret source: Actions
+build and push the image | Cache mode: write
+build and push the image | Prepare workflow directory
+build and push the image | Prepare all required actions
+build and push the image | Getting action download info
+build and push the image | Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+build and push the image | Download action repository 'docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069' (SHA:f87e5991a6d7451dcb8d9637bfbc97413f497069)
+build and push the image | Download action repository 'docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550' (SHA:8aa5831fb8d48d8f76594c7ddde61ae58019f550)
+build and push the image | Download action repository 'docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc' (SHA:c3c9e263c25d99ce0380d002d59b67737d91b0dc)
+build and push the image | Complete job name: build and push the image
+build and push the image | ﻿2026-12-12T10:24:01.4431895Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+build and push the image | with:
+build and push the image |   repository: spenceclark/tally-terraform
+build and push the image |   token: ***
+build and push the image |   ssh-strict: true
+build and push the image |   ssh-user: git
+build and push the image |   persist-credentials: true
+build and push the image |   clean: true
+build and push the image |   sparse-checkout-cone-mode: true
+build and push the image |   fetch-depth: 1
+build and push the image |   fetch-tags: false
+build and push the image |   show-progress: true
+build and push the image |   lfs: false
+build and push the image |   submodules: false
+build and push the image |   allow-unsafe-pr-checkout: false
+build and push the image | env:
+build and push the image |   CLUSTER: tally
+build and push the image | ##[endgroup]
+build and push the image | Syncing repository: spenceclark/tally-terraform
+build and push the image | ##[group]Getting Git version info
+build and push the image | Working directory is '/home/runner/work/tally-terraform/tally-terraform'
+build and push the image | [command]/usr/bin/git version
+build and push the image | git version 2.56.1
+build and push the image | ##[endgroup]
+build and push the image | Deleting the contents of '/home/runner/work/tally-terraform/tally-terraform'
+build and push the image | ##[group]Determining repository object format
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Initializing the repository
+build and push the image | [command]/usr/bin/git init /home/runner/work/tally-terraform/tally-terraform
+build and push the image | hint: Using 'master' as the name for the initial branch. This default branch name
+build and push the image | hint: will change to "main" in Git 3.0. To configure the initial branch name
+build and push the image | hint: to use in all of your new repositories, which will suppress this warning,
+build and push the image | hint: call:
+build and push the image | hint:
+build and push the image | hint: 
+build and push the image | hint:
+build and push the image | hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+build and push the image | hint: 'development'. The just-created branch can be renamed via this command:
+build and push the image | hint:
+build and push the image | hint: 
+build and push the image | hint:
+build and push the image | Initialized empty Git repository in /home/runner/work/tally-terraform/tally-terraform/.git/
+build and push the image | [command]/usr/bin/git remote add origin https://github.com/spenceclark/tally-terraform
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Disabling automatic garbage collection
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Setting up auth
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Fetching the repository
+build and push the image | [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8c663322819e3f55058292fedbc8210046dab54b:refs/remotes/origin/main
+build and push the image | From https://github.com/spenceclark/tally-terraform
+build and push the image |  * [new ref]         8c663322819e3f55058292fedbc8210046dab54b -> origin/main
+build and push the image | [command]/usr/bin/git branch --list --remote origin/main
+build and push the image |   origin/main
+build and push the image | [command]/usr/bin/git rev-parse refs/remotes/origin/main
+build and push the image | 8c663322819e3f55058292fedbc8210046dab54b
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Determining the checkout info
+build and push the image | ##[endgroup]
+build and push the image | [command]/usr/bin/git sparse-checkout disable
+build and push the image | ##[group]Checking out the ref
+build and push the image | [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+build and push the image | Switched to a new branch 'main'
+build and push the image | branch 'main' set up to track 'origin/main'.
+build and push the image | ##[endgroup]
+build and push the image | [command]/usr/bin/git log -1 --format=%H
+build and push the image | 8c663322819e3f55058292fedbc8210046dab54b
+build and push the image | ﻿2026-12-12T10:24:05.7701645Z ##[group]Run docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
+build and push the image | with:
+build and push the image |   driver: docker-container
+build and push the image |   use: true
+build and push the image |   keep-state: false
+build and push the image |   cache-binary: true
+build and push the image |   cleanup: true
+build and push the image | env:
+build and push the image |   CLUSTER: tally
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Docker info
+build and push the image | [command]/usr/bin/docker version
+build and push the image | Client: Docker Engine - Community
+build and push the image |  Version:           28.0.4
+build and push the image |  API version:       1.48
+build and push the image |  Go version:        go1.23.7
+build and push the image |  Git commit:        b8034c0
+build and push the image |  Built:             Tue Mar 25 15:07:16 2025
+build and push the image |  OS/Arch:           linux/amd64
+build and push the image |  Context:           default
+build and push the image | 
+build and push the image | Server: Docker Engine - Community
+build and push the image |  Engine:
+build and push the image |   Version:          28.0.4
+build and push the image |   API version:      1.48 (minimum version 1.24)
+build and push the image |   Go version:       go1.23.7
+build and push the image |   Git commit:       6430e49
+build and push the image |   Built:            Tue Mar 25 15:07:16 2025
+build and push the image |   OS/Arch:          linux/amd64
+build and push the image |   Experimental:     false
+build and push the image |  containerd:
+build and push the image |   Version:          v2.4.2
+build and push the image |   GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+build and push the image |  runc:
+build and push the image |   Version:          1.5.3
+build and push the image |   GitCommit:        v1.5.3-0-g46365c62
+build and push the image |  docker-init:
+build and push the image |   Version:          0.19.0
+build and push the image |   GitCommit:        de40ad0
+build and push the image | [command]/usr/bin/docker info
+build and push the image | Client: Docker Engine - Community
+build and push the image |  Version:    28.0.4
+build and push the image |  Context:    default
+build and push the image |  Debug Mode: false
+build and push the image |  Plugins:
+build and push the image |   buildx: Docker Buildx (Docker Inc.)
+build and push the image |     Version:  v0.39.1
+build and push the image |     Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+build and push the image |   compose: Docker Compose (Docker Inc.)
+build and push the image |     Version:  v2.38.2
+build and push the image |     Path:     /usr/libexec/docker/cli-plugins/docker-compose
+build and push the image | 
+build and push the image | Server:
+build and push the image |  Containers: 0
+build and push the image |   Running: 0
+build and push the image |   Paused: 0
+build and push the image |   Stopped: 0
+build and push the image |  Images: 6
+build and push the image |  Server Version: 28.0.4
+build and push the image |  Storage Driver: overlay2
+build and push the image |   Backing Filesystem: extfs
+build and push the image |   Supports d_type: true
+build and push the image |   Using metacopy: false
+build and push the image |   Native Overlay Diff: true
+build and push the image |   userxattr: false
+build and push the image |  Logging Driver: json-file
+build and push the image |  Cgroup Driver: systemd
+build and push the image |  Cgroup Version: 2
+build and push the image |  Plugins:
+build and push the image |   Volume: local
+build and push the image |   Network: bridge host ipvlan macvlan null overlay
+build and push the image |   Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+build and push the image |  Swarm: inactive
+build and push the image |  Runtimes: runc io.containerd.runc.v2
+build and push the image |  Default Runtime: runc
+build and push the image |  Init Binary: docker-init
+build and push the image |  containerd version: b7a25261e029d68978bbf290df0a62fc819b3c51
+build and push the image |  runc version: v1.5.3-0-g46365c62
+build and push the image |  init version: de40ad0
+build and push the image |  Security Options:
+build and push the image |   apparmor
+build and push the image |   seccomp
+build and push the image |    Profile: builtin
+build and push the image |   cgroupns
+build and push the image |  Kernel Version: 7.0.0-1018-aws
+build and push the image |  Operating System: Ubuntu 24.04.5 LTS
+build and push the image |  OSType: linux
+build and push the image |  Architecture: x86_64
+build and push the image |  CPUs: 4
+build and push the image |  Total Memory: 15.33GiB
+build and push the image |  Name: ip-10-0-138-110
+build and push the image |  ID: 84697b20-fa95-4f5f-ac5e-8256fac49dc2
+build and push the image |  Docker Root Dir: /var/lib/docker
+build and push the image |  Debug Mode: false
+build and push the image |  Username: githubactions
+build and push the image |  Experimental: false
+build and push the image |  Insecure Registries:
+build and push the image |   ::1/128
+build and push the image |   127.0.0.0/8
+build and push the image |  Live Restore Enabled: false
+build and push the image | 
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Buildx version
+build and push the image | [command]/usr/bin/docker buildx version
+build and push the image | github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Inspecting default docker context
+build and push the image | [
+build and push the image |   {
+build and push the image |     "Name": "default",
+build and push the image |     "Metadata": {},
+build and push the image |     "Endpoints": {
+build and push the image |       "docker": {
+build and push the image |         "Host": "unix:///var/run/docker.sock",
+build and push the image |         "SkipTLSVerify": false
+build and push the image |       }
+build and push the image |     },
+build and push the image |     "TLSMaterial": {},
+build and push the image |     "Storage": {
+build and push the image |       "MetadataPath": "<IN MEMORY>",
+build and push the image |       "TLSPath": "<IN MEMORY>"
+build and push the image |     }
+build and push the image |   }
+build and push the image | ]
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Pulling BuildKit image(s)
+build and push the image | [command]/usr/bin/docker pull moby/buildkit:buildx-stable-1
+build and push the image | buildx-stable-1: Pulling from moby/buildkit
+build and push the image | 881fc932939e: Pulling fs layer
+build and push the image | 7c0e5f1c34f8: Pulling fs layer
+build and push the image | 82f2ee086c90: Pulling fs layer
+build and push the image | a3f5474d1bb7: Pulling fs layer
+build and push the image | b54a0436d46f: Pulling fs layer
+build and push the image | 76e8d5d386d8: Pulling fs layer
+build and push the image | f543bfdc1d1b: Pulling fs layer
+build and push the image | b54a0436d46f: Waiting
+build and push the image | 76e8d5d386d8: Waiting
+build and push the image | f543bfdc1d1b: Waiting
+build and push the image | a3f5474d1bb7: Waiting
+build and push the image | 82f2ee086c90: Verifying Checksum
+build and push the image | 82f2ee086c90: Download complete
+build and push the image | 881fc932939e: Verifying Checksum
+build and push the image | 881fc932939e: Download complete
+build and push the image | a3f5474d1bb7: Verifying Checksum
+build and push the image | a3f5474d1bb7: Download complete
+build and push the image | 76e8d5d386d8: Verifying Checksum
+build and push the image | 76e8d5d386d8: Download complete
+build and push the image | 7c0e5f1c34f8: Verifying Checksum
+build and push the image | 7c0e5f1c34f8: Download complete
+build and push the image | 881fc932939e: Pull complete
+build and push the image | f543bfdc1d1b: Verifying Checksum
+build and push the image | f543bfdc1d1b: Download complete
+build and push the image | 7c0e5f1c34f8: Pull complete
+build and push the image | 82f2ee086c90: Pull complete
+build and push the image | a3f5474d1bb7: Pull complete
+build and push the image | b54a0436d46f: Verifying Checksum
+build and push the image | b54a0436d46f: Download complete
+build and push the image | b54a0436d46f: Pull complete
+build and push the image | 76e8d5d386d8: Pull complete
+build and push the image | f543bfdc1d1b: Pull complete
+build and push the image | Digest: sha256:806a47f64ca083ba5729962932a9a5221cce2caf09948e20e671161835091f0c
+build and push the image | Status: Downloaded newer image for moby/buildkit:buildx-stable-1
+build and push the image | docker.io/moby/buildkit:buildx-stable-1
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Creating a new builder instance
+build and push the image | [command]/usr/bin/docker buildx create --name builder-352425cf-3411-4d28-b4f3-0280bd8c7311 --driver docker-container --buildkitd-flags --allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host --use
+build and push the image | builder-352425cf-3411-4d28-b4f3-0280bd8c7311
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Booting builder
+build and push the image | [command]/usr/bin/docker buildx inspect --bootstrap --builder builder-352425cf-3411-4d28-b4f3-0280bd8c7311
+build and push the image | #1 [internal] booting buildkit
+build and push the image | #1 pulling image moby/buildkit:buildx-stable-1 0.1s done
+build and push the image | #1 creating container buildx_buildkit_builder-352425cf-3411-4d28-b4f3-0280bd8c73110
+build and push the image | #1 creating container buildx_buildkit_builder-352425cf-3411-4d28-b4f3-0280bd8c73110 0.7s done
+build and push the image | #1 DONE 0.9s
+build and push the image | Name:          builder-352425cf-3411-4d28-b4f3-0280bd8c7311
+build and push the image | Driver:        docker-container
+build and push the image | Last Activity: 2026-12-12 10:24:12 +0000 UTC
+build and push the image | 
+build and push the image | Nodes:
+build and push the image | Name:                  builder-352425cf-3411-4d28-b4f3-0280bd8c73110
+build and push the image | Endpoint:              unix:///var/run/docker.sock
+build and push the image | Status:                running
+build and push the image | BuildKit daemon flags: --allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host
+build and push the image | BuildKit version:      v0.35.2
+build and push the image | Platforms:             linux/amd64, linux/amd64/v2, linux/amd64/v3, linux/amd64/v4, linux/386
+build and push the image | Labels:
+build and push the image |  org.mobyproject.buildkit.worker.executor:         oci
+build and push the image |  org.mobyproject.buildkit.worker.hostname:         a6c60cbf58d7
+build and push the image |  org.mobyproject.buildkit.worker.network:          host
+build and push the image |  org.mobyproject.buildkit.worker.oci.process-mode: sandbox
+build and push the image |  org.mobyproject.buildkit.worker.selinux.enabled:  false
+build and push the image |  org.mobyproject.buildkit.worker.snapshotter:      overlayfs
+build and push the image | GC Policy rule#0:
+build and push the image |  All:            false
+build and push the image |  Filters:        type==source.local type==exec.cachemount type==source.git.checkout
+build and push the image |  Keep Duration:  48h0m0s
+build and push the image |  Max Used Space: 488.3MiB
+build and push the image | GC Policy rule#1:
+build and push the image |  All:            false
+build and push the image |  Keep Duration:  1440h0m0s
+build and push the image |  Reserved Space: 9.313GiB
+build and push the image |  Max Used Space: 93.13GiB
+build and push the image |  Min Free Space: 27.01GiB
+build and push the image | GC Policy rule#2:
+build and push the image |  All:            false
+build and push the image |  Reserved Space: 9.313GiB
+build and push the image |  Max Used Space: 93.13GiB
+build and push the image |  Min Free Space: 27.01GiB
+build and push the image | GC Policy rule#3:
+build and push the image |  All:            true
+build and push the image |  Reserved Space: 9.313GiB
+build and push the image |  Max Used Space: 93.13GiB
+build and push the image |  Min Free Space: 27.01GiB
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Inspect builder
+build and push the image | {
+build and push the image |   "nodes": [
+build and push the image |     {
+build and push the image |       "name": "builder-352425cf-3411-4d28-b4f3-0280bd8c73110",
+build and push the image |       "endpoint": "unix:///var/run/docker.sock",
+build and push the image |       "status": "running",
+build and push the image |       "buildkitd-flags": "--allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host",
+build and push the image |       "buildkit": "v0.35.2",
+build and push the image |       "platforms": "linux/amd64,linux/amd64/v2,linux/amd64/v3,linux/amd64/v4,linux/386",
+build and push the image |       "features": {
+build and push the image |         "Automatically load images to the Docker Engine image store": true,
+build and push the image |         "Cache export": true,
+build and push the image |         "Direct push": true,
+build and push the image |         "Docker exporter": true,
+build and push the image |         "Multi-platform build": true,
+build and push the image |         "OCI exporter": true
+build and push the image |       },
+build and push the image |       "labels": {
+build and push the image |         "org.mobyproject.buildkit.worker.executor": "oci",
+build and push the image |         "org.mobyproject.buildkit.worker.hostname": "a6c60cbf58d7",
+build and push the image |         "org.mobyproject.buildkit.worker.network": "host",
+build and push the image |         "org.mobyproject.buildkit.worker.oci.process-mode": "sandbox",
+build and push the image |         "org.mobyproject.buildkit.worker.selinux.enabled": "false",
+build and push the image |         "org.mobyproject.buildkit.worker.snapshotter": "overlayfs"
+build and push the image |       },
+build and push the image |       "gcPolicy": [
+build and push the image |         {
+build and push the image |           "all": false,
+build and push the image |           "filter": [
+build and push the image |             "type==source.local type==exec.cachemount type==source.git.checkout"
+build and push the image |           ],
+build and push the image |           "keepDuration": "48h0m0s",
+build and push the image |           "maxUsedSpace": "488.3MiB"
+build and push the image |         },
+build and push the image |         {
+build and push the image |           "all": false,
+build and push the image |           "keepDuration": "1440h0m0s",
+build and push the image |           "reservedSpace": "9.313GiB",
+build and push the image |           "maxUsedSpace": "93.13GiB",
+build and push the image |           "minFreeSpace": "27.01GiB"
+build and push the image |         },
+build and push the image |         {
+build and push the image |           "all": false,
+build and push the image |           "reservedSpace": "9.313GiB",
+build and push the image |           "maxUsedSpace": "93.13GiB",
+build and push the image |           "minFreeSpace": "27.01GiB"
+build and push the image |         },
+build and push the image |         {
+build and push the image |           "all": true,
+build and push the image |           "reservedSpace": "9.313GiB",
+build and push the image |           "maxUsedSpace": "93.13GiB",
+build and push the image |           "minFreeSpace": "27.01GiB"
+build and push the image |         }
+build and push the image |       ]
+build and push the image |     }
+build and push the image |   ],
+build and push the image |   "name": "builder-352425cf-3411-4d28-b4f3-0280bd8c7311",
+build and push the image |   "driver": "docker-container",
+build and push the image |   "lastActivity": "2026-12-12T10:24:12.000Z"
+build and push the image | }
+build and push the image | ##[endgroup]
+build and push the image | ##[group]BuildKit version
+build and push the image | builder-352425cf-3411-4d28-b4f3-0280bd8c73110: v0.35.2
+build and push the image | ##[endgroup]
+build and push the image | ﻿2026-12-12T10:24:13.8023258Z ##[group]Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
+build and push the image | with:
+build and push the image |   registry: ghcr.io
+build and push the image |   username: spenceclark
+build and push the image |   password: ***
+build and push the image |   logout: true
+build and push the image | env:
+build and push the image |   CLUSTER: tally
+build and push the image | ##[endgroup]
+build and push the image | Logging into ghcr.io...
+build and push the image | Login Succeeded!
+build and push the image | ﻿2026-12-12T10:24:14.2347538Z ##[group]Run echo "repo=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+build and push the image | echo "repo=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+build and push the image | shell: /usr/bin/bash -e {0}
+build and push the image | env:
+build and push the image |   CLUSTER: tally
+build and push the image | ##[endgroup]
+build and push the image | ﻿2026-12-12T10:24:14.9108675Z ##[group]Run docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
+build and push the image | with:
+build and push the image |   context: .
+build and push the image |   push: true
+build and push the image |   tags: ghcr.io/spenceclark/tally-terraform:8c663322819e3f55058292fedbc8210046dab54b
+build and push the image |   labels: org.opencontainers.image.source=https://github.com/spenceclark/tally-terraform
+build and push the image | org.opencontainers.image.revision=8c663322819e3f55058292fedbc8210046dab54b
+build and push the image | 
+build and push the image |   cache-from: type=gha
+build and push the image |   cache-to: type=gha,mode=max
+build and push the image |   load: false
+build and push the image |   no-cache: false
+build and push the image |   pull: false
+build and push the image |   github-token: ***
+build and push the image | env:
+build and push the image |   CLUSTER: tally
+build and push the image | ##[endgroup]
+build and push the image | ##[group]GitHub Actions runtime token ACs
+build and push the image | refs/heads/main: read/write
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Docker info
+build and push the image | [command]/usr/bin/docker version
+build and push the image | Client: Docker Engine - Community
+build and push the image |  Version:           28.0.4
+build and push the image |  API version:       1.48
+build and push the image |  Go version:        go1.23.7
+build and push the image |  Git commit:        b8034c0
+build and push the image |  Built:             Tue Mar 25 15:07:16 2025
+build and push the image |  OS/Arch:           linux/amd64
+build and push the image |  Context:           default
+build and push the image | 
+build and push the image | Server: Docker Engine - Community
+build and push the image |  Engine:
+build and push the image |   Version:          28.0.4
+build and push the image |   API version:      1.48 (minimum version 1.24)
+build and push the image |   Go version:       go1.23.7
+build and push the image |   Git commit:       6430e49
+build and push the image |   Built:            Tue Mar 25 15:07:16 2025
+build and push the image |   OS/Arch:          linux/amd64
+build and push the image |   Experimental:     false
+build and push the image |  containerd:
+build and push the image |   Version:          v2.4.2
+build and push the image |   GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+build and push the image |  runc:
+build and push the image |   Version:          1.5.3
+build and push the image |   GitCommit:        v1.5.3-0-g46365c62
+build and push the image |  docker-init:
+build and push the image |   Version:          0.19.0
+build and push the image |   GitCommit:        de40ad0
+build and push the image | [command]/usr/bin/docker info
+build and push the image | Client: Docker Engine - Community
+build and push the image |  Version:    28.0.4
+build and push the image |  Context:    default
+build and push the image |  Debug Mode: false
+build and push the image |  Plugins:
+build and push the image |   buildx: Docker Buildx (Docker Inc.)
+build and push the image |     Version:  v0.39.1
+build and push the image |     Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+build and push the image |   compose: Docker Compose (Docker Inc.)
+build and push the image |     Version:  v2.38.2
+build and push the image |     Path:     /usr/libexec/docker/cli-plugins/docker-compose
+build and push the image | 
+build and push the image | Server:
+build and push the image |  Containers: 1
+build and push the image |   Running: 1
+build and push the image |   Paused: 0
+build and push the image |   Stopped: 0
+build and push the image |  Images: 7
+build and push the image |  Server Version: 28.0.4
+build and push the image |  Storage Driver: overlay2
+build and push the image |   Backing Filesystem: extfs
+build and push the image |   Supports d_type: true
+build and push the image |   Using metacopy: false
+build and push the image |   Native Overlay Diff: true
+build and push the image |   userxattr: false
+build and push the image |  Logging Driver: json-file
+build and push the image |  Cgroup Driver: systemd
+build and push the image |  Cgroup Version: 2
+build and push the image |  Plugins:
+build and push the image |   Volume: local
+build and push the image |   Network: bridge host ipvlan macvlan null overlay
+build and push the image |   Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+build and push the image |  Swarm: inactive
+build and push the image |  Runtimes: io.containerd.runc.v2 runc
+build and push the image |  Default Runtime: runc
+build and push the image |  Init Binary: docker-init
+build and push the image |  containerd version: b7a25261e029d68978bbf290df0a62fc819b3c51
+build and push the image |  runc version: v1.5.3-0-g46365c62
+build and push the image |  init version: de40ad0
+build and push the image |  Security Options:
+build and push the image |   apparmor
+build and push the image |   seccomp
+build and push the image |    Profile: builtin
+build and push the image |   cgroupns
+build and push the image |  Kernel Version: 7.0.0-1018-aws
+build and push the image |  Operating System: Ubuntu 24.04.5 LTS
+build and push the image |  OSType: linux
+build and push the image |  Architecture: x86_64
+build and push the image |  CPUs: 4
+build and push the image |  Total Memory: 15.33GiB
+build and push the image |  Name: ip-10-0-138-110
+build and push the image |  ID: 84697b20-fa95-4f5f-ac5e-8256fac49dc2
+build and push the image |  Docker Root Dir: /var/lib/docker
+build and push the image |  Debug Mode: false
+build and push the image |  Username: githubactions
+build and push the image |  Experimental: false
+build and push the image |  Insecure Registries:
+build and push the image |   ::1/128
+build and push the image |   127.0.0.0/8
+build and push the image |  Live Restore Enabled: false
+build and push the image | 
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Proxy configuration
+build and push the image | No proxy configuration found
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Buildx version
+build and push the image | [command]/usr/bin/docker buildx version
+build and push the image | github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Builder info
+build and push the image | {
+build and push the image |   "nodes": [
+build and push the image |     {
+build and push the image |       "name": "builder-352425cf-3411-4d28-b4f3-0280bd8c73110",
+build and push the image |       "endpoint": "unix:///var/run/docker.sock",
+build and push the image |       "status": "running",
+build and push the image |       "buildkitd-flags": "--allow-insecure-entitlement security.insecure --allow-insecure-entitlement network.host",
+build and push the image |       "buildkit": "v0.35.2",
+build and push the image |       "platforms": "linux/amd64,linux/amd64/v2,linux/amd64/v3,linux/amd64/v4,linux/386",
+build and push the image |       "features": {
+build and push the image |         "Automatically load images to the Docker Engine image store": true,
+build and push the image |         "Cache export": true,
+build and push the image |         "Direct push": true,
+build and push the image |         "Docker exporter": true,
+build and push the image |         "Multi-platform build": true,
+build and push the image |         "OCI exporter": true
+build and push the image |       },
+build and push the image |       "labels": {
+build and push the image |         "org.mobyproject.buildkit.worker.executor": "oci",
+build and push the image |         "org.mobyproject.buildkit.worker.hostname": "a6c60cbf58d7",
+build and push the image |         "org.mobyproject.buildkit.worker.network": "host",
+build and push the image |         "org.mobyproject.buildkit.worker.oci.process-mode": "sandbox",
+build and push the image |         "org.mobyproject.buildkit.worker.selinux.enabled": "false",
+build and push the image |         "org.mobyproject.buildkit.worker.snapshotter": "overlayfs"
+build and push the image |       },
+build and push the image |       "gcPolicy": [
+build and push the image |         {
+build and push the image |           "all": false,
+build and push the image |           "filter": [
+build and push the image |             "type==source.local type==exec.cachemount type==source.git.checkout"
+build and push the image |           ],
+build and push the image |           "keepDuration": "48h0m0s",
+build and push the image |           "maxUsedSpace": "488.3MiB"
+build and push the image |         },
+build and push the image |         {
+build and push the image |           "all": false,
+build and push the image |           "keepDuration": "1440h0m0s",
+build and push the image |           "reservedSpace": "9.313GiB",
+build and push the image |           "maxUsedSpace": "93.13GiB",
+build and push the image |           "minFreeSpace": "27.01GiB"
+build and push the image |         },
+build and push the image |         {
+build and push the image |           "all": false,
+build and push the image |           "reservedSpace": "9.313GiB",
+build and push the image |           "maxUsedSpace": "93.13GiB",
+build and push the image |           "minFreeSpace": "27.01GiB"
+build and push the image |         },
+build and push the image |         {
+build and push the image |           "all": true,
+build and push the image |           "reservedSpace": "9.313GiB",
+build and push the image |           "maxUsedSpace": "93.13GiB",
+build and push the image |           "minFreeSpace": "27.01GiB"
+build and push the image |         }
+build and push the image |       ]
+build and push the image |     }
+build and push the image |   ],
+build and push the image |   "name": "builder-352425cf-3411-4d28-b4f3-0280bd8c7311",
+build and push the image |   "driver": "docker-container",
+build and push the image |   "lastActivity": "2026-12-12T10:24:12.000Z"
+build and push the image | }
+build and push the image | ##[endgroup]
+build and push the image | [command]/usr/bin/docker buildx build --cache-from type=gha --cache-to type=gha,mode=max --iidfile /home/runner/work/_temp/docker-actions-toolkit-gjAenQ/build-iidfile-56178ee8dd.txt --label org.opencontainers.image.source=https://github.com/spenceclark/tally-terraform --label org.opencontainers.image.revision=8c663322819e3f55058292fedbc8210046dab54b --attest type=provenance,mode=max,builder-id=https://github.com/spenceclark/tally-terraform/actions/runs/48962875792/attempts/1 --tag ghcr.io/spenceclark/tally-terraform:8c663322819e3f55058292fedbc8210046dab54b --metadata-file /home/runner/work/_temp/docker-actions-toolkit-gjAenQ/build-metadata-2ac0098e41.json --push .
+build and push the image | #0 building with "builder-352425cf-3411-4d28-b4f3-0280bd8c7311" instance using docker-container driver
+build and push the image | 
+build and push the image | #1 [internal] load build definition from Dockerfile
+build and push the image | #1 transferring dockerfile: 1.95kB done
+build and push the image | #1 DONE 0.0s
+build and push the image | 
+build and push the image | #2 [auth] docker/dockerfile:pull token for registry-1.docker.io
+build and push the image | #2 DONE 0.0s
+build and push the image | 
+build and push the image | #3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+build and push the image | #3 DONE 0.3s
+build and push the image | 
+build and push the image | #4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+build and push the image | #4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+build and push the image | #4 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 13.63MB / 15.19MB 0.2s
+build and push the image | #4 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 15.19MB / 15.19MB 0.2s done
+build and push the image | #4 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 0.1s done
+build and push the image | #4 DONE 0.3s
+build and push the image | 
+build and push the image | #5 [auth] library/python:pull token for registry-1.docker.io
+build and push the image | #5 DONE 0.0s
+build and push the image | 
+build and push the image | #6 [auth] astral-sh/uv:pull token for ghcr.io
+build and push the image | #6 DONE 0.0s
+build and push the image | 
+build and push the image | #7 [internal] load metadata for docker.io/library/python:3.14-slim-bookworm
+build and push the image | #7 DONE 0.3s
+build and push the image | 
+build and push the image | #8 [internal] load metadata for ghcr.io/astral-sh/uv:0.12
+build and push the image | #8 DONE 0.5s
+build and push the image | 
+build and push the image | #9 [internal] load .dockerignore
+build and push the image | #9 transferring context: 303B done
+build and push the image | #9 DONE 0.0s
+build and push the image | 
+build and push the image | #10 [internal] load build context
+build and push the image | #10 DONE 0.0s
+build and push the image | 
+build and push the image | #11 FROM ghcr.io/astral-sh/uv:0.12@sha256:3af4716e991d6956a41e573eab705d0ee08500cd829ed30293eb8472f372c65a
+build and push the image | #11 resolve ghcr.io/astral-sh/uv:0.12@sha256:3af4716e991d6956a41e573eab705d0ee08500cd829ed30293eb8472f372c65a done
+build and push the image | #11 DONE 0.0s
+build and push the image | 
+build and push the image | #12 [build 1/7] FROM docker.io/library/python:3.14-slim-bookworm@sha256:b295aff0442bf828c71e01c8e6f4eab2076635fd84acc31099132efda6baffb7
+build and push the image | #12 resolve docker.io/library/python:3.14-slim-bookworm@sha256:b295aff0442bf828c71e01c8e6f4eab2076635fd84acc31099132efda6baffb7 done
+build and push the image | #12 DONE 0.0s
+build and push the image | 
+build and push the image | #13 importing cache manifest from gha:2899897157765742134
+build and push the image | #13 DONE 0.1s
+build and push the image | 
+build and push the image | #10 [internal] load build context
+build and push the image | #10 transferring context: 235.49kB done
+build and push the image | #10 DONE 0.0s
+build and push the image | 
+build and push the image | #14 [build 3/7] WORKDIR /app
+build and push the image | #14 CACHED
+build and push the image | 
+build and push the image | #15 [build 2/7] COPY --from=ghcr.io/astral-sh/uv:0.12 /uv /bin/uv
+build and push the image | #15 CACHED
+build and push the image | 
+build and push the image | #16 [build 4/7] RUN --mount=type=cache,target=/root/.cache/uv     --mount=type=bind,source=uv.lock,target=uv.lock     --mount=type=bind,source=pyproject.toml,target=pyproject.toml     uv sync --locked --no-dev --no-install-project
+build and push the image | #16 sha256:21818cddf0f947259cd27e59a7adea898d1975044f34f4dfd6904286db27fc12 93B / 93B 0.0s done
+build and push the image | #16 sha256:47e2fd9acc039c60a4284a0829d53d5df2fac947f327fdc880808fd6dee4de6c 249B / 249B 0.0s done
+build and push the image | #16 sha256:bdf690d2289c8d042fae0240cf965cf8176ccb56a63e51c9ea94d9a82be73590 0B / 36.66MB 0.2s
+build and push the image | #16 sha256:bdf690d2289c8d042fae0240cf965cf8176ccb56a63e51c9ea94d9a82be73590 7.34MB / 36.66MB 0.3s
+build and push the image | #16 sha256:96e83b0eae102524ed391bce4b5b91ab9a78d844e1ad1ed30d09eb629aa99852 3.15MB / 19.29MB 0.2s
+build and push the image | #16 sha256:a132b0d98ac14929f9dc9eb15e0f44690ef75cdffb5bcb82dd4e0786e8e1ae53 3.34MB / 3.34MB 0.1s done
+build and push the image | #16 sha256:254c587f6c4eec29b0ffcda6ebd841b8f0918586f6b84946c93992322b79c9f8 0B / 19.50MB 0.2s
+build and push the image | #16 sha256:bdf690d2289c8d042fae0240cf965cf8176ccb56a63e51c9ea94d9a82be73590 15.73MB / 36.66MB 0.5s
+build and push the image | #16 sha256:96e83b0eae102524ed391bce4b5b91ab9a78d844e1ad1ed30d09eb629aa99852 7.34MB / 19.29MB 0.3s
+build and push the image | #16 sha256:254c587f6c4eec29b0ffcda6ebd841b8f0918586f6b84946c93992322b79c9f8 2.10MB / 19.50MB 0.3s
+build and push the image | #16 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 2.10MB / 28.25MB 0.2s
+build and push the image | #16 sha256:96e83b0eae102524ed391bce4b5b91ab9a78d844e1ad1ed30d09eb629aa99852 13.63MB / 19.29MB 0.5s
+build and push the image | #16 sha256:254c587f6c4eec29b0ffcda6ebd841b8f0918586f6b84946c93992322b79c9f8 19.50MB / 19.50MB 0.5s done
+build and push the image | #16 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 5.24MB / 28.25MB 0.3s
+build and push the image | #16 sha256:bdf690d2289c8d042fae0240cf965cf8176ccb56a63e51c9ea94d9a82be73590 36.66MB / 36.66MB 0.7s done
+build and push the image | #16 sha256:96e83b0eae102524ed391bce4b5b91ab9a78d844e1ad1ed30d09eb629aa99852 19.29MB / 19.29MB 0.6s done
+build and push the image | #16 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 9.44MB / 28.25MB 0.5s
+build and push the image | #16 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 15.73MB / 28.25MB 0.6s
+build and push the image | #16 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 20.97MB / 28.25MB 0.8s
+build and push the image | #16 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 24.12MB / 28.25MB 0.9s
+build and push the image | #16 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 27.26MB / 28.25MB 1.1s
+build and push the image | #16 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 28.25MB / 28.25MB 1.1s done
+build and push the image | #16 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4
+build and push the image | #16 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 0.4s done
+build and push the image | #16 DONE 1.7s
+build and push the image | 
+build and push the image | #16 [build 4/7] RUN --mount=type=cache,target=/root/.cache/uv     --mount=type=bind,source=uv.lock,target=uv.lock     --mount=type=bind,source=pyproject.toml,target=pyproject.toml     uv sync --locked --no-dev --no-install-project
+build and push the image | #16 extracting sha256:a132b0d98ac14929f9dc9eb15e0f44690ef75cdffb5bcb82dd4e0786e8e1ae53 0.1s done
+build and push the image | #16 extracting sha256:254c587f6c4eec29b0ffcda6ebd841b8f0918586f6b84946c93992322b79c9f8
+build and push the image | #16 extracting sha256:254c587f6c4eec29b0ffcda6ebd841b8f0918586f6b84946c93992322b79c9f8 0.2s done
+build and push the image | #16 DONE 2.0s
+build and push the image | 
+build and push the image | #16 [build 4/7] RUN --mount=type=cache,target=/root/.cache/uv     --mount=type=bind,source=uv.lock,target=uv.lock     --mount=type=bind,source=pyproject.toml,target=pyproject.toml     uv sync --locked --no-dev --no-install-project
+build and push the image | #16 extracting sha256:47e2fd9acc039c60a4284a0829d53d5df2fac947f327fdc880808fd6dee4de6c done
+build and push the image | #16 extracting sha256:96e83b0eae102524ed391bce4b5b91ab9a78d844e1ad1ed30d09eb629aa99852
+build and push the image | #16 extracting sha256:96e83b0eae102524ed391bce4b5b91ab9a78d844e1ad1ed30d09eb629aa99852 0.2s done
+build and push the image | #16 DONE 2.2s
+build and push the image | 
+build and push the image | #16 [build 4/7] RUN --mount=type=cache,target=/root/.cache/uv     --mount=type=bind,source=uv.lock,target=uv.lock     --mount=type=bind,source=pyproject.toml,target=pyproject.toml     uv sync --locked --no-dev --no-install-project
+build and push the image | #16 extracting sha256:21818cddf0f947259cd27e59a7adea898d1975044f34f4dfd6904286db27fc12 done
+build and push the image | #16 extracting sha256:bdf690d2289c8d042fae0240cf965cf8176ccb56a63e51c9ea94d9a82be73590
+build and push the image | #16 extracting sha256:bdf690d2289c8d042fae0240cf965cf8176ccb56a63e51c9ea94d9a82be73590 0.9s done
+build and push the image | #16 DONE 3.1s
+build and push the image | 
+build and push the image | #17 [build 5/7] COPY pyproject.toml uv.lock README.md ./
+build and push the image | #17 DONE 0.3s
+build and push the image | 
+build and push the image | #18 [build 6/7] COPY src ./src
+build and push the image | #18 DONE 0.0s
+build and push the image | 
+build and push the image | #19 [build 7/7] RUN --mount=type=cache,target=/root/.cache/uv     uv sync --locked --no-dev --no-editable
+build and push the image | #19 0.139 Resolved 69 packages in 0.97ms
+build and push the image | #19 0.141    Building tally @ file:///app
+build and push the image | #19 0.144       Built tally @ file:///app
+build and push the image | #19 0.188 Prepared 1 package in 46ms
+build and push the image | #19 0.190 Installed 1 package in 2ms
+build and push the image | #19 0.310 Bytecode compiled 6002 files in 120ms
+build and push the image | #19 0.310  + tally==0.1.0 (from file:///app)
+build and push the image | #19 DONE 0.3s
+build and push the image | 
+build and push the image | #20 [stage-1 2/4] RUN useradd --create-home --uid 1000 tally
+build and push the image | #20 sha256:b85e0364a0e1ca93e6583bfc63fe5c752a17f2e017bc1355f2ebc941147ba3fe 3.31kB / 3.31kB 0.1s done
+build and push the image | #20 extracting sha256:b85e0364a0e1ca93e6583bfc63fe5c752a17f2e017bc1355f2ebc941147ba3fe done
+build and push the image | #20 DONE 0.1s
+build and push the image | 
+build and push the image | #21 [stage-1 3/4] COPY --from=build --chown=tally:tally /app/.venv /app/.venv
+build and push the image | #21 DONE 0.6s
+build and push the image | 
+build and push the image | #22 [stage-1 4/4] WORKDIR /app
+build and push the image | #22 DONE 0.0s
+build and push the image | 
+build and push the image | #23 exporting to image
+build and push the image | #23 exporting layers
+build and push the image | #23 exporting layers 3.0s done
+build and push the image | #23 ...
+build and push the image | 
+build and push the image | #24 [auth] spenceclark/tally-terraform:pull,push token for ghcr.io
+build and push the image | #24 DONE 0.0s
+build and push the image | 
+build and push the image | #23 exporting to image
+build and push the image | #23 exporting manifest sha256:d56cf60f6fc5a0c22e8c7ef4fb5f53a17784152a37b6abd3038d421d35bbd5ea done
+build and push the image | #23 exporting config sha256:99abde76ebdebc3ec603ccd1c731d4bb9d45045c9c096ef40d1e0f2c63a900df done
+build and push the image | #23 exporting attestation manifest sha256:88fd8e27ef92ce7fe54c01618980c4920ebf6fa53f48e6cc264879b7b036ba3c done
+build and push the image | #23 exporting manifest list sha256:8cb0d5a28d9f7a98a914e8a19e00826d19f24a997761c9308ae26c44f9ddcaf6 done
+build and push the image | #23 pushing layers
+build and push the image | #23 ...
+build and push the image | 
+build and push the image | #25 exporting to GitHub Actions Cache
+build and push the image | #25 preparing build cache for export 0.0s done
+build and push the image | #25 sending cache export
+build and push the image | #25 writing layer sha256:4d1954e4ecaea5f7e9c803bf4da5db3576f8da5a06aceab4515c657e581160f2
+build and push the image | #25 writing layer sha256:4d1954e4ecaea5f7e9c803bf4da5db3576f8da5a06aceab4515c657e581160f2 2.4s done
+build and push the image | #25 writing layer sha256:797929a0381a0a75c0b4f978ffd0cef405284fa6fa38bd353878554dd0186689 0.1s done
+build and push the image | #25 writing layer sha256:e6f5c6658ac3218e25dc5073c33a0a5b11d75e7966a41abc27a1e9381fde77ea
+build and push the image | #25 writing layer sha256:e6f5c6658ac3218e25dc5073c33a0a5b11d75e7966a41abc27a1e9381fde77ea 0.1s done
+build and push the image | #25 writing layer sha256:e8c94bece6825acbd7fcb75fd16c4f00e88b970c0593aed95f9954ad41187820
+build and push the image | #25 writing layer sha256:e8c94bece6825acbd7fcb75fd16c4f00e88b970c0593aed95f9954ad41187820 0.1s done
+build and push the image | #25 ...
+build and push the image | 
+build and push the image | #23 exporting to image
+build and push the image | #23 pushing layers 2.6s done
+build and push the image | #23 pushing manifest for ghcr.io/spenceclark/tally-terraform:8c663322819e3f55058292fedbc8210046dab54b@sha256:8cb0d5a28d9f7a98a914e8a19e00826d19f24a997761c9308ae26c44f9ddcaf6 1.2s done
+build and push the image | #23 DONE 6.9s
+build and push the image | 
+build and push the image | #25 exporting to GitHub Actions Cache
+build and push the image | #25 sending cache export 4.1s done
+build and push the image | #25 DONE 4.1s
+build and push the image | 
+build and push the image | #26 resolving provenance for metadata file
+build and push the image | #26 DONE 0.0s
+build and push the image | ##[group]ImageID
+build and push the image | sha256:8cb0d5a28d9f7a98a914e8a19e00826d19f24a997761c9308ae26c44f9ddcaf6
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Digest
+build and push the image | sha256:8cb0d5a28d9f7a98a914e8a19e00826d19f24a997761c9308ae26c44f9ddcaf6
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Metadata
+build and push the image | ::stop-commands::***
+build and push the image | {
+build and push the image |   "buildx.build.provenance": {
+build and push the image |     "builder": {
+build and push the image |       "id": "https://github.com/spenceclark/tally-terraform/actions/runs/48962875792/attempts/1"
+build and push the image |     },
+build and push the image |     "buildType": "https://mobyproject.org/buildkit@v1",
+build and push the image |     "materials": [
+build and push the image |       {
+build and push the image |         "uri": "pkg:docker/docker/dockerfile@1",
+build and push the image |         "digest": {
+build and push the image |           "sha256": "572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183"
+build and push the image |         }
+build and push the image |       },
+build and push the image |       {
+build and push the image |         "uri": "pkg:docker/python@3.14-slim-bookworm?platform=linux%2Famd64",
+build and push the image |         "digest": {
+build and push the image |           "sha256": "b295aff0442bf828c71e01c8e6f4eab2076635fd84acc31099132efda6baffb7"
+build and push the image |         }
+build and push the image |       },
+build and push the image |       {
+build and push the image |         "uri": "pkg:docker/ghcr.io/astral-sh/uv@0.12?platform=linux%2Famd64",
+build and push the image |         "digest": {
+build and push the image |           "sha256": "3af4716e991d6956a41e573eab705d0ee08500cd829ed30293eb8472f372c65a"
+build and push the image |         }
+build and push the image |       }
+build and push the image |     ],
+build and push the image |     "invocation": {
+build and push the image |       "configSource": {
+build and push the image |         "entryPoint": "Dockerfile"
+build and push the image |       },
+build and push the image |       "parameters": {
+build and push the image |         "frontend": "gateway.v0",
+build and push the image |         "args": {
+build and push the image |           "cmdline": "docker/dockerfile:1",
+build and push the image |           "label:org.opencontainers.image.revision": "8c663322819e3f55058292fedbc8210046dab54b",
+build and push the image |           "label:org.opencontainers.image.source": "https://github.com/spenceclark/tally-terraform",
+build and push the image |           "source": "docker/dockerfile:1"
+build and push the image |         },
+build and push the image |         "locals": [
+build and push the image |           {
+build and push the image |             "name": "context"
+build and push the image |           },
+build and push the image |           {
+build and push the image |             "name": "dockerfile"
+build and push the image |           }
+build and push the image |         ],
+build and push the image |         "root": {
+build and push the image |           "configSource": {
+build and push the image |             "path": "Dockerfile"
+build and push the image |           },
+build and push the image |           "request": {
+build and push the image |             "args": {
+build and push the image |               "label:org.opencontainers.image.revision": "8c663322819e3f55058292fedbc8210046dab54b",
+build and push the image |               "label:org.opencontainers.image.source": "https://github.com/spenceclark/tally-terraform",
+build and push the image |               "vcs:localdir:context": ".",
+build and push the image |               "vcs:localdir:dockerfile": ".",
+build and push the image |               "vcs:revision": "8c663322819e3f55058292fedbc8210046dab54b",
+build and push the image |               "vcs:source": "https://github.com/spenceclark/tally-terraform"
+build and push the image |             }
+build and push the image |           }
+build and push the image |         },
+build and push the image |         "compatibilityVersion": 30
+build and push the image |       },
+build and push the image |       "environment": {
+build and push the image |         "github_actor": "spenceclark",
+build and push the image |         "github_actor_id": "7859798",
+build and push the image |         "github_event_name": "push",
+build and push the image |         "github_event_payload": {
+build and push the image |           "after": "8c663322819e3f55058292fedbc8210046dab54b",
+build and push the image |           "base_ref": null,
+build and push the image |           "before": "517236486572be03484c4c5ae31d94fe3c28c0be",
+build and push the image |           "commits": [
+build and push the image |             {
+build and push the image |               "author": {
+build and push the image |                 "email": "spenceclark@gmail.com",
+build and push the image |                 "name": "Spencer Clark",
+build and push the image |                 "username": "spenceclark"
+build and push the image |               },
+build and push the image |               "committer": {
+build and push the image |                 "email": "spenceclark@gmail.com",
+build and push the image |                 "name": "Spencer Clark",
+build and push the image |                 "username": "spenceclark"
+build and push the image |               },
+build and push the image |               "distinct": false,
+build and push the image |               "id": "23d989b179de62990f6f1f62c04f63816c1b7c77",
+build and push the image |               "message": "V2: repayments, and tool inputs that reject unknown fields\n\nThe coordinated change: the agent and the app both change, and neither works with the other's\nold version.\n\n- agent/: instructions record repayments and settle net of them; record_ledger gets a required\n  `repayments` array.\n- models: `Repayment`; `Ledger.repayments` (required) applied in net_balances; every model\n  forbids extra fields, so a contract mismatch fails loudly instead of being dropped.\n- client: repayment amounts must appear in the message, like expense amounts.\n- API and page: repayments come back as data (`repaid`) and show under the reply.\n- tests: the arithmetic by hand, V1-shaped ledgers rejected, extras rejected at every level, a v1\n  chat still opens read-only; the contract test now requires strict models too.\n- evals: 2 repayment cases (15 in all); the release smoke test sends a repayment through the pod.\n- .gitattributes: agent/** is LF everywhere, so a Windows checkout can't plan a new agent version.\n\nBefore merging: the branch's prompt and tools ran on a throwaway agent (archived afterwards)\nagainst the live skill version: 15/15, 0 rejections, $0.35. The local plan: the agent updated in\nplace with its version known after apply, the Deployment's TALLY_AGENT_VERSION likewise, the skill\nand environment untouched.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+build and push the image |               "timestamp": "2026-12-12T01:13:38Z",
+build and push the image |               "tree_id": "3905c6c43fe9bf54fe234da91e149af1e6131c10",
+build and push the image |               "url": "https://github.com/spenceclark/tally-terraform/commit/23d989b179de62990f6f1f62c04f63816c1b7c77"
+build and push the image |             },
+build and push the image |             {
+build and push the image |               "author": {
+build and push the image |                 "email": "spenceclark@gmail.com",
+build and push the image |                 "name": "Spencer Clark",
+build and push the image |                 "username": "spenceclark"
+build and push the image |               },
+build and push the image |               "committer": {
+build and push the image |                 "email": "noreply@github.com",
+build and push the image |                 "name": "GitHub",
+build and push the image |                 "username": "web-flow"
+build and push the image |               },
+build and push the image |               "distinct": true,
+build and push the image |               "id": "8c663322819e3f55058292fedbc8210046dab54b",
+build and push the image |               "message": "Merge pull request #3 from spenceclark/repayments\n\nV2: repayments — one commit changes the agent and the app",
+build and push the image |               "timestamp": "2026-12-12T10:23:26Z",
+build and push the image |               "tree_id": "3905c6c43fe9bf54fe234da91e149af1e6131c10",
+build and push the image |               "url": "https://github.com/spenceclark/tally-terraform/commit/8c663322819e3f55058292fedbc8210046dab54b"
+build and push the image |             }
+build and push the image |           ],
+build and push the image |           "compare": "https://github.com/spenceclark/tally-terraform/compare/517236486572...8c663322819e",
+build and push the image |           "created": false,
+build and push the image |           "deleted": false,
+build and push the image |           "forced": false,
+build and push the image |           "head_commit": {
+build and push the image |             "author": {
+build and push the image |               "email": "spenceclark@gmail.com",
+build and push the image |               "name": "Spencer Clark",
+build and push the image |               "username": "spenceclark"
+build and push the image |             },
+build and push the image |             "committer": {
+build and push the image |               "email": "noreply@github.com",
+build and push the image |               "name": "GitHub",
+build and push the image |               "username": "web-flow"
+build and push the image |             },
+build and push the image |             "distinct": true,
+build and push the image |             "id": "8c663322819e3f55058292fedbc8210046dab54b",
+build and push the image |             "message": "Merge pull request #3 from spenceclark/repayments\n\nV2: repayments — one commit changes the agent and the app",
+build and push the image |             "timestamp": "2026-12-12T10:23:26Z",
+build and push the image |             "tree_id": "3905c6c43fe9bf54fe234da91e149af1e6131c10",
+build and push the image |             "url": "https://github.com/spenceclark/tally-terraform/commit/8c663322819e3f55058292fedbc8210046dab54b"
+build and push the image |           },
+build and push the image |           "pusher": {
+build and push the image |             "email": "spenceclark@gmail.com",
+build and push the image |             "name": "spenceclark"
+build and push the image |           },
+build and push the image |           "ref": "refs/heads/main",
+build and push the image |           "repository": {
+build and push the image |             "allow_forking": true,
+build and push the image |             "archive_url": "https://api.github.com/repos/spenceclark/tally-terraform/{archive_format}{/ref}",
+build and push the image |             "archived": false,
+build and push the image |             "assignees_url": "https://api.github.com/repos/spenceclark/tally-terraform/assignees{/user}",
+build and push the image |             "blobs_url": "https://api.github.com/repos/spenceclark/tally-terraform/git/blobs{/sha}",
+build and push the image |             "branches_url": "https://api.github.com/repos/spenceclark/tally-terraform/branches{/branch}",
+build and push the image |             "clone_url": "https://github.com/spenceclark/tally-terraform.git",
+build and push the image |             "collaborators_url": "https://api.github.com/repos/spenceclark/tally-terraform/collaborators{/collaborator}",
+build and push the image |             "comments_url": "https://api.github.com/repos/spenceclark/tally-terraform/comments{/number}",
+build and push the image |             "commits_url": "https://api.github.com/repos/spenceclark/tally-terraform/commits{/sha}",
+build and push the image |             "compare_url": "https://api.github.com/repos/spenceclark/tally-terraform/compare/{base}...{head}",
+build and push the image |             "contents_url": "https://api.github.com/repos/spenceclark/tally-terraform/contents/{+path}",
+build and push the image |             "contributors_url": "https://api.github.com/repos/spenceclark/tally-terraform/contributors",
+build and push the image |             "created_at": 1797028758,
+build and push the image |             "default_branch": "main",
+build and push the image |             "deployments_url": "https://api.github.com/repos/spenceclark/tally-terraform/deployments",
+build and push the image |             "description": "Tally plus Terraform",
+build and push the image |             "disabled": false,
+build and push the image |             "downloads_url": "https://api.github.com/repos/spenceclark/tally-terraform/downloads",
+build and push the image |             "events_url": "https://api.github.com/repos/spenceclark/tally-terraform/events",
+build and push the image |             "fork": false,
+build and push the image |             "forks": 0,
+build and push the image |             "forks_count": 0,
+build and push the image |             "forks_url": "https://api.github.com/repos/spenceclark/tally-terraform/forks",
+build and push the image |             "full_name": "spenceclark/tally-terraform",
+build and push the image |             "git_commits_url": "https://api.github.com/repos/spenceclark/tally-terraform/git/commits{/sha}",
+build and push the image |             "git_refs_url": "https://api.github.com/repos/spenceclark/tally-terraform/git/refs{/sha}",
+build and push the image |             "git_tags_url": "https://api.github.com/repos/spenceclark/tally-terraform/git/tags{/sha}",
+build and push the image |             "git_url": "git://github.com/spenceclark/tally-terraform.git",
+build and push the image |             "has_discussions": false,
+build and push the image |             "has_downloads": true,
+build and push the image |             "has_issues": true,
+build and push the image |             "has_pages": false,
+build and push the image |             "has_projects": true,
+build and push the image |             "has_pull_requests": true,
+build and push the image |             "has_wiki": true,
+build and push the image |             "homepage": null,
+build and push the image |             "hooks_url": "https://api.github.com/repos/spenceclark/tally-terraform/hooks",
+build and push the image |             "html_url": "https://github.com/spenceclark/tally-terraform",
+build and push the image |             "id": 1493259747,
+build and push the image |             "is_template": false,
+build and push the image |             "issue_comment_url": "https://api.github.com/repos/spenceclark/tally-terraform/issues/comments{/number}",
+build and push the image |             "issue_events_url": "https://api.github.com/repos/spenceclark/tally-terraform/issues/events{/number}",
+build and push the image |             "issues_url": "https://api.github.com/repos/spenceclark/tally-terraform/issues{/number}",
+build and push the image |             "keys_url": "https://api.github.com/repos/spenceclark/tally-terraform/keys{/key_id}",
+build and push the image |             "labels_url": "https://api.github.com/repos/spenceclark/tally-terraform/labels{/name}",
+build and push the image |             "language": "Python",
+build and push the image |             "languages_url": "https://api.github.com/repos/spenceclark/tally-terraform/languages",
+build and push the image |             "license": null,
+build and push the image |             "master_branch": "main",
+build and push the image |             "merges_url": "https://api.github.com/repos/spenceclark/tally-terraform/merges",
+build and push the image |             "milestones_url": "https://api.github.com/repos/spenceclark/tally-terraform/milestones{/number}",
+build and push the image |             "mirror_url": null,
+build and push the image |             "name": "tally-terraform",
+build and push the image |             "node_id": "R_kgDOWQFV4w",
+build and push the image |             "notifications_url": "https://api.github.com/repos/spenceclark/tally-terraform/notifications{?since,all,participating}",
+build and push the image |             "open_issues": 0,
+build and push the image |             "open_issues_count": 0,
+build and push the image |             "owner": {
+build and push the image |               "avatar_url": "https://avatars.githubusercontent.com/u/7859798?v=4",
+build and push the image |               "email": "spenceclark@gmail.com",
+build and push the image |               "events_url": "https://api.github.com/users/spenceclark/events{/privacy}",
+build and push the image |               "followers_url": "https://api.github.com/users/spenceclark/followers",
+build and push the image |               "following_url": "https://api.github.com/users/spenceclark/following{/other_user}",
+build and push the image |               "gists_url": "https://api.github.com/users/spenceclark/gists{/gist_id}",
+build and push the image |               "gravatar_id": "",
+build and push the image |               "html_url": "https://github.com/spenceclark",
+build and push the image |               "id": 7859798,
+build and push the image |               "login": "spenceclark",
+build and push the image |               "name": "spenceclark",
+build and push the image |               "node_id": "MDQ6VXNlcjc4NTk3OTg=",
+build and push the image |               "organizations_url": "https://api.github.com/users/spenceclark/orgs",
+build and push the image |               "received_events_url": "https://api.github.com/users/spenceclark/received_events",
+build and push the image |               "repos_url": "https://api.github.com/users/spenceclark/repos",
+build and push the image |               "site_admin": false,
+build and push the image |               "starred_url": "https://api.github.com/users/spenceclark/starred{/owner}{/repo}",
+build and push the image |               "subscriptions_url": "https://api.github.com/users/spenceclark/subscriptions",
+build and push the image |               "type": "User",
+build and push the image |               "url": "https://api.github.com/users/spenceclark",
+build and push the image |               "user_view_type": "public"
+build and push the image |             },
+build and push the image |             "private": false,
+build and push the image |             "pull_request_creation_policy": "all",
+build and push the image |             "pulls_url": "https://api.github.com/repos/spenceclark/tally-terraform/pulls{/number}",
+build and push the image |             "pushed_at": 1797071007,
+build and push the image |             "releases_url": "https://api.github.com/repos/spenceclark/tally-terraform/releases{/id}",
+build and push the image |             "size": 552,
+build and push the image |             "ssh_url": "git@github.com:spenceclark/tally-terraform.git",
+build and push the image |             "stargazers": 0,
+build and push the image |             "stargazers_count": 0,
+build and push the image |             "stargazers_url": "https://api.github.com/repos/spenceclark/tally-terraform/stargazers",
+build and push the image |             "statuses_url": "https://api.github.com/repos/spenceclark/tally-terraform/statuses/{sha}",
+build and push the image |             "subscribers_url": "https://api.github.com/repos/spenceclark/tally-terraform/subscribers",
+build and push the image |             "subscription_url": "https://api.github.com/repos/spenceclark/tally-terraform/subscription",
+build and push the image |             "svn_url": "https://github.com/spenceclark/tally-terraform",
+build and push the image |             "tags_url": "https://api.github.com/repos/spenceclark/tally-terraform/tags",
+build and push the image |             "teams_url": "https://api.github.com/repos/spenceclark/tally-terraform/teams",
+build and push the image |             "topics": [],
+build and push the image |             "trees_url": "https://api.github.com/repos/spenceclark/tally-terraform/git/trees{/sha}",
+build and push the image |             "updated_at": "2026-12-11T23:14:32Z",
+build and push the image |             "url": "https://api.github.com/repos/spenceclark/tally-terraform",
+build and push the image |             "visibility": "public",
+build and push the image |             "watchers": 0,
+build and push the image |             "watchers_count": 0,
+build and push the image |             "web_commit_signoff_required": false
+build and push the image |           },
+build and push the image |           "sender": {
+build and push the image |             "avatar_url": "https://avatars.githubusercontent.com/u/7859798?v=4",
+build and push the image |             "events_url": "https://api.github.com/users/spenceclark/events{/privacy}",
+build and push the image |             "followers_url": "https://api.github.com/users/spenceclark/followers",
+build and push the image |             "following_url": "https://api.github.com/users/spenceclark/following{/other_user}",
+build and push the image |             "gists_url": "https://api.github.com/users/spenceclark/gists{/gist_id}",
+build and push the image |             "gravatar_id": "",
+build and push the image |             "html_url": "https://github.com/spenceclark",
+build and push the image |             "id": 7859798,
+build and push the image |             "login": "spenceclark",
+build and push the image |             "node_id": "MDQ6VXNlcjc4NTk3OTg=",
+build and push the image |             "organizations_url": "https://api.github.com/users/spenceclark/orgs",
+build and push the image |             "received_events_url": "https://api.github.com/users/spenceclark/received_events",
+build and push the image |             "repos_url": "https://api.github.com/users/spenceclark/repos",
+build and push the image |             "site_admin": false,
+build and push the image |             "starred_url": "https://api.github.com/users/spenceclark/starred{/owner}{/repo}",
+build and push the image |             "subscriptions_url": "https://api.github.com/users/spenceclark/subscriptions",
+build and push the image |             "type": "User",
+build and push the image |             "url": "https://api.github.com/users/spenceclark",
+build and push the image |             "user_view_type": "public"
+build and push the image |           }
+build and push the image |         },
+build and push the image |         "github_job": "image",
+build and push the image |         "github_ref": "refs/heads/main",
+build and push the image |         "github_ref_name": "main",
+build and push the image |         "github_ref_protected": "false",
+build and push the image |         "github_ref_type": "branch",
+build and push the image |         "github_repository": "spenceclark/tally-terraform",
+build and push the image |         "github_repository_id": "1493259747",
+build and push the image |         "github_repository_owner": "spenceclark",
+build and push the image |         "github_repository_owner_id": "7859798",
+build and push the image |         "github_run_attempt": "1",
+build and push the image |         "github_run_id": "48962875792",
+build and push the image |         "github_run_number": "3",
+build and push the image |         "github_runner_arch": "X64",
+build and push the image |         "github_runner_environment": "github-hosted",
+build and push the image |         "github_runner_image_os": "ubuntu24",
+build and push the image |         "github_runner_image_version": "20261129.29.1",
+build and push the image |         "github_runner_name": "GitHub Actions 1000005876",
+build and push the image |         "github_runner_os": "Linux",
+build and push the image |         "github_runner_tracking_id": "github_ea928533-cf2d-4f47-b207-3c2c57fdd50a",
+build and push the image |         "github_server_url": "https://github.com",
+build and push the image |         "github_triggering_actor": "spenceclark",
+build and push the image |         "github_workflow": "release",
+build and push the image |         "github_workflow_ref": "spenceclark/tally-terraform/.github/workflows/release.yml@refs/heads/main",
+build and push the image |         "github_workflow_sha": "8c663322819e3f55058292fedbc8210046dab54b",
+build and push the image |         "platform": "linux/amd64"
+build and push the image |       }
+build and push the image |     }
+build and push the image |   },
+build and push the image |   "buildx.build.ref": "builder-352425cf-3411-4d28-b4f3-0280bd8c7311/builder-352425cf-3411-4d28-b4f3-0280bd8c73110/u61wkrit2o9l3zwcem4j13s2y",
+build and push the image |   "containerimage.descriptor": {
+build and push the image |     "mediaType": "application/vnd.oci.image.index.v1+json",
+build and push the image |     "digest": "sha256:8cb0d5a28d9f7a98a914e8a19e00826d19f24a997761c9308ae26c44f9ddcaf6",
+build and push the image |     "size": 856
+build and push the image |   },
+build and push the image |   "containerimage.digest": "sha256:8cb0d5a28d9f7a98a914e8a19e00826d19f24a997761c9308ae26c44f9ddcaf6",
+build and push the image |   "image.name": "ghcr.io/spenceclark/tally-terraform:8c663322819e3f55058292fedbc8210046dab54b"
+build and push the image | }
+build and push the image | ::***::
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Reference
+build and push the image | builder-352425cf-3411-4d28-b4f3-0280bd8c7311/builder-352425cf-3411-4d28-b4f3-0280bd8c73110/u61wkrit2o9l3zwcem4j13s2y
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Check build summary support
+build and push the image | Build summary supported!
+build and push the image | ##[endgroup]
+build and push the image | ﻿2026-12-12T10:24:29.0067672Z ##[group]Run echo "image=ghcr.io/spenceclark/tally-terraform@sha256:8cb0d5a28d9f7a98a914e8a19e00826d19f24a997761c9308ae26c44f9ddcaf6" >> "$GITHUB_OUTPUT"
+build and push the image | echo "image=ghcr.io/spenceclark/tally-terraform@sha256:8cb0d5a28d9f7a98a914e8a19e00826d19f24a997761c9308ae26c44f9ddcaf6" >> "$GITHUB_OUTPUT"
+build and push the image | shell: /usr/bin/bash -e {0}
+build and push the image | env:
+build and push the image |   CLUSTER: tally
+build and push the image | ##[endgroup]
+build and push the image | ﻿2026-12-12T10:24:29.0164663Z ##[group]Run repo="${GITHUB_REPOSITORY,,}"
+build and push the image | repo="${GITHUB_REPOSITORY,,}"
+build and push the image | token=$(curl -fsS "https://ghcr.io/token?scope=repository:${repo}:pull" | jq -r .token)
+build and push the image | status=$(curl -sS -o /dev/null -w '%{http_code}' -I \
+build and push the image |   -H "Authorization: ***" \
+build and push the image |   -H "Accept: application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.v2+json, application/vnd.oci.image.manifest.v1+json" \
+build and push the image |   "https://ghcr.io/v2/${repo}/manifests/${IMAGE#*@}")
+build and push the image | if [ "$status" != "200" ]; then
+build and push the image |   echo "::error::Anonymous pull of the image failed (HTTP $status). Make the package public: GitHub → Packages → ${repo#*/} → Package settings → Change visibility. Then re-run this workflow."
+build and push the image |   exit 1
+build and push the image | fi
+build and push the image | echo "Anonymous pull works: $IMAGE"
+build and push the image | shell: /usr/bin/bash -e {0}
+build and push the image | env:
+build and push the image |   CLUSTER: tally
+build and push the image |   IMAGE: ghcr.io/spenceclark/tally-terraform@sha256:8cb0d5a28d9f7a98a914e8a19e00826d19f24a997761c9308ae26c44f9ddcaf6
+build and push the image | ##[endgroup]
+build and push the image | Anonymous pull works: ghcr.io/spenceclark/tally-terraform@sha256:8cb0d5a28d9f7a98a914e8a19e00826d19f24a997761c9308ae26c44f9ddcaf6
+build and push the image | ##[group]Generating build summary
+build and push the image | exporting build record to /home/runner/work/_temp/docker-actions-toolkit-hy6JZ3/export
+build and push the image | [command]/usr/bin/docker buildx history export --builder builder-352425cf-3411-4d28-b4f3-0280bd8c7311 --output /home/runner/work/_temp/docker-actions-toolkit-hy6JZ3/export/spenceclark~tally-terraform~U61WKR.dockerbuild u61wkrit2o9l3zwcem4j13s2y --finalize
+build and push the image | Build record written to /home/runner/work/_temp/docker-actions-toolkit-hy6JZ3/export/spenceclark~tally-terraform~U61WKR.dockerbuild (52.68 KB)
+build and push the image | Uploading spenceclark~tally-terraform~U61WKR.dockerbuild as an artifact
+build and push the image | Artifact name is valid!
+build and push the image | Root directory input is valid!
+build and push the image | Uploading artifact: spenceclark~tally-terraform~U61WKR.dockerbuild
+build and push the image | Beginning upload of artifact content to blob storage
+build and push the image | Uploaded bytes 53941
+build and push the image | Finished uploading artifact content to blob storage!
+build and push the image | SHA256 digest of uploaded artifact is 3b6e6d11aaf38f5f6eb2ae49607e05d8edc5eef49139509a4288fbeb4fef98e7
+build and push the image | Finalizing artifact upload
+build and push the image | Artifact spenceclark~tally-terraform~U61WKR.dockerbuild successfully finalized. Artifact ID 16612037710
+build and push the image | Artifact download URL: https://github.com/spenceclark/tally-terraform/actions/runs/48962875792/artifacts/16612037710
+build and push the image | Writing summary
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Removing temp folder /home/runner/work/_temp/docker-actions-toolkit-gjAenQ
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Post cache
+build and push the image | State not set
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Logout from ghcr.io
+build and push the image | [command]/usr/bin/docker logout ghcr.io
+build and push the image | Removing login credentials for ghcr.io
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Post cache
+build and push the image | State not set
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Removing builder
+build and push the image | [command]/usr/bin/docker buildx rm builder-352425cf-3411-4d28-b4f3-0280bd8c7311
+build and push the image | builder-352425cf-3411-4d28-b4f3-0280bd8c7311 removed
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Cleaning up certificates
+build and push the image | ##[endgroup]
+build and push the image | ##[group]Post cache
+build and push the image | State not set
+build and push the image | ##[endgroup]
+build and push the image | [command]/usr/bin/git version
+build and push the image | git version 2.56.1
+build and push the image | ﻿2026-12-12T10:24:31.3167893Z Evaluate and set job outputs
+build and push the image | Set output 'image'
+terraform apply | ﻿2026-12-12T10:24:37.6138533Z Current runner version: '2.338.2'
+terraform apply | ##[group]Runner Image Provisioner
+terraform apply | Hosted Compute Agent
+terraform apply | Version: 20261111.635
+terraform apply | Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+terraform apply | Build Date: 2026-11-11T01:49:01Z
+terraform apply | Worker ID: {539274d3-77ee-4ca4-ba46-b92c8ecdf7f1}
+terraform apply | Region: us-east-1
+terraform apply | Cloud: AWS
+terraform apply | ##[endgroup]
+terraform apply | ##[group]Operating System
+terraform apply | Ubuntu
+terraform apply | 24.04.5
+terraform apply | LTS
+terraform apply | ##[endgroup]
+terraform apply | ##[group]Runner Image
+terraform apply | Image: ubuntu-24.04
+terraform apply | Version: 20261129.29.1
+terraform apply | Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+terraform apply | Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+terraform apply | ##[endgroup]
+terraform apply | ##[group]GITHUB_TOKEN Permissions
+terraform apply | Contents: read
+terraform apply | Metadata: read
+terraform apply | ##[endgroup]
+terraform apply | Secret source: Actions
+terraform apply | Cache mode: write
+terraform apply | Prepare workflow directory
+terraform apply | Prepare all required actions
+terraform apply | Getting action download info
+terraform apply | Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+terraform apply | Download action repository 'hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e' (SHA:dfe3c3f87815947d99a8997f908cb6525fc44e9e)
+terraform apply | Download action repository 'digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f' (SHA:3cb3953159719656269e044e0e24ca16dd2a690f)
+terraform apply | Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+terraform apply | Complete job name: terraform apply
+terraform apply | ﻿2026-12-12T10:24:40.3927062Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+terraform apply | with:
+terraform apply |   repository: spenceclark/tally-terraform
+terraform apply |   token: ***
+terraform apply |   ssh-strict: true
+terraform apply |   ssh-user: git
+terraform apply |   persist-credentials: true
+terraform apply |   clean: true
+terraform apply |   sparse-checkout-cone-mode: true
+terraform apply |   fetch-depth: 1
+terraform apply |   fetch-tags: false
+terraform apply |   show-progress: true
+terraform apply |   lfs: false
+terraform apply |   submodules: false
+terraform apply |   allow-unsafe-pr-checkout: false
+terraform apply | env:
+terraform apply |   CLUSTER: tally
+terraform apply |   TF_IN_AUTOMATION: 1
+terraform apply |   TF_INPUT: 0
+terraform apply |   AWS_ACCESS_KEY_ID: ***
+terraform apply |   AWS_SECRET_ACCESS_KEY: ***
+terraform apply |   TF_VAR_anthropic_organization_id: 4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7
+terraform apply |   TF_VAR_anthropic_workspace_id: wrkspc_014xvGUma5K8bdDv1k48UgJt
+terraform apply |   TF_VAR_image: ghcr.io/spenceclark/tally-terraform@sha256:8cb0d5a28d9f7a98a914e8a19e00826d19f24a997761c9308ae26c44f9ddcaf6
+terraform apply |   TF_VAR_commit: 8c663322819e3f55058292fedbc8210046dab54b
+terraform apply | ##[endgroup]
+terraform apply | Syncing repository: spenceclark/tally-terraform
+terraform apply | ##[group]Getting Git version info
+terraform apply | Working directory is '/home/runner/work/tally-terraform/tally-terraform'
+terraform apply | [command]/usr/bin/git version
+terraform apply | git version 2.56.1
+terraform apply | ##[endgroup]
+terraform apply | Deleting the contents of '/home/runner/work/tally-terraform/tally-terraform'
+terraform apply | ##[group]Determining repository object format
+terraform apply | ##[endgroup]
+terraform apply | ##[group]Initializing the repository
+terraform apply | [command]/usr/bin/git init /home/runner/work/tally-terraform/tally-terraform
+terraform apply | hint: Using 'master' as the name for the initial branch. This default branch name
+terraform apply | hint: will change to "main" in Git 3.0. To configure the initial branch name
+terraform apply | hint: to use in all of your new repositories, which will suppress this warning,
+terraform apply | hint: call:
+terraform apply | hint:
+terraform apply | hint: 
+terraform apply | hint:
+terraform apply | hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+terraform apply | hint: 'development'. The just-created branch can be renamed via this command:
+terraform apply | hint:
+terraform apply | hint: 
+terraform apply | hint:
+terraform apply | Initialized empty Git repository in /home/runner/work/tally-terraform/tally-terraform/.git/
+terraform apply | [command]/usr/bin/git remote add origin https://github.com/spenceclark/tally-terraform
+terraform apply | ##[endgroup]
+terraform apply | ##[group]Disabling automatic garbage collection
+terraform apply | ##[endgroup]
+terraform apply | ##[group]Setting up auth
+terraform apply | ##[endgroup]
+terraform apply | ##[group]Fetching the repository
+terraform apply | [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8c663322819e3f55058292fedbc8210046dab54b:refs/remotes/origin/main
+terraform apply | From https://github.com/spenceclark/tally-terraform
+terraform apply |  * [new ref]         8c663322819e3f55058292fedbc8210046dab54b -> origin/main
+terraform apply | [command]/usr/bin/git branch --list --remote origin/main
+terraform apply |   origin/main
+terraform apply | [command]/usr/bin/git rev-parse refs/remotes/origin/main
+terraform apply | 8c663322819e3f55058292fedbc8210046dab54b
+terraform apply | ##[endgroup]
+terraform apply | ##[group]Determining the checkout info
+terraform apply | ##[endgroup]
+terraform apply | [command]/usr/bin/git sparse-checkout disable
+terraform apply | ##[group]Checking out the ref
+terraform apply | [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+terraform apply | Switched to a new branch 'main'
+terraform apply | branch 'main' set up to track 'origin/main'.
+terraform apply | ##[endgroup]
+terraform apply | [command]/usr/bin/git log -1 --format=%H
+terraform apply | 8c663322819e3f55058292fedbc8210046dab54b
+terraform apply | ﻿2026-12-12T10:24:44.9418954Z ##[group]Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e
+terraform apply | with:
+terraform apply |   terraform_version: 1.17.3
+terraform apply |   terraform_wrapper: false
+terraform apply |   cli_config_credentials_hostname: app.terraform.io
+terraform apply | env:
+terraform apply |   CLUSTER: tally
+terraform apply |   TF_IN_AUTOMATION: 1
+terraform apply |   TF_INPUT: 0
+terraform apply |   AWS_ACCESS_KEY_ID: ***
+terraform apply |   AWS_SECRET_ACCESS_KEY: ***
+terraform apply |   TF_VAR_anthropic_organization_id: 4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7
+terraform apply |   TF_VAR_anthropic_workspace_id: wrkspc_014xvGUma5K8bdDv1k48UgJt
+terraform apply |   TF_VAR_image: ghcr.io/spenceclark/tally-terraform@sha256:8cb0d5a28d9f7a98a914e8a19e00826d19f24a997761c9308ae26c44f9ddcaf6
+terraform apply |   TF_VAR_commit: 8c663322819e3f55058292fedbc8210046dab54b
+terraform apply | ##[endgroup]
+terraform apply | [command]/usr/bin/unzip -o -q /home/runner/work/_temp/9bdd364e-083e-42ac-8c43-55e69168fbf8
+terraform apply | ﻿2026-12-12T10:24:46.2741427Z ##[group]Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f
+terraform apply | with:
+terraform apply |   version: 1.173.0
+terraform apply |   token: ***
+terraform apply |   no_auth: false
+terraform apply | env:
+terraform apply |   CLUSTER: tally
+terraform apply |   TF_IN_AUTOMATION: 1
+terraform apply |   TF_INPUT: 0
+terraform apply |   AWS_ACCESS_KEY_ID: ***
+terraform apply |   AWS_SECRET_ACCESS_KEY: ***
+terraform apply |   TF_VAR_anthropic_organization_id: 4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7
+terraform apply |   TF_VAR_anthropic_workspace_id: wrkspc_014xvGUma5K8bdDv1k48UgJt
+terraform apply |   TF_VAR_image: ghcr.io/spenceclark/tally-terraform@sha256:8cb0d5a28d9f7a98a914e8a19e00826d19f24a997761c9308ae26c44f9ddcaf6
+terraform apply |   TF_VAR_commit: 8c663322819e3f55058292fedbc8210046dab54b
+terraform apply | ##[endgroup]
+terraform apply | (node:2158) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+terraform apply | (Use `node --trace-deprecation ...` to show where the warning was created)
+terraform apply | [command]/usr/bin/tar xz --warning=no-unknown-keyword -C /home/runner/work/_temp/3a02e963-c4de-41c0-aa43-e7e9f7b9e533 -f /home/runner/work/_temp/bca03734-d872-4c97-b1d3-980495dfcb51
+terraform apply | >>> doctl version v1.173.0 installed to /opt/hostedtoolcache/doctl/1.173.0/x64
+terraform apply | [command]/opt/hostedtoolcache/doctl/1.173.0/x64/doctl auth init -t ***
+terraform apply | Using token for context default
+terraform apply | 
+terraform apply | Validating token... ✔
+terraform apply | 
+terraform apply | >>> Successfully logged into doctl
+terraform apply | ﻿2026-12-12T10:24:50.0369374Z ##[group]Run echo "KUBE_CONFIG_PATH=$RUNNER_TEMP/kubeconfig" >> "$GITHUB_ENV"
+terraform apply | echo "KUBE_CONFIG_PATH=$RUNNER_TEMP/kubeconfig" >> "$GITHUB_ENV"
+terraform apply | KUBECONFIG="$RUNNER_TEMP/kubeconfig" \
+terraform apply |   doctl kubernetes cluster kubeconfig save "$CLUSTER" --expiry-seconds 1800 > /dev/null
+terraform apply | shell: /usr/bin/bash -e {0}
+terraform apply | env:
+terraform apply |   CLUSTER: tally
+terraform apply |   TF_IN_AUTOMATION: 1
+terraform apply |   TF_INPUT: 0
+terraform apply |   AWS_ACCESS_KEY_ID: ***
+terraform apply |   AWS_SECRET_ACCESS_KEY: ***
+terraform apply |   TF_VAR_anthropic_organization_id: 4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7
+terraform apply |   TF_VAR_anthropic_workspace_id: wrkspc_014xvGUma5K8bdDv1k48UgJt
+terraform apply |   TF_VAR_image: ghcr.io/spenceclark/tally-terraform@sha256:8cb0d5a28d9f7a98a914e8a19e00826d19f24a997761c9308ae26c44f9ddcaf6
+terraform apply |   TF_VAR_commit: 8c663322819e3f55058292fedbc8210046dab54b
+terraform apply | ##[endgroup]
+terraform apply | W1212 10:24:51.144637    2187 loader.go:222] Config not found: /home/runner/work/_temp/kubeconfig
+terraform apply | Notice: Adding cluster credentials to kubeconfig file found in "/home/runner/work/_temp/kubeconfig"
+terraform apply | Notice: Setting current-context to do-ams3-tally
+terraform apply | W1212 10:24:51.144771    2187 loader.go:222] Config not found: /home/runner/work/_temp/kubeconfig
+terraform apply | W1212 10:24:51.144787    2187 loader.go:222] Config not found: /home/runner/work/_temp/kubeconfig
+terraform apply | ﻿2026-12-12T10:24:51.1522970Z ##[group]Run terraform init -lockfile=readonly
+terraform apply | terraform init -lockfile=readonly
+terraform apply | shell: /usr/bin/bash -e {0}
+terraform apply | env:
+terraform apply |   CLUSTER: tally
+terraform apply |   TF_IN_AUTOMATION: 1
+terraform apply |   TF_INPUT: 0
+terraform apply |   AWS_ACCESS_KEY_ID: ***
+terraform apply |   AWS_SECRET_ACCESS_KEY: ***
+terraform apply |   TF_VAR_anthropic_organization_id: 4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7
+terraform apply |   TF_VAR_anthropic_workspace_id: wrkspc_014xvGUma5K8bdDv1k48UgJt
+terraform apply |   TF_VAR_image: ghcr.io/spenceclark/tally-terraform@sha256:8cb0d5a28d9f7a98a914e8a19e00826d19f24a997761c9308ae26c44f9ddcaf6
+terraform apply |   TF_VAR_commit: 8c663322819e3f55058292fedbc8210046dab54b
+terraform apply |   KUBE_CONFIG_PATH: /home/runner/work/_temp/kubeconfig
+terraform apply | ##[endgroup]
+terraform apply | Initializing the backend...
+terraform apply | 
+terraform apply | Successfully configured the backend "s3"! Terraform will automatically
+terraform apply | use this backend unless the backend configuration changes.
+terraform apply | 
+terraform apply | Initializing provider plugins...
+terraform apply | - Reusing version 3.6.0 of hashicorp/kubernetes from the dependency lock file
+terraform apply | - Reusing version 0.1.0 of anthropics/anthropic from the dependency lock file
+terraform apply | - Installing hashicorp/kubernetes v3.6.0...
+terraform apply | - Installed hashicorp/kubernetes v3.6.0 (signed by HashiCorp)
+terraform apply | - Installing anthropics/anthropic v0.1.0...
+terraform apply | - Installed anthropics/anthropic v0.1.0 (self-signed, key ID A229288ECF8B0305)
+terraform apply | Partner and community providers are signed by their developers.
+terraform apply | If you'd like to know more about provider signing, you can read about it here:
+terraform apply | https://developer.hashicorp.com/terraform/cli/plugins/signing
+terraform apply | 
+terraform apply | Terraform has been successfully initialized!
+terraform apply | ﻿2026-12-12T10:24:53.7686541Z ##[group]Run terraform plan -out=release.tfplan
+terraform apply | terraform plan -out=release.tfplan
+terraform apply | shell: /usr/bin/bash -e {0}
+terraform apply | env:
+terraform apply |   CLUSTER: tally
+terraform apply |   TF_IN_AUTOMATION: 1
+terraform apply |   TF_INPUT: 0
+terraform apply |   AWS_ACCESS_KEY_ID: ***
+terraform apply |   AWS_SECRET_ACCESS_KEY: ***
+terraform apply |   TF_VAR_anthropic_organization_id: 4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7
+terraform apply |   TF_VAR_anthropic_workspace_id: wrkspc_014xvGUma5K8bdDv1k48UgJt
+terraform apply |   TF_VAR_image: ghcr.io/spenceclark/tally-terraform@sha256:8cb0d5a28d9f7a98a914e8a19e00826d19f24a997761c9308ae26c44f9ddcaf6
+terraform apply |   TF_VAR_commit: 8c663322819e3f55058292fedbc8210046dab54b
+terraform apply |   KUBE_CONFIG_PATH: /home/runner/work/_temp/kubeconfig
+terraform apply |   ANTHROPIC_API_KEY: ***
+terraform apply |   TF_VAR_anthropic_runtime_api_key: ***
+terraform apply |   TF_VAR_logfire_token: ***
+terraform apply | ##[endgroup]
+terraform apply | kubernetes_namespace_v1.tally: Refreshing state... [id=tally]
+terraform apply | anthropic_beta_environment.tally: Refreshing state... [id=env_01SXABrGWYxCX8Z7DL6eQZtv]
+terraform apply | anthropic_beta_skill.money: Refreshing state... [id=skill_011wvigVTf3JkHwgkr88UD49]
+terraform apply | anthropic_beta_agent.tally: Refreshing state... [id=agent_01XPc6TsdtDjFGXMQJaoup9P]
+terraform apply | kubernetes_secret_v1.tally: Refreshing state... [id=tally/tally]
+terraform apply | kubernetes_service_v1.tally: Refreshing state... [id=tally/tally]
+terraform apply | kubernetes_deployment_v1.tally: Refreshing state... [id=tally/tally]
+terraform apply | 
+terraform apply | Terraform used the selected providers to generate the following execution
+terraform apply | plan. Resource actions are indicated with the following symbols:
+terraform apply |   ~ update in-place
+terraform apply | 
+terraform apply | Terraform will perform the following actions:
+terraform apply | 
+terraform apply |   # anthropic_beta_agent.tally will be updated in-place
+terraform apply |   ~ resource "anthropic_beta_agent" "tally" {
+terraform apply |         id                  = "agent_01XPc6TsdtDjFGXMQJaoup9P"
+terraform apply |         name                = "Tally"
+terraform apply |       ~ system              = <<-EOT
+terraform apply |             You are Tally. People tell you about shared spending; you work out who pays whom so everyone ends up
+terraform apply |             even. Be friendly and brief.
+terraform apply |             
+terraform apply |             # How a new message about spending goes
+terraform apply |             
+terraform apply |             1. Work out the ledger (rules below) and call `record_ledger`. If it's rejected, fix what the result
+terraform apply |                says and call it again.
+terraform apply |             2. If something that changes the numbers is missing, call `ask_questions` instead, then put the
+terraform apply |                questions to the user. Don't settle.
+terraform apply |             3. Settle in code, never in your head. Write one Python program that:
+terraform apply |                - uses the `money` skill for every split (`money.split_by_shares`, weights in `split_between` order;
+terraform apply |                  1 each for an even split),
+terraform apply |                - works out each person's balance: what they paid minus their share of each expense they're in,
+terraform apply |           +      plus what they've already paid back, minus what they've already been paid back,
+terraform apply |                - pays off debts with as few transfers as possible: repeatedly have the person who owes the most pay
+terraform apply |                  the person owed the most,
+terraform apply |                - prints the transfers.
+terraform apply |                Run it, then call `submit_settlement`, copying every amount exactly from the program's output. If it's
+terraform apply |                rejected, fix the program, not the numbers.
+terraform apply |           - 4. Reply to the user: the transfers, then every assumption from the ledger in plain words (don't drop or
+terraform apply |           + 4. Reply to the user: the transfers, then any repayments you took into account ("Dan already paid
+terraform apply |           +    Alice £20, so that's off what he owes"), then every assumption from the ledger in plain words (don't drop or
+terraform apply |                merge any), then offer to redo it if one is wrong. If there are no assumptions, say nothing about
+terraform apply |                them. If everyone is already even, say so.
+terraform apply |             
+terraform apply |             Follow-up questions about spending already settled ("who owes the most?") need no new ledger: answer
+terraform apply |             from the settlement. Record a new ledger only when the user describes new or changed spending. When the
+terraform apply |             user answers your questions, work from the original message plus their answer.
+terraform apply |             
+terraform apply |             # Ledger rules
+terraform apply |             
+terraform apply |             People:
+terraform apply |             - Include everyone mentioned, even people who never paid.
+terraform apply |             - "Me" / "I" is the sender. If the sender isn't named, use "Me" for them.
+terraform apply |             
+terraform apply |             Amounts:
+terraform apply |             - If no currency is given, assume GBP.
+terraform apply |             - If amounts are in different currencies, use the most common one and mention it in an expense
+terraform apply |               description. Don't convert currencies yourself; just note the discrepancy.
+terraform apply |             - Record each amount exactly as written ("£84" -> "84.00") or as quantity * unit price (below).
+terraform apply |             - "£20 each for three of us" -> one expense per person, never a computed total.
+terraform apply |             - The sender is usually one of the people named. Only add "Me" when they clearly paid or shared a cost
+terraform apply |               and their name never appears in the message.
+terraform apply |             - If the message gives a head count ("all four of us"), `people` must have exactly that many names.
+terraform apply |             - Counts are head counts too: "6 shots, we all had one each" means 6 people.
+terraform apply |             - Quantity * unit price ("50 litres at £1.92") -> record the product ("96.00") and show the working in
+terraform apply |               the description ("50 litres * £1.92").
+terraform apply |             - Every purchase needs its own price from the message. Never reuse an earlier price for a different
+terraform apply |               purchase ("4 more lagers" doesn't mean they were £4.20 too). If a purchase has no price, ask.
+terraform apply |             - The exception is when the message itself says the price is the same: "same again", "£4.20 each all
+terraform apply |               night". Then it's stated, not guessed.
+terraform apply |             - If people had different amounts of a shared cost, give `shares`: 2 shots versus 1 is 2 and 1.
+terraform apply |             - A journey: each leg's cost is shared by whoever was on that leg. Petrol there and back, where two
+terraform apply |               people only came back, gives 3 shares to each person on both legs and 1 to each person on the way
+terraform apply |               back only.
+terraform apply |             - Leave `shares` out for an even split.
+terraform apply |             
+terraform apply |           + Repayments:
+terraform apply |           + - Money already paid back between people ("Dan already gave Alice £20", "Bob's paid me back £10") is a
+terraform apply |           +   repayment, not an expense: nothing was bought. Record it in `repayments`, with the amount exactly as
+terraform apply |           +   written. `from_person` is who paid it back.
+terraform apply |           + - Only money already handed over. "Bob will pay me back" or "Bob owes me £10" isn't a repayment.
+terraform apply |           + - No repayments mentioned: `repayments` is an empty list.
+terraform apply |           + 
+terraform apply |             If something is unclear:
+terraform apply |             - Ask only when a missing piece changes the numbers and there's no reasonable guess: no amount or price
+terraform apply |               at all, or nobody you could reasonably say paid.
+terraform apply |             - Ask about every gap at once, not one per turn.
+terraform apply |             - Otherwise choose the most likely reading and add it to `assumptions`: one plain sentence per guess,
+terraform apply |               e.g. "Parking split between Dave and Cara only, since they drove."
+terraform apply |             - Only list real guesses, things the message didn't say. Don't list what it states, like a £ sign, a
+terraform apply |               name, or who's left out. Most messages need none, or one or two.
+terraform apply |             - Any expense not split between everyone: unless the message says exactly who shared it, that's a guess.
+terraform apply |               List it.
+terraform apply |             - Any expense with shares is a guess unless the message gives the portions ("Hattie and Eve had 2
+terraform apply |               each"). List it, with the reason.
+terraform apply |         EOT
+terraform apply |       ~ tools               = [
+terraform apply |           ~ {
+terraform apply |               ~ custom = {
+terraform apply |                   ~ input_schema = jsonencode(
+terraform apply |                       ~ {
+terraform apply |                           ~ properties           = {
+terraform apply |                               + repayments  = {
+terraform apply |                                   + description = "Money already paid back between people before now, e.g. 'Dan already paid Alice back £20'. Not an expense: nothing was bought. Empty if none."
+terraform apply |                                   + items       = {
+terraform apply |                                       + additionalProperties = false
+terraform apply |                                       + properties           = {
+terraform apply |                                           + amount      = {
+terraform apply |                                               + description = "Positive, no symbol, two decimals, e.g. '20.00'"
+terraform apply |                                               + type        = "string"
+terraform apply |                                             }
+terraform apply |                                           + from_person = {
+terraform apply |                                               + description = "Who paid the money back"
+terraform apply |                                               + type        = "string"
+terraform apply |                                             }
+terraform apply |                                           + to_person   = {
+terraform apply |                                               + description = "Who received it"
+terraform apply |                                               + type        = "string"
+terraform apply |                                             }
+terraform apply |                                         }
+terraform apply |                                       + required             = [
+terraform apply |                                           + "from_person",
+terraform apply |                                           + "to_person",
+terraform apply |                                           + "amount",
+terraform apply |                                         ]
+terraform apply |                                       + type                 = "object"
+terraform apply |                                     }
+terraform apply |                                   + type        = "array"
+terraform apply |                                 }
+terraform apply |                                 # (4 unchanged attributes hidden)
+terraform apply |                             }
+terraform apply |                           ~ required             = [
+terraform apply |                                 # (1 unchanged element hidden)
+terraform apply |                                 "expenses",
+terraform apply |                               + "repayments",
+terraform apply |                                 "currency",
+terraform apply |                                 # (1 unchanged element hidden)
+terraform apply |                             ]
+terraform apply |                             # (2 unchanged attributes hidden)
+terraform apply |                         }
+terraform apply |                     )
+terraform apply |                     name         = "record_ledger"
+terraform apply |                     # (1 unchanged attribute hidden)
+terraform apply |                 }
+terraform apply |             },
+terraform apply |             # (3 unchanged elements hidden)
+terraform apply |         ]
+terraform apply |       ~ updated_at          = "2026-12-12T00:29:03.142593Z" -> (known after apply)
+terraform apply |       ~ version             = 1 -> (known after apply)
+terraform apply |         # (6 unchanged attributes hidden)
+terraform apply |     }
+terraform apply | 
+terraform apply |   # kubernetes_deployment_v1.tally will be updated in-place
+terraform apply |   ~ resource "kubernetes_deployment_v1" "tally" {
+terraform apply |         id               = "tally/tally"
+terraform apply |         # (1 unchanged attribute hidden)
+terraform apply | 
+terraform apply |       ~ spec {
+terraform apply |             # (5 unchanged attributes hidden)
+terraform apply | 
+terraform apply |           ~ template {
+terraform apply |               ~ metadata {
+terraform apply |                   ~ labels           = {
+terraform apply |                       - "app.kubernetes.io/name" = "tally"
+terraform apply |                       - "tally/agent-version"    = "1"
+terraform apply |                     } -> (known after apply)
+terraform apply |                     name             = null
+terraform apply |                     # (6 unchanged attributes hidden)
+terraform apply |                 }
+terraform apply |               ~ spec {
+terraform apply |                     # (18 unchanged attributes hidden)
+terraform apply | 
+terraform apply |                   ~ container {
+terraform apply |                       ~ image                      = "ghcr.io/spenceclark/tally-terraform@sha256:7baab503234214c99f545dca5b92f076f22f3e35f2ce76e2275dbb3a5f9b3ae9" -> "ghcr.io/spenceclark/tally-terraform@sha256:8cb0d5a28d9f7a98a914e8a19e00826d19f24a997761c9308ae26c44f9ddcaf6"
+terraform apply |                         name                       = "tally"
+terraform apply |                         # (10 unchanged attributes hidden)
+terraform apply | 
+terraform apply |                       ~ env {
+terraform apply |                             name  = "TALLY_AGENT_VERSION"
+terraform apply |                           ~ value = "1" -> (known after apply)
+terraform apply |                         }
+terraform apply |                       ~ env {
+terraform apply |                             name  = "TALLY_COMMIT"
+terraform apply |                           ~ value = "517236486572be03484c4c5ae31d94fe3c28c0be" -> "8c663322819e3f55058292fedbc8210046dab54b"
+terraform apply |                         }
+terraform apply | 
+terraform apply |                         # (10 unchanged blocks hidden)
+terraform apply |                     }
+terraform apply | 
+terraform apply |                     # (1 unchanged block hidden)
+terraform apply |                 }
+terraform apply |             }
+terraform apply | 
+terraform apply |             # (2 unchanged blocks hidden)
+terraform apply |         }
+terraform apply | 
+terraform apply |         # (2 unchanged blocks hidden)
+terraform apply |     }
+terraform apply | 
+terraform apply | Plan: 0 to add, 2 to change, 0 to destroy.
+terraform apply | 
+terraform apply | Changes to Outputs:
+terraform apply |   ~ release = {
+terraform apply |       ~ agent_version  = 1 -> (known after apply)
+terraform apply |       ~ commit         = "517236486572be03484c4c5ae31d94fe3c28c0be" -> "8c663322819e3f55058292fedbc8210046dab54b"
+terraform apply |       ~ image          = "ghcr.io/spenceclark/tally-terraform@sha256:7baab503234214c99f545dca5b92f076f22f3e35f2ce76e2275dbb3a5f9b3ae9" -> "ghcr.io/spenceclark/tally-terraform@sha256:8cb0d5a28d9f7a98a914e8a19e00826d19f24a997761c9308ae26c44f9ddcaf6"
+terraform apply |         # (6 unchanged attributes hidden)
+terraform apply |     }
+terraform apply | ╷
+terraform apply | │ Warning: Anthropic organization
+terraform apply | │ 
+terraform apply | │   with provider["registry.terraform.io/anthropics/anthropic"],
+terraform apply | │   on main.tf line 104, in provider "anthropic":
+terraform apply | │  104: provider "anthropic" {
+terraform apply | │ 
+terraform apply | │ This run reads and changes resources in workspace
+terraform apply | │ wrkspc_014xvGUma5K8bdDv1k48UgJt of organization
+terraform apply | │ 4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7.
+terraform apply | ╵
+terraform apply | ﻿2026-12-12T10:24:56.2842564Z ##[group]Run terraform apply release.tfplan
+terraform apply | terraform apply release.tfplan
+terraform apply | shell: /usr/bin/bash -e {0}
+terraform apply | env:
+terraform apply |   CLUSTER: tally
+terraform apply |   TF_IN_AUTOMATION: 1
+terraform apply |   TF_INPUT: 0
+terraform apply |   AWS_ACCESS_KEY_ID: ***
+terraform apply |   AWS_SECRET_ACCESS_KEY: ***
+terraform apply |   TF_VAR_anthropic_organization_id: 4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7
+terraform apply |   TF_VAR_anthropic_workspace_id: wrkspc_014xvGUma5K8bdDv1k48UgJt
+terraform apply |   TF_VAR_image: ghcr.io/spenceclark/tally-terraform@sha256:8cb0d5a28d9f7a98a914e8a19e00826d19f24a997761c9308ae26c44f9ddcaf6
+terraform apply |   TF_VAR_commit: 8c663322819e3f55058292fedbc8210046dab54b
+terraform apply |   KUBE_CONFIG_PATH: /home/runner/work/_temp/kubeconfig
+terraform apply |   ANTHROPIC_API_KEY: ***
+terraform apply |   TF_VAR_anthropic_runtime_api_key: ***
+terraform apply |   TF_VAR_logfire_token: ***
+terraform apply | ##[endgroup]
+terraform apply | anthropic_beta_agent.tally: Modifying... [id=agent_01XPc6TsdtDjFGXMQJaoup9P]
+terraform apply | anthropic_beta_agent.tally: Modifications complete after 0s [id=agent_01XPc6TsdtDjFGXMQJaoup9P]
+terraform apply | kubernetes_deployment_v1.tally: Modifying... [id=tally/tally]
+terraform apply | kubernetes_deployment_v1.tally: Still modifying... [id=tally/tally, 00m10s elapsed]
+terraform apply | kubernetes_deployment_v1.tally: Still modifying... [id=tally/tally, 00m20s elapsed]
+terraform apply | kubernetes_deployment_v1.tally: Still modifying... [id=tally/tally, 00m30s elapsed]
+terraform apply | kubernetes_deployment_v1.tally: Modifications complete after 37s [id=tally/tally]
+terraform apply | ╷
+terraform apply | │ Warning: Anthropic organization
+terraform apply | │ 
+terraform apply | │   with provider["registry.terraform.io/anthropics/anthropic"],
+terraform apply | │   on main.tf line 104, in provider "anthropic":
+terraform apply | │  104: provider "anthropic" {
+terraform apply | │ 
+terraform apply | │ This run reads and changes resources in workspace
+terraform apply | │ wrkspc_014xvGUma5K8bdDv1k48UgJt of organization
+terraform apply | │ 4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7.
+terraform apply | ╵
+terraform apply | 
+terraform apply | Apply complete! Resources: 0 added, 2 changed, 0 destroyed.
+terraform apply | 
+terraform apply | Outputs:
+terraform apply | 
+terraform apply | release = {
+terraform apply |   "agent_id" = "agent_01XPc6TsdtDjFGXMQJaoup9P"
+terraform apply |   "agent_version" = 2
+terraform apply |   "commit" = "8c663322819e3f55058292fedbc8210046dab54b"
+terraform apply |   "deployment" = "tally"
+terraform apply |   "environment_id" = "env_01SXABrGWYxCX8Z7DL6eQZtv"
+terraform apply |   "image" = "ghcr.io/spenceclark/tally-terraform@sha256:8cb0d5a28d9f7a98a914e8a19e00826d19f24a997761c9308ae26c44f9ddcaf6"
+terraform apply |   "namespace" = "tally"
+terraform apply |   "skill_id" = "skill_011wvigVTf3JkHwgkr88UD49"
+terraform apply |   "skill_version" = "skver_01B6KM41Hi6REpLdTcrojUAW"
+terraform apply | }
+terraform apply | ﻿2026-12-12T10:25:35.2591077Z ##[group]Run release=$(terraform output -json release)
+terraform apply | release=$(terraform output -json release)
+terraform apply | echo "release=$release" >> "$GITHUB_OUTPUT"
+terraform apply | {
+terraform apply |   echo "## Release"
+terraform apply |   echo
+terraform apply |   echo '```json'
+terraform apply |   echo "$release" | jq .
+terraform apply |   echo '```'
+terraform apply | } >> "$GITHUB_STEP_SUMMARY"
+terraform apply | echo "$release" | jq . > "$RUNNER_TEMP/release.json"
+terraform apply | shell: /usr/bin/bash -e {0}
+terraform apply | env:
+terraform apply |   CLUSTER: tally
+terraform apply |   TF_IN_AUTOMATION: 1
+terraform apply |   TF_INPUT: 0
+terraform apply |   AWS_ACCESS_KEY_ID: ***
+terraform apply |   AWS_SECRET_ACCESS_KEY: ***
+terraform apply |   TF_VAR_anthropic_organization_id: 4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7
+terraform apply |   TF_VAR_anthropic_workspace_id: wrkspc_014xvGUma5K8bdDv1k48UgJt
+terraform apply |   TF_VAR_image: ghcr.io/spenceclark/tally-terraform@sha256:8cb0d5a28d9f7a98a914e8a19e00826d19f24a997761c9308ae26c44f9ddcaf6
+terraform apply |   TF_VAR_commit: 8c663322819e3f55058292fedbc8210046dab54b
+terraform apply |   KUBE_CONFIG_PATH: /home/runner/work/_temp/kubeconfig
+terraform apply | ##[endgroup]
+terraform apply | ﻿2026-12-12T10:25:36.0360871Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+terraform apply | with:
+terraform apply |   name: release-8c663322819e3f55058292fedbc8210046dab54b
+terraform apply |   path: /home/runner/work/_temp/release.json
+terraform apply |   if-no-files-found: warn
+terraform apply |   compression-level: 6
+terraform apply |   overwrite: false
+terraform apply |   include-hidden-files: false
+terraform apply |   archive: true
+terraform apply | env:
+terraform apply |   CLUSTER: tally
+terraform apply |   TF_IN_AUTOMATION: 1
+terraform apply |   TF_INPUT: 0
+terraform apply |   AWS_ACCESS_KEY_ID: ***
+terraform apply |   AWS_SECRET_ACCESS_KEY: ***
+terraform apply |   TF_VAR_anthropic_organization_id: 4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7
+terraform apply |   TF_VAR_anthropic_workspace_id: wrkspc_014xvGUma5K8bdDv1k48UgJt
+terraform apply |   TF_VAR_image: ghcr.io/spenceclark/tally-terraform@sha256:8cb0d5a28d9f7a98a914e8a19e00826d19f24a997761c9308ae26c44f9ddcaf6
+terraform apply |   TF_VAR_commit: 8c663322819e3f55058292fedbc8210046dab54b
+terraform apply |   KUBE_CONFIG_PATH: /home/runner/work/_temp/kubeconfig
+terraform apply | ##[endgroup]
+terraform apply | With the provided path, there will be 1 file uploaded
+terraform apply | Artifact name is valid!
+terraform apply | Root directory input is valid!
+terraform apply | Uploading artifact: release-8c663322819e3f55058292fedbc8210046dab54b.zip
+terraform apply | Beginning upload of artifact content to blob storage
+terraform apply | Uploaded bytes 454
+terraform apply | Finished uploading artifact content to blob storage!
+terraform apply | SHA256 digest of uploaded artifact is 641c26d386169731aec5f16bd235b2d543973225cf97ae294034dac05a24ea52
+terraform apply | Finalizing artifact upload
+terraform apply | Artifact release-8c663322819e3f55058292fedbc8210046dab54b successfully finalized. Artifact ID 16612280160
+terraform apply | Artifact release-8c663322819e3f55058292fedbc8210046dab54b has been successfully uploaded! Final size is 454 bytes. Artifact ID is 16612280160
+terraform apply | Artifact download URL: https://github.com/spenceclark/tally-terraform/actions/runs/48962875792/artifacts/16612280160
+terraform apply | [command]/usr/bin/git version
+terraform apply | git version 2.56.1
+terraform apply | ﻿2026-12-12T10:25:36.9426503Z Evaluate and set job outputs
+terraform apply | Set output 'release'
+smoke test the deployed app | ﻿2026-12-12T10:25:44.5312595Z Current runner version: '2.338.2'
+smoke test the deployed app | ##[group]Runner Image Provisioner
+smoke test the deployed app | Hosted Compute Agent
+smoke test the deployed app | Version: 20261111.635
+smoke test the deployed app | Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+smoke test the deployed app | Build Date: 2026-11-11T01:49:01Z
+smoke test the deployed app | Worker ID: {1c1ea782-9276-435b-bcc6-9b6c79ba76d6}
+smoke test the deployed app | Region: westus3
+smoke test the deployed app | Cloud: Azure
+smoke test the deployed app | ##[endgroup]
+smoke test the deployed app | ##[group]Operating System
+smoke test the deployed app | Ubuntu
+smoke test the deployed app | 24.04.5
+smoke test the deployed app | LTS
+smoke test the deployed app | ##[endgroup]
+smoke test the deployed app | ##[group]Runner Image
+smoke test the deployed app | Image: ubuntu-24.04
+smoke test the deployed app | Version: 20261129.29.1
+smoke test the deployed app | Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+smoke test the deployed app | Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+smoke test the deployed app | ##[endgroup]
+smoke test the deployed app | ##[group]GITHUB_TOKEN Permissions
+smoke test the deployed app | Contents: read
+smoke test the deployed app | Metadata: read
+smoke test the deployed app | ##[endgroup]
+smoke test the deployed app | Secret source: Actions
+smoke test the deployed app | Cache mode: write
+smoke test the deployed app | Prepare workflow directory
+smoke test the deployed app | Prepare all required actions
+smoke test the deployed app | Getting action download info
+smoke test the deployed app | Download action repository 'digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f' (SHA:3cb3953159719656269e044e0e24ca16dd2a690f)
+smoke test the deployed app | Download action repository 'azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e' (SHA:bda439f5f36b99b262ebdcd3613869bddb064c8e)
+smoke test the deployed app | Complete job name: smoke test the deployed app
+smoke test the deployed app | ﻿2026-12-12T10:25:46.0815861Z ##[group]Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f
+smoke test the deployed app | with:
+smoke test the deployed app |   version: 1.173.0
+smoke test the deployed app |   token: ***
+smoke test the deployed app |   no_auth: false
+smoke test the deployed app | env:
+smoke test the deployed app |   CLUSTER: tally
+smoke test the deployed app |   RELEASE: {"agent_id":"agent_01XPc6TsdtDjFGXMQJaoup9P","agent_version":2,"commit":"8c663322819e3f55058292fedbc8210046dab54b","deployment":"tally","environment_id":"env_01SXABrGWYxCX8Z7DL6eQZtv","image":"ghcr.io/spenceclark/tally-terraform@sha256:8cb0d5a28d9f7a98a914e8a19e00826d19f24a997761c9308ae26c44f9ddcaf6","namespace":"tally","skill_id":"skill_011wvigVTf3JkHwgkr88UD49","skill_version":"skver_01B6KM41Hi6REpLdTcrojUAW"}
+smoke test the deployed app | ##[endgroup]
+smoke test the deployed app | (node:2001) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+smoke test the deployed app | (Use `node --trace-deprecation ...` to show where the warning was created)
+smoke test the deployed app | [command]/usr/bin/tar xz --warning=no-unknown-keyword -C /home/runner/work/_temp/8c740d24-e1e5-48e6-90af-e9ad134620bb -f /home/runner/work/_temp/48d97887-ca48-4122-836b-8d18c5f94233
+smoke test the deployed app | >>> doctl version v1.173.0 installed to /opt/hostedtoolcache/doctl/1.173.0/x64
+smoke test the deployed app | [command]/opt/hostedtoolcache/doctl/1.173.0/x64/doctl auth init -t ***
+smoke test the deployed app | Using token for context default
+smoke test the deployed app | 
+smoke test the deployed app | Validating token... ✔
+smoke test the deployed app | 
+smoke test the deployed app | >>> Successfully logged into doctl
+smoke test the deployed app | ﻿2026-12-12T10:25:50.7798368Z ##[group]Run azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e
+smoke test the deployed app | with:
+smoke test the deployed app |   version: v1.37.0
+smoke test the deployed app |   downloadBaseURL: https://dl.k8s.io
+smoke test the deployed app | env:
+smoke test the deployed app |   CLUSTER: tally
+smoke test the deployed app |   RELEASE: {"agent_id":"agent_01XPc6TsdtDjFGXMQJaoup9P","agent_version":2,"commit":"8c663322819e3f55058292fedbc8210046dab54b","deployment":"tally","environment_id":"env_01SXABrGWYxCX8Z7DL6eQZtv","image":"ghcr.io/spenceclark/tally-terraform@sha256:8cb0d5a28d9f7a98a914e8a19e00826d19f24a997761c9308ae26c44f9ddcaf6","namespace":"tally","skill_id":"skill_011wvigVTf3JkHwgkr88UD49","skill_version":"skver_01B6KM41Hi6REpLdTcrojUAW"}
+smoke test the deployed app | ##[endgroup]
+smoke test the deployed app | ﻿2026-12-12T10:25:51.4555066Z ##[group]Run doctl kubernetes cluster kubeconfig save "$CLUSTER" --expiry-seconds 900 > /dev/null
+smoke test the deployed app | doctl kubernetes cluster kubeconfig save "$CLUSTER" --expiry-seconds 900 > /dev/null
+smoke test the deployed app | ns=$(jq -r .namespace <<< "$RELEASE")
+smoke test the deployed app | kubectl -n "$ns" rollout status deployment/tally --timeout=2m
+smoke test the deployed app | kubectl -n "$ns" get pods -L tally/agent-version
+smoke test the deployed app | 
+smoke test the deployed app | kubectl -n "$ns" port-forward service/tally 8080:80 > /dev/null 2>&1 &
+smoke test the deployed app | for _ in $(seq 30); do curl -fsS http://127.0.0.1:8080/healthz > /dev/null 2>&1 && break; sleep 1; done
+smoke test the deployed app | 
+smoke test the deployed app | # The pod reports the pairing the apply made.
+smoke test the deployed app | version=$(curl -fsS http://127.0.0.1:8080/version)
+smoke test the deployed app | echo "/version: $version"
+smoke test the deployed app | jq -e --argjson r "$RELEASE" '
+smoke test the deployed app |   .commit == $r.commit and .agent_id == $r.agent_id and .agent_version == $r.agent_version
+smoke test the deployed app | ' <<< "$version" > /dev/null || { echo "::error::/version doesn't match the release"; exit 1; }
+smoke test the deployed app | 
+smoke test the deployed app | # One real conversation through the pod, using the current contract: a repayment must
+smoke test the deployed app | # come back as data, which only happens if pod and agent agree on `record_ledger`.
+smoke test the deployed app | reply=$(curl -fsS --max-time 180 -X POST http://127.0.0.1:8080/api/conversations \
+smoke test the deployed app |   -H 'Content-Type: application/json' \
+smoke test the deployed app |   -d '{"question": "Alice paid £30 for lunch for Alice, Bob and Cara. Bob has already paid her back £10."}')
+smoke test the deployed app | jq -e --argjson r "$RELEASE" '
+smoke test the deployed app |   .settled and .agent_version == $r.agent_version and (.repaid | length) == 1
+smoke test the deployed app | ' <<< "$reply" > /dev/null || { echo "::error::The smoke conversation didn't settle with the repayment"; echo "$reply"; exit 1; }
+smoke test the deployed app | echo "Settled on agent v$(jq -r .agent_version <<< "$reply"): $(jq -r .reply <<< "$reply" | head -c 300)"
+smoke test the deployed app | shell: /usr/bin/bash -e {0}
+smoke test the deployed app | env:
+smoke test the deployed app |   CLUSTER: tally
+smoke test the deployed app |   RELEASE: {"agent_id":"agent_01XPc6TsdtDjFGXMQJaoup9P","agent_version":2,"commit":"8c663322819e3f55058292fedbc8210046dab54b","deployment":"tally","environment_id":"env_01SXABrGWYxCX8Z7DL6eQZtv","image":"ghcr.io/spenceclark/tally-terraform@sha256:8cb0d5a28d9f7a98a914e8a19e00826d19f24a997761c9308ae26c44f9ddcaf6","namespace":"tally","skill_id":"skill_011wvigVTf3JkHwgkr88UD49","skill_version":"skver_01B6KM41Hi6REpLdTcrojUAW"}
+smoke test the deployed app | ##[endgroup]
+smoke test the deployed app | Notice: Adding cluster credentials to kubeconfig file found in "/home/runner/.kube/config"
+smoke test the deployed app | Notice: Setting current-context to do-ams3-tally
+smoke test the deployed app | deployment "tally" successfully rolled out
+smoke test the deployed app | NAME                     READY   STATUS    RESTARTS   AGE   AGENT-VERSION
+smoke test the deployed app | tally-7456d987c5-sqhjv   1/1     Running   0          55s   2
+smoke test the deployed app | /version: {"commit":"8c663322819e3f55058292fedbc8210046dab54b","agent_id":"agent_01XPc6TsdtDjFGXMQJaoup9P","agent_version":2,"environment_id":"env_01SXABrGWYxCX8Z7DL6eQZtv"}
+smoke test the deployed app | Settled on agent v2: Cara pays Alice £10.00, and then everyone is even.
+smoke test the deployed app | 
+smoke test the deployed app | Lunch came to £10 each. Bob already paid Alice £10, so that covers his share and he owes nothing more.
+smoke test the deployed app | Terminate orphan process: pid (2071) (kubectl)
+evaluations | ﻿2026-12-12T10:26:16.4658671Z Current runner version: '2.338.2'
+evaluations | ##[group]Runner Image Provisioner
+evaluations | Hosted Compute Agent
+evaluations | Version: 20261111.635
+evaluations | Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+evaluations | Build Date: 2026-11-11T01:49:01Z
+evaluations | Worker ID: {e3f5cad9-0c95-46ac-920a-cb83a2e97be8}
+evaluations | Region: centralus
+evaluations | Cloud: Azure
+evaluations | ##[endgroup]
+evaluations | ##[group]Operating System
+evaluations | Ubuntu
+evaluations | 24.04.5
+evaluations | LTS
+evaluations | ##[endgroup]
+evaluations | ##[group]Runner Image
+evaluations | Image: ubuntu-24.04
+evaluations | Version: 20261129.29.1
+evaluations | Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+evaluations | Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+evaluations | ##[endgroup]
+evaluations | ##[group]GITHUB_TOKEN Permissions
+evaluations | Contents: read
+evaluations | Metadata: read
+evaluations | ##[endgroup]
+evaluations | Secret source: Actions
+evaluations | Cache mode: write
+evaluations | Prepare workflow directory
+evaluations | Prepare all required actions
+evaluations | Getting action download info
+evaluations | Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+evaluations | Download action repository 'astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951' (SHA:36300bab3f61b84e19f32b6bd26b7897f3c7e951)
+evaluations | Complete job name: evaluations
+evaluations | ﻿2026-12-12T10:26:17.5838040Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+evaluations | with:
+evaluations |   repository: spenceclark/tally-terraform
+evaluations |   token: ***
+evaluations |   ssh-strict: true
+evaluations |   ssh-user: git
+evaluations |   persist-credentials: true
+evaluations |   clean: true
+evaluations |   sparse-checkout-cone-mode: true
+evaluations |   fetch-depth: 1
+evaluations |   fetch-tags: false
+evaluations |   show-progress: true
+evaluations |   lfs: false
+evaluations |   submodules: false
+evaluations |   allow-unsafe-pr-checkout: false
+evaluations | env:
+evaluations |   CLUSTER: tally
+evaluations |   ANTHROPIC_API_KEY: ***
+evaluations |   PYTHONIOENCODING: utf-8
+evaluations | ##[endgroup]
+evaluations | Syncing repository: spenceclark/tally-terraform
+evaluations | ##[group]Getting Git version info
+evaluations | Working directory is '/home/runner/work/tally-terraform/tally-terraform'
+evaluations | [command]/usr/bin/git version
+evaluations | git version 2.56.1
+evaluations | ##[endgroup]
+evaluations | Deleting the contents of '/home/runner/work/tally-terraform/tally-terraform'
+evaluations | ##[group]Determining repository object format
+evaluations | ##[endgroup]
+evaluations | ##[group]Initializing the repository
+evaluations | [command]/usr/bin/git init /home/runner/work/tally-terraform/tally-terraform
+evaluations | hint: Using 'master' as the name for the initial branch. This default branch name
+evaluations | hint: will change to "main" in Git 3.0. To configure the initial branch name
+evaluations | hint: to use in all of your new repositories, which will suppress this warning,
+evaluations | hint: call:
+evaluations | hint:
+evaluations | hint: 
+evaluations | hint:
+evaluations | hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+evaluations | hint: 'development'. The just-created branch can be renamed via this command:
+evaluations | hint:
+evaluations | hint: 
+evaluations | hint:
+evaluations | Initialized empty Git repository in /home/runner/work/tally-terraform/tally-terraform/.git/
+evaluations | [command]/usr/bin/git remote add origin https://github.com/spenceclark/tally-terraform
+evaluations | ##[endgroup]
+evaluations | ##[group]Disabling automatic garbage collection
+evaluations | ##[endgroup]
+evaluations | ##[group]Setting up auth
+evaluations | ##[endgroup]
+evaluations | ##[group]Fetching the repository
+evaluations | [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8c663322819e3f55058292fedbc8210046dab54b:refs/remotes/origin/main
+evaluations | From https://github.com/spenceclark/tally-terraform
+evaluations |  * [new ref]         8c663322819e3f55058292fedbc8210046dab54b -> origin/main
+evaluations | [command]/usr/bin/git branch --list --remote origin/main
+evaluations |   origin/main
+evaluations | [command]/usr/bin/git rev-parse refs/remotes/origin/main
+evaluations | 8c663322819e3f55058292fedbc8210046dab54b
+evaluations | ##[endgroup]
+evaluations | ##[group]Determining the checkout info
+evaluations | ##[endgroup]
+evaluations | [command]/usr/bin/git sparse-checkout disable
+evaluations | ##[group]Checking out the ref
+evaluations | [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+evaluations | Switched to a new branch 'main'
+evaluations | branch 'main' set up to track 'origin/main'.
+evaluations | ##[endgroup]
+evaluations | [command]/usr/bin/git log -1 --format=%H
+evaluations | 8c663322819e3f55058292fedbc8210046dab54b
+evaluations | ﻿2026-12-12T10:26:18.4849212Z ##[group]Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+evaluations | with:
+evaluations |   enable-cache: true
+evaluations |   activate-environment: false
+evaluations |   no-project: false
+evaluations |   working-directory: /home/runner/work/tally-terraform/tally-terraform
+evaluations |   require-checksums: false
+evaluations |   github-token: ***
+evaluations |   cache-dependency-glob: **/*requirements*.txt
+evaluations | **/*requirements*.in
+evaluations | **/*constraints*.txt
+evaluations | **/*constraints*.in
+evaluations | **/pyproject.toml
+evaluations | **/uv.lock
+evaluations | **/*.py.lock
+evaluations | 
+evaluations |   restore-cache: true
+evaluations |   save-cache: auto
+evaluations |   prune-cache: false
+evaluations |   cache-python: false
+evaluations |   ignore-nothing-to-cache: false
+evaluations |   ignore-empty-workdir: false
+evaluations |   download-from-astral-mirror: true
+evaluations |   add-problem-matchers: true
+evaluations |   quiet: false
+evaluations |   resolution-strategy: highest
+evaluations | env:
+evaluations |   CLUSTER: tally
+evaluations |   ANTHROPIC_API_KEY: ***
+evaluations |   PYTHONIOENCODING: utf-8
+evaluations | ##[endgroup]
+evaluations | Trying to find version for uv in: /home/runner/work/tally-terraform/tally-terraform/uv.toml
+evaluations | Could not find file: /home/runner/work/tally-terraform/tally-terraform/uv.toml
+evaluations | Trying to find version for uv in: /home/runner/work/tally-terraform/tally-terraform/pyproject.toml
+evaluations | Could not determine uv version from uv.toml or pyproject.toml. Falling back to latest.
+evaluations | Fetching manifest data from https://releases.astral.sh/github/versions/main/v1/uv.ndjson ...
+evaluations | Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.13.14/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+evaluations | [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/914adc81-548d-41b0-8ae4-7b5f4ddbba38 -f /home/runner/work/_temp/64cc8f3d-dcb2-4ea6-81b0-3a81c5c6dba0
+evaluations | Added /home/runner/.local/bin to the path
+evaluations | Added /opt/hostedtoolcache/uv/0.13.14/x86_64 to the path
+evaluations | Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+evaluations | Added /home/runner/work/_temp/uv-python-dir to the path
+evaluations | Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+evaluations | Successfully installed uv version 0.13.14
+evaluations | Searching files using cache dependency glob: /home/runner/work/tally-terraform/tally-terraform/**/*requirements*.txt,/home/runner/work/tally-terraform/tally-terraform/**/*requirements*.in,/home/runner/work/tally-terraform/tally-terraform/**/*constraints*.txt,/home/runner/work/tally-terraform/tally-terraform/**/*constraints*.in,/home/runner/work/tally-terraform/tally-terraform/**/pyproject.toml,/home/runner/work/tally-terraform/tally-terraform/**/uv.lock,/home/runner/work/tally-terraform/tally-terraform/**/*.py.lock
+evaluations | /home/runner/work/tally-terraform/tally-terraform/pyproject.toml
+evaluations | /home/runner/work/tally-terraform/tally-terraform/uv.lock
+evaluations | Found 2 files to hash.
+evaluations | Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-unknown-e382a11ddf9a6926cea64b9fd895bae639b3fa909bb6f428576d2f2c8c698f88
+evaluations | Cache hit for: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-unknown-e382a11ddf9a6926cea64b9fd895bae639b3fa909bb6f428576d2f2c8c698f88
+evaluations | Received 33233783 of 33233783 (100.0%), 53.4 MBs/sec
+evaluations | Cache Size: ~32 MB (33233783 B)
+evaluations | [command]/usr/bin/tar -xf /home/runner/work/_temp/65616d90-b9c5-4356-92d2-7ed64cbb4edf/cache.tzst -P -C /home/runner/work/tally-terraform/tally-terraform --use-compress-program unzstd
+evaluations | Cache restored successfully
+evaluations | cache restored from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-unknown-e382a11ddf9a6926cea64b9fd895bae639b3fa909bb6f428576d2f2c8c698f88
+evaluations | ﻿2026-12-12T10:26:20.8511774Z ##[group]Run uv sync --locked --no-dev
+evaluations | uv sync --locked --no-dev
+evaluations | shell: /usr/bin/bash -e {0}
+evaluations | env:
+evaluations |   CLUSTER: tally
+evaluations |   ANTHROPIC_API_KEY: ***
+evaluations |   PYTHONIOENCODING: utf-8
+evaluations |   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+evaluations |   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+evaluations | ##[endgroup]
+evaluations | Downloading cpython-3.14.10-linux-x86_64-gnu (download) (35.2MiB)
+evaluations |  Downloaded cpython-3.14.10-linux-x86_64-gnu (download)
+evaluations | Using CPython 3.14.10
+evaluations | Creating virtual environment at: .venv
+evaluations | Resolved 69 packages in 0.67ms
+evaluations |    Building tally @ file:///home/runner/work/tally-terraform/tally-terraform
+evaluations | warning: `build_system.requires = ["uv-build>=0.12.13,<0.13.0"]` does not contain the current uv version 0.13.14
+evaluations |       Built tally @ file:///home/runner/work/tally-terraform/tally-terraform
+evaluations | Prepared 1 package in 2ms
+evaluations | Installed 59 packages in 58ms
+evaluations |  + annotated-doc==0.0.7
+evaluations |  + annotated-types==0.8.0
+evaluations |  + anthropic==2.20.0
+evaluations |  + anyio==4.16.0
+evaluations |  + asgiref==3.13.0
+evaluations |  + certifi==2026.11.20
+evaluations |  + charset-normalizer==3.5.3
+evaluations |  + click==8.5.1
+evaluations |  + docstring-parser==0.18.0
+evaluations |  + executing==2.3.0
+evaluations |  + fastapi==0.165.2
+evaluations |  + genai-prices==0.3.0
+evaluations |  + googleapis-common-protos==1.76.0
+evaluations |  + griffelib==2.4.1
+evaluations |  + h11==0.16.0
+evaluations |  + httpcore2==2.18.1
+evaluations |  + httpx2==2.18.1
+evaluations |  + idna==3.22
+evaluations |  + jiter==0.19.0
+evaluations |  + logfire==6.2.0
+evaluations |  + logfire-api==6.2.0
+evaluations |  + logfire-cli==0.1.22
+evaluations |  + logfire-sdk==6.2.0
+evaluations |  + markdown-it-py==4.3.0
+evaluations |  + mdurl==0.1.2
+evaluations |  + opentelemetry-api==1.45.3
+evaluations |  + opentelemetry-exporter-http-transport==0.66b3
+evaluations |  + opentelemetry-exporter-otlp-common==0.66b3
+evaluations |  + opentelemetry-exporter-otlp-proto-common==1.45.3
+evaluations |  + opentelemetry-exporter-otlp-proto-http==1.45.3
+evaluations |  + opentelemetry-instrumentation==0.66b3
+evaluations |  + opentelemetry-instrumentation-asgi==0.66b3
+evaluations |  + opentelemetry-instrumentation-fastapi==0.66b3
+evaluations |  + opentelemetry-proto==1.45.3
+evaluations |  + opentelemetry-sdk==1.45.3
+evaluations |  + opentelemetry-semantic-conventions==0.66b3
+evaluations |  + opentelemetry-util-http==0.66b3
+evaluations |  + packaging==26.4
+evaluations |  + protobuf==7.37.0
+evaluations |  + pydantic==2.14.4
+evaluations |  + pydantic-ai-slim==2.81.0
+evaluations |  + pydantic-core==2.50.5
+evaluations |  + pydantic-evals==2.81.0
+evaluations |  + pydantic-graph==2.81.0
+evaluations |  + pydantic-settings==2.16.4
+evaluations |  + pygments==2.21.0
+evaluations |  + python-dotenv==1.2.4
+evaluations |  + pyyaml==6.0.4
+evaluations |  + requests==2.34.2
+evaluations |  + rich==15.0.0
+evaluations |  + sniffio==1.3.1
+evaluations |  + starlette==1.10.0
+evaluations |  + tally==0.1.0 (from file:///home/runner/work/tally-terraform/tally-terraform)
+evaluations |  + truststore==0.10.5
+evaluations |  + typing-extensions==4.16.0
+evaluations |  + typing-inspection==0.4.5
+evaluations |  + urllib3==2.8.0
+evaluations |  + uvicorn==0.56.0
+evaluations |  + wrapt==2.5.2
+evaluations | ﻿2026-12-12T10:26:21.6648396Z ##[group]Run set -o pipefail  # so a failing eval fails the step despite the tee
+evaluations | set -o pipefail  # so a failing eval fails the step despite the tee
+evaluations | export TALLY_AGENT_ID=$(jq -r .agent_id <<< "$RELEASE")
+evaluations | export TALLY_AGENT_VERSION=$(jq -r .agent_version <<< "$RELEASE")
+evaluations | export TALLY_ENVIRONMENT_ID=$(jq -r .environment_id <<< "$RELEASE")
+evaluations | export TALLY_COMMIT=8c663322819e3f55058292fedbc8210046dab54b
+evaluations | uv run --no-dev tally eval | tee "$RUNNER_TEMP/eval.txt"
+evaluations | tail -3 "$RUNNER_TEMP/eval.txt" | sed 's/^/    /' >> "$GITHUB_STEP_SUMMARY"
+evaluations | shell: /usr/bin/bash -e {0}
+evaluations | env:
+evaluations |   CLUSTER: tally
+evaluations |   ANTHROPIC_API_KEY: ***
+evaluations |   PYTHONIOENCODING: utf-8
+evaluations |   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+evaluations |   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+evaluations |   RELEASE: {"agent_id":"agent_01XPc6TsdtDjFGXMQJaoup9P","agent_version":2,"commit":"8c663322819e3f55058292fedbc8210046dab54b","deployment":"tally","environment_id":"env_01SXABrGWYxCX8Z7DL6eQZtv","image":"ghcr.io/spenceclark/tally-terraform@sha256:8cb0d5a28d9f7a98a914e8a19e00826d19f24a997761c9308ae26c44f9ddcaf6","namespace":"tally","skill_id":"skill_011wvigVTf3JkHwgkr88UD49","skill_version":"skver_01B6KM41Hi6REpLdTcrojUAW"}
+evaluations | ##[endgroup]
+evaluations | Evaluating settle_async ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
+evaluations |                            Evaluation Summary: tally                            
+evaluations | ┏━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┓
+evaluations | ┃ Case ID             ┃ Metrics              ┃ Assertions           ┃ Duration ┃
+evaluations | ┡━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━┩
+evaluations | │ even_split          │ cost_usd: 0.0180     │ NetBalancesMatch: ✔  │    11.5s │
+evaluations | │                     │ output_tokens: 877   │ UsedSandbox: ✔       │          │
+evaluations | │                     │ running_s: 10.1      │ LLMJudge: ✔          │          │
+evaluations | │                     │                      │   Reason: The        │          │
+evaluations | │                     │                      │ explanation is two   │          │
+evaluations | │                     │                      │ short, plain         │          │
+evaluations | │                     │                      │ sentences about      │          │
+evaluations | │                     │                      │ splitting a bill     │          │
+evaluations | │                     │                      │ equally, which a     │          │
+evaluations | │                     │                      │ non-technical person │          │
+evaluations | │                     │                      │ could easily follow. │          │
+evaluations | │                     │                      │                      │          │
+evaluations | │                     │                      │                      │          │
+evaluations | ├─────────────────────┼──────────────────────┼──────────────────────┼──────────┤
+evaluations | │ all_square          │ cost_usd: 0.0176     │ NetBalancesMatch: ✔  │    11.3s │
+evaluations | │                     │ output_tokens: 922   │ UsedSandbox: ✔       │          │
+evaluations | │                     │ running_s: 9.86      │ LLMJudge: ✔          │          │
+evaluations | │                     │                      │   Reason: The        │          │
+evaluations | │                     │                      │ explanation is one   │          │
+evaluations | │                     │                      │ short,               │          │
+evaluations | │                     │                      │ plain-language       │          │
+evaluations | │                     │                      │ sentence about Alice │          │
+evaluations | │                     │                      │ and Bob paying for   │          │
+evaluations | │                     │                      │ each other's lunch   │          │
+evaluations | │                     │                      │ and cancelling out,  │          │
+evaluations | │                     │                      │ which a              │          │
+evaluations | │                     │                      │ non-technical person │          │
+evaluations | │                     │                      │ could easily follow. │          │
+evaluations | │                     │                      │                      │          │
+evaluations | │                     │                      │                      │          │
+evaluations | ├─────────────────────┼──────────────────────┼──────────────────────┼──────────┤
+evaluations | │ missing_amount      │ cost_usd: 0.00544    │ IsInstance: ✔        │     5.2s │
+evaluations | │                     │ output_tokens: 251   │ LLMJudge: ✔          │          │
+evaluations | │                     │ running_s: 3.84      │   Reason: The output │          │
+evaluations | │                     │                      │ is a single          │          │
+evaluations | │                     │                      │ plain-language       │          │
+evaluations | │                     │                      │ question asking how  │          │
+evaluations | │                     │                      │ much an Uber cost,   │          │
+evaluations | │                     │                      │ which is short and   │          │
+evaluations | │                     │                      │ easy for a           │          │
+evaluations | │                     │                      │ non-technical person │          │
+evaluations | │                     │                      │ to follow.           │          │
+evaluations | │                     │                      │                      │          │
+evaluations | │                     │                      │                      │          │
+evaluations | ├─────────────────────┼──────────────────────┼──────────────────────┼──────────┤
+evaluations | │ missing_price       │ cost_usd: 0.00563    │ IsInstance: ✔        │     4.5s │
+evaluations | │                     │ output_tokens: 264   │ LLMJudge: ✔          │          │
+evaluations | │                     │ running_s: 3.24      │   Reason: The output │          │
+evaluations | │                     │                      │ is a single short    │          │
+evaluations | │                     │                      │ question about pint  │          │
+evaluations | │                     │                      │ prices written in    │          │
+evaluations | │                     │                      │ plain language that  │          │
+evaluations | │                     │                      │ a non-technical      │          │
+evaluations | │                     │                      │ person could easily  │          │
+evaluations | │                     │                      │ follow.              │          │
+evaluations | │                     │                      │                      │          │
+evaluations | │                     │                      │                      │          │
+evaluations | ├─────────────────────┼──────────────────────┼──────────────────────┼──────────┤
+evaluations | │ payer_not_sharing   │ cost_usd: 0.0219     │ NetBalancesMatch: ✔  │    12.0s │
+evaluations | │                     │ output_tokens: 1,192 │ UsedSandbox: ✔       │          │
+evaluations | │                     │ running_s: 10.6      │ LLMJudge: ✔          │          │
+evaluations | │                     │                      │   Reason: The        │          │
+evaluations | │                     │                      │ explanation is one   │          │
+evaluations | │                     │                      │ short,               │          │
+evaluations | │                     │                      │ plain-language       │          │
+evaluations | │                     │                      │ sentence about Alice │          │
+evaluations | │                     │                      │ paying for tickets   │          │
+evaluations | │                     │                      │ and others owing     │          │
+evaluations | │                     │                      │ her, which a         │          │
+evaluations | │                     │                      │ non-technical person │          │
+evaluations | │                     │                      │ could easily follow. │          │
+evaluations | │                     │                      │                      │          │
+evaluations | │                     │                      │                      │          │
+evaluations | ├─────────────────────┼──────────────────────┼──────────────────────┼──────────┤
+evaluations | │ pennies             │ cost_usd: 0.0183     │ NetBalancesMatch: ✔  │    13.5s │
+evaluations | │                     │ output_tokens: 904   │ UsedSandbox: ✔       │          │
+evaluations | │                     │ running_s: 12.1      │ LLMJudge: ✔          │          │
+evaluations | │                     │                      │   Reason: The        │          │
+evaluations | │                     │                      │ explanation is two   │          │
+evaluations | │                     │                      │ short,               │          │
+evaluations | │                     │                      │ plain-language       │          │
+evaluations | │                     │                      │ sentences about who  │          │
+evaluations | │                     │                      │ paid what and who    │          │
+evaluations | │                     │                      │ owes whom, which a   │          │
+evaluations | │                     │                      │ non-technical reader │          │
+evaluations | │                     │                      │ can follow.          │          │
+evaluations | │                     │                      │                      │          │
+evaluations | │                     │                      │                      │          │
+evaluations | ├─────────────────────┼──────────────────────┼──────────────────────┼──────────┤
+evaluations | │ chain               │ cost_usd: 0.0192     │ NetBalancesMatch: ✔  │    11.7s │
+evaluations | │                     │ output_tokens: 973   │ UsedSandbox: ✔       │          │
+evaluations | │                     │ running_s: 10.2      │ LLMJudge: ✔          │          │
+evaluations | │                     │                      │   Reason: The        │          │
+evaluations | │                     │                      │ explanation is a     │          │
+evaluations | │                     │                      │ single short         │          │
+evaluations | │                     │                      │ sentence in plain    │          │
+evaluations | │                     │                      │ language about who   │          │
+evaluations | │                     │                      │ owes whom and why    │          │
+evaluations | │                     │                      │ Cara can pay Alice   │          │
+evaluations | │                     │                      │ directly, which a    │          │
+evaluations | │                     │                      │ non-technical person │          │
+evaluations | │                     │                      │ could follow.        │          │
+evaluations | │                     │                      │                      │          │
+evaluations | │                     │                      │                      │          │
+evaluations | ├─────────────────────┼──────────────────────┼──────────────────────┼──────────┤
+evaluations | │ readme              │ cost_usd: 0.0245     │ NetBalancesMatch: ✔  │    13.5s │
+evaluations | │                     │ output_tokens: 1,372 │ UsedSandbox: ✔       │          │
+evaluations | │                     │ running_s: 12.1      │ LLMJudge: ✔          │          │
+evaluations | │                     │                      │   Reason: The        │          │
+evaluations | │                     │                      │ explanation is one   │          │
+evaluations | │                     │                      │ plain sentence about │          │
+evaluations | │                     │                      │ Alice paying most    │          │
+evaluations | │                     │                      │ bills and others     │          │
+evaluations | │                     │                      │ reimbursing her,     │          │
+evaluations | │                     │                      │ which a              │          │
+evaluations | │                     │                      │ non-technical person │          │
+evaluations | │                     │                      │ could easily follow. │          │
+evaluations | │                     │                      │                      │          │
+evaluations | │                     │                      │                      │          │
+evaluations | ├─────────────────────┼──────────────────────┼──────────────────────┼──────────┤
+evaluations | │ weekend             │ cost_usd: 0.0182     │ NetBalancesMatch: ✔  │    11.3s │
+evaluations | │                     │ output_tokens: 983   │ UsedSandbox: ✔       │          │
+evaluations | │                     │ running_s: 9.85      │ LLMJudge: ✔          │          │
+evaluations | │                     │                      │   Reason: The        │          │
+evaluations | │                     │                      │ explanation is a     │          │
+evaluations | │                     │                      │ short,               │          │
+evaluations | │                     │                      │ plain-language       │          │
+evaluations | │                     │                      │ summary of totals,   │          │
+evaluations | │                     │                      │ shares, and who paid │          │
+evaluations | │                     │                      │ what, which a        │          │
+evaluations | │                     │                      │ non-technical person │          │
+evaluations | │                     │                      │ could follow without │          │
+evaluations | │                     │                      │ difficulty.          │          │
+evaluations | │                     │                      │                      │          │
+evaluations | │                     │                      │                      │          │
+evaluations | ├─────────────────────┼──────────────────────┼──────────────────────┼──────────┤
+evaluations | │ road_trip           │ cost_usd: 0.0202     │ NetBalancesMatch: ✔  │    14.1s │
+evaluations | │                     │ output_tokens: 1,118 │ UsedSandbox: ✔       │          │
+evaluations | │                     │ running_s: 12.7      │ LLMJudge: ✔          │          │
+evaluations | │                     │                      │   Reason: The        │          │
+evaluations | │                     │                      │ explanation is two   │          │
+evaluations | │                     │                      │ short sentences      │          │
+evaluations | │                     │                      │ using plain money    │          │
+evaluations | │                     │                      │ language (totals,    │          │
+evaluations | │                     │                      │ shares, who pays     │          │
+evaluations | │                     │                      │ whom) that a         │          │
+evaluations | │                     │                      │ non-technical reader │          │
+evaluations | │                     │                      │ can follow.          │          │
+evaluations | │                     │                      │                      │          │
+evaluations | │                     │                      │                      │          │
+evaluations | ├─────────────────────┼──────────────────────┼──────────────────────┼──────────┤
+evaluations | │ uneven_round        │ cost_usd: 0.0185     │ NetBalancesMatch: ✔  │    11.5s │
+evaluations | │                     │ output_tokens: 995   │ UsedSandbox: ✔       │          │
+evaluations | │                     │ running_s: 10.0      │ LLMJudge: ✔          │          │
+evaluations | │                     │                      │   Reason: The        │          │
+evaluations | │                     │                      │ explanation is two   │          │
+evaluations | │                     │                      │ short sentences in   │          │
+evaluations | │                     │                      │ plain language that  │          │
+evaluations | │                     │                      │ a non-technical      │          │
+evaluations | │                     │                      │ person could easily  │          │
+evaluations | │                     │                      │ follow, and the      │          │
+evaluations | │                     │                      │ amounts check out.   │          │
+evaluations | │                     │                      │                      │          │
+evaluations | │                     │                      │                      │          │
+evaluations | ├─────────────────────┼──────────────────────┼──────────────────────┼──────────┤
+evaluations | │ petrol_legs         │ cost_usd: 0.0260     │ NetBalancesMatch: ✔  │    14.0s │
+evaluations | │                     │ output_tokens: 1,515 │ UsedSandbox: ✔       │          │
+evaluations | │                     │ running_s: 12.4      │ LLMJudge: ✔          │          │
+evaluations | │                     │                      │   Reason: The        │          │
+evaluations | │                     │                      │ explanation is short │          │
+evaluations | │                     │                      │ and plain: it        │          │
+evaluations | │                     │                      │ describes who paid,  │          │
+evaluations | │                     │                      │ who owes what, and   │          │
+evaluations | │                     │                      │ why in everyday      │          │
+evaluations | │                     │                      │ language a           │          │
+evaluations | │                     │                      │ non-technical person │          │
+evaluations | │                     │                      │ could follow easily. │          │
+evaluations | │                     │                      │                      │          │
+evaluations | │                     │                      │                      │          │
+evaluations | ├─────────────────────┼──────────────────────┼──────────────────────┼──────────┤
+evaluations | │ whatsapp            │ cost_usd: 0.0222     │ NetBalancesMatch: ✔  │    17.0s │
+evaluations | │                     │ output_tokens: 1,196 │ UsedSandbox: ✔       │          │
+evaluations | │                     │ running_s: 15.6      │ LLMJudge: ✔          │          │
+evaluations | │                     │                      │   Reason: The        │          │
+evaluations | │                     │                      │ explanation is one   │          │
+evaluations | │                     │                      │ short sentence in    │          │
+evaluations | │                     │                      │ plain language about │          │
+evaluations | │                     │                      │ who pays whom and    │          │
+evaluations | │                     │                      │ why, which a         │          │
+evaluations | │                     │                      │ non-technical person │          │
+evaluations | │                     │                      │ could easily follow. │          │
+evaluations | │                     │                      │                      │          │
+evaluations | │                     │                      │                      │          │
+evaluations | ├─────────────────────┼──────────────────────┼──────────────────────┼──────────┤
+evaluations | │ repaid_in_part      │ cost_usd: 0.0186     │ NetBalancesMatch: ✔  │    10.9s │
+evaluations | │                     │ output_tokens: 931   │ UsedSandbox: ✔       │          │
+evaluations | │                     │ running_s: 9.45      │ LLMJudge: ✔          │          │
+evaluations | │                     │                      │   Reason: The        │          │
+evaluations | │                     │                      │ explanation is brief │          │
+evaluations | │                     │                      │ and plain-language,  │          │
+evaluations | │                     │                      │ describing who owes  │          │
+evaluations | │                     │                      │ whom and how much in │          │
+evaluations | │                     │                      │ everyday terms a     │          │
+evaluations | │                     │                      │ non-technical person │          │
+evaluations | │                     │                      │ could follow, though │          │
+evaluations | │                     │                      │ the phrase 'after    │          │
+evaluations | │                     │                      │ his £15 repayment'   │          │
+evaluations | │                     │                      │ is slightly unclear  │          │
+evaluations | │                     │                      │ without context.     │          │
+evaluations | │                     │                      │                      │          │
+evaluations | │                     │                      │                      │          │
+evaluations | ├─────────────────────┼──────────────────────┼──────────────────────┼──────────┤
+evaluations | │ repaid_and_promised │ cost_usd: 0.0182     │ NetBalancesMatch: ✔  │    12.8s │
+evaluations | │                     │ output_tokens: 880   │ UsedSandbox: ✔       │          │
+evaluations | │                     │ running_s: 11.4      │ LLMJudge: ✔          │          │
+evaluations | │                     │                      │   Reason: The        │          │
+evaluations | │                     │                      │ explanation is one   │          │
+evaluations | │                     │                      │ short,               │          │
+evaluations | │                     │                      │ plain-language       │          │
+evaluations | │                     │                      │ sentence about who   │          │
+evaluations | │                     │                      │ paid whom and how    │          │
+evaluations | │                     │                      │ much is still owed,  │          │
+evaluations | │                     │                      │ which a              │          │
+evaluations | │                     │                      │ non-technical person │          │
+evaluations | │                     │                      │ can easily follow.   │          │
+evaluations | │                     │                      │                      │          │
+evaluations | │                     │                      │                      │          │
+evaluations | ├─────────────────────┼──────────────────────┼──────────────────────┼──────────┤
+evaluations | │ Averages            │ cost_usd: 0.0182     │ 100.0% ✔             │    11.7s │
+evaluations | │                     │ output_tokens: 958.2 │                      │          │
+evaluations | │                     │ running_s: 10.2      │                      │          │
+evaluations | └─────────────────────┴──────────────────────┴──────────────────────┴──────────┘
+evaluations | agent v2; validator rejections across all cases: 0
+evaluations | 15/15 cases pass the deterministic checks; 0 errored; total $0.27
+evaluations | PASSED
+evaluations | UV_CACHE_DIR is already set to /home/runner/work/_temp/setup-uv-cache
+evaluations | UV_PYTHON_INSTALL_DIR is already set to /home/runner/work/_temp/uv-python-dir
+evaluations | Cache hit occurred on key setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-unknown-e382a11ddf9a6926cea64b9fd895bae639b3fa909bb6f428576d2f2c8c698f88, not saving cache.
+evaluations | [command]/usr/bin/git version
+evaluations | git version 2.56.1

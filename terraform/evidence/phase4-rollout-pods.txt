@@ -1,0 +1,8 @@
+# Pods in namespace tally during the V2 rollout, sampled every second from a laptop (UTC, 12 Dec).
+# Each line is written only when something changed. vN = the pod's tally/agent-version label.
+10:23:19 tally-6dbbf46fff-mzvg5 1/1 Running v1;
+10:25:01 tally-6dbbf46fff-mzvg5 1/1 Running v1;tally-7456d987c5-sqhjv 0/1 ContainerCreating v2;
+10:25:14 tally-6dbbf46fff-mzvg5 1/1 Running v1;tally-7456d987c5-sqhjv 0/1 Running v2;
+10:25:30 tally-6dbbf46fff-mzvg5 1/1 Running v1;tally-7456d987c5-sqhjv 1/1 Running v2;
+10:25:35 tally-6dbbf46fff-mzvg5 1/1 Terminating v1;tally-7456d987c5-sqhjv 1/1 Running v2;
+10:25:42 tally-7456d987c5-sqhjv 1/1 Running v2;

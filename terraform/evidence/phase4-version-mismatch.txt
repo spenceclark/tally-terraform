@@ -1,0 +1,68 @@
+# Each released version's client against the other agent version, same message:
+# "Alice paid £60 for dinner for Alice, Bob and Cara. Bob has already paid Alice back £15."
+# Correct answer: Bob pays Alice 5.00, Cara pays Alice 20.00.
+# V1 code = 5172364 (the image V1 last ran), V2 code = 8c66332. Run from source because Docker wasn't running.
+
+{
+ "label": "v2-app-with-v1-agent",
+ "session": "sesn_011dYSUZWYZPRdJTnQkGVfss",
+ "agent_version": 1,
+ "first_tool_call": {
+  "name": "record_ledger",
+  "keys": [
+   "assumptions",
+   "currency",
+   "expenses",
+   "people"
+  ]
+ },
+ "first_ledger_repayments": "(absent)",
+ "tool_calls": [
+  "record_ledger",
+  "record_ledger",
+  "submit_settlement"
+ ],
+ "rejections": [
+  "record_ledger: repayments: Field required"
+ ],
+ "accepted_output": {
+  "Cara": "-20.00",
+  "Alice": "25.00",
+  "Bob": "-5.00"
+ },
+ "reply": "Dinner came to £20 each, so two payments settle it:\n\n- **Cara pays Alice £20.00**\n- **Bob pays Alice £5.00**, since he has already paid back £15 of his £20."
+}
+
+{
+ "label": "v1-app-with-v2-agent",
+ "session": "sesn_01HgcaUn7KKyvJ28jak4GkUj",
+ "agent_version": 2,
+ "first_tool_call": {
+  "name": "record_ledger",
+  "keys": [
+   "assumptions",
+   "currency",
+   "expenses",
+   "people",
+   "repayments"
+  ]
+ },
+ "first_ledger_repayments": [
+  {
+   "amount": "15.00",
+   "from_person": "Bob",
+   "to_person": "Alice"
+  }
+ ],
+ "tool_calls": [
+  "record_ledger",
+  "submit_settlement",
+  "submit_settlement"
+ ],
+ "rejections": [
+  "submit_settlement: Balances don't match the ledger: Alice should be 40.00 but your transfers give 25.00; Bob should be -20 but your transfers give -5.00",
+  "submit_settlement: Balances don't match the ledger: Alice should be 40.00 but your transfers give 25.00; Bob should be -20 but your transfers give -5.00"
+ ],
+ "accepted_output": null,
+ "reply": "I worked out the settlement, but the system rejected it when I submitted it, so it isn't recorded. I think the check is ignoring Bob's £15 repayment. I didn't change the numbers to get past it.\n\n**Who pays whom**\n- Cara pays Alice **£20.00**\n- Bob pays Alice **£5.00**\n\n**How I got there:** Dinner was £60 split three ways, so £20 each. Alice paid for everyone, so Bob and Cara each owed her £20. Bob"
+}
