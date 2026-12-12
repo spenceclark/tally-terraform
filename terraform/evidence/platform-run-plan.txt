@@ -1,0 +1,271 @@
+# GitHub Actions run of platform.yml, action=plan (https://github.com/spenceclark/tally-terraform/actions/runs/48901296019)
+plan	Set up job	﻿2026-12-11T23:51:45.1363492Z Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261111.635
+Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Build Date: 2026-11-11T01:49:01Z
+Worker ID: {2c07ed8e-668b-4c46-8e88-390967cdece6}
+Region: us-west-2
+Cloud: AWS
+##[endgroup]
+##[group]Operating System
+Ubuntu
+24.04.5
+LTS
+##[endgroup]
+##[group]Runner Image
+Image: ubuntu-24.04
+Version: 20261129.29.1
+Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Download action repository 'hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e' (SHA:dfe3c3f87815947d99a8997f908cb6525fc44e9e)
+Download action repository 'digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f' (SHA:3cb3953159719656269e044e0e24ca16dd2a690f)
+Download action repository 'azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e' (SHA:bda439f5f36b99b262ebdcd3613869bddb064c8e)
+Complete job name: plan
+plan	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-11T23:51:47.6976178Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+with:
+  repository: spenceclark/tally-terraform
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+env:
+  TF_IN_AUTOMATION: 1
+  TF_INPUT: 0
+  AWS_ACCESS_KEY_ID: ***
+  AWS_SECRET_ACCESS_KEY: ***
+  DIGITALOCEAN_TOKEN: ***
+  TF_VAR_region: ams3
+##[endgroup]
+Syncing repository: spenceclark/tally-terraform
+##[group]Getting Git version info
+Working directory is '/home/runner/work/tally-terraform/tally-terraform'
+[command]/usr/bin/git version
+git version 2.56.1
+##[endgroup]
+Temporarily overriding HOME='/home/runner/work/_temp/bde11deb-fc68-4a9f-991f-b3cd5c66e0a1' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/usr/bin/git config --global --add safe.directory /home/runner/work/tally-terraform/tally-terraform
+Deleting the contents of '/home/runner/work/tally-terraform/tally-terraform'
+##[group]Determining repository object format
+##[endgroup]
+##[group]Initializing the repository
+[command]/usr/bin/git init /home/runner/work/tally-terraform/tally-terraform
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /home/runner/work/tally-terraform/tally-terraform/.git/
+[command]/usr/bin/git remote add origin https://github.com/spenceclark/tally-terraform
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]/usr/bin/git config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+Removing SSH command configuration
+[command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+[command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+[command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-552ece9b-645c-4126-9231-644e51efd82e.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tally-terraform/tally-terraform/.git.path /home/runner/work/_temp/git-credentials-552ece9b-645c-4126-9231-644e51efd82e.config
+[command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/tally-terraform/tally-terraform/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-552ece9b-645c-4126-9231-644e51efd82e.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-552ece9b-645c-4126-9231-644e51efd82e.config
+[command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-552ece9b-645c-4126-9231-644e51efd82e.config
+##[endgroup]
+##[group]Fetching the repository
+[command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8dc3b0742cdfb3850c81221eb7348d996af8fbe7:refs/remotes/origin/main
+From https://github.com/spenceclark/tally-terraform
+ * [new ref]         8dc3b0742cdfb3850c81221eb7348d996af8fbe7 -> origin/main
+[command]/usr/bin/git branch --list --remote origin/main
+  origin/main
+[command]/usr/bin/git rev-parse refs/remotes/origin/main
+8dc3b0742cdfb3850c81221eb7348d996af8fbe7
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]/usr/bin/git sparse-checkout disable
+[command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Switched to a new branch 'main'
+branch 'main' set up to track 'origin/main'.
+##[endgroup]
+[command]/usr/bin/git log -1 --format=%H
+8dc3b0742cdfb3850c81221eb7348d996af8fbe7
+plan	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	﻿2026-12-11T23:51:51.4964024Z ##[group]Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e
+with:
+  terraform_version: 1.17.3
+  terraform_wrapper: false
+  cli_config_credentials_hostname: app.terraform.io
+env:
+  TF_IN_AUTOMATION: 1
+  TF_INPUT: 0
+  AWS_ACCESS_KEY_ID: ***
+  AWS_SECRET_ACCESS_KEY: ***
+  DIGITALOCEAN_TOKEN: ***
+  TF_VAR_region: ams3
+##[endgroup]
+[command]/usr/bin/unzip -o -q /home/runner/work/_temp/c2f58a5e-ef74-4631-b948-956b2cf637c1
+plan	terraform init	﻿2026-12-11T23:51:52.7058533Z ##[group]Run terraform init -lockfile=readonly
+terraform init -lockfile=readonly
+shell: /usr/bin/bash -e {0}
+env:
+  TF_IN_AUTOMATION: 1
+  TF_INPUT: 0
+  AWS_ACCESS_KEY_ID: ***
+  AWS_SECRET_ACCESS_KEY: ***
+  DIGITALOCEAN_TOKEN: ***
+  TF_VAR_region: ams3
+##[endgroup]
+Initializing the backend...
+
+Successfully configured the backend "s3"! Terraform will automatically
+use this backend unless the backend configuration changes.
+
+Initializing provider plugins...
+- Reusing version 2.111.0 of digitalocean/digitalocean from the dependency lock file
+- Installing digitalocean/digitalocean v2.111.0...
+- Installed digitalocean/digitalocean v2.111.0 (signed by a HashiCorp partner, key ID F82037E524B9C0E8)
+Partner and community providers are signed by their developers.
+If you'd like to know more about provider signing, you can read about it here:
+https://developer.hashicorp.com/terraform/cli/plugins/signing
+
+Terraform has been successfully initialized!
+plan	terraform plan	﻿2026-12-11T23:51:55.1699574Z ##[group]Run set +e
+set +e
+terraform plan -out=platform.tfplan -detailed-exitcode
+code=$?
+set -e
+case $code in
+  0) echo "changes=false" >> "$GITHUB_OUTPUT"; echo "No changes." ;;
+  2) echo "changes=true" >> "$GITHUB_OUTPUT" ;;
+  *) exit $code ;;
+esac
+shell: /usr/bin/bash -e {0}
+env:
+  TF_IN_AUTOMATION: 1
+  TF_INPUT: 0
+  AWS_ACCESS_KEY_ID: ***
+  AWS_SECRET_ACCESS_KEY: ***
+  DIGITALOCEAN_TOKEN: ***
+  TF_VAR_region: ams3
+##[endgroup]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # digitalocean_kubernetes_cluster.tally will be created
+  + resource "digitalocean_kubernetes_cluster" "tally" {
+      + auto_upgrade                     = false
+      + cluster_subnet                   = (known after apply)
+      + created_at                       = (known after apply)
+      + destroy_all_associated_resources = true
+      + endpoint                         = (known after apply)
+      + gpu_operator_ready               = false
+      + ha                               = false
+      + id                               = (known after apply)
+      + ipv4_address                     = (known after apply)
+      + isolated_workers                 = false
+      + kube_config                      = (sensitive value)
+      + max_pods_per_node                = (known after apply)
+      + name                             = "tally"
+      + region                           = "ams3"
+      + registry_integration             = false
+      + service_subnet                   = (known after apply)
+      + status                           = (known after apply)
+      + surge_upgrade                    = false
+      + tags                             = [
+          + "tally",
+          + "terraform",
+        ]
+      + updated_at                       = (known after apply)
+      + urn                              = (known after apply)
+      + version                          = "1.37.2-do.1"
+      + vpc_uuid                         = (known after apply)
+      + worker_subnet_uuid               = (known after apply)
+
+      + amd_gpu_device_metrics_exporter_plugin (known after apply)
+
+      + amd_gpu_device_plugin (known after apply)
+
+      + amd_gpu_dra_driver (known after apply)
+
+      + control_plane_firewall (known after apply)
+
+      + coredns_autoscaler (known after apply)
+
+      + maintenance_policy (known after apply)
+
+      + nfs_csi_plugin (known after apply)
+
+      + node_pool {
+          + actual_node_count = (known after apply)
+          + auto_scale        = false
+          + id                = (known after apply)
+          + name              = "default"
+          + node_count        = 1
+          + nodes             = (known after apply)
+          + size              = "s-1vcpu-2gb"
+          + tags              = [
+              + "tally",
+            ]
+        }
+
+      + nvidia_gpu_device_plugin (known after apply)
+
+      + nvidia_gpu_dra_driver (known after apply)
+
+      + p2p_oci_registry_plugin (known after apply)
+
+      + rdma_shared_device_plugin (known after apply)
+
+      + routing_agent (known after apply)
+
+      + sso (known after apply)
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + cluster_id         = (known after apply)
+  + cluster_name       = "tally"
+  + kubernetes_version = "1.37.2-do.1"
+  + region             = "ams3"
