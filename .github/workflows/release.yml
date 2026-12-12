@@ -1,0 +1,254 @@
+# The release: one merge to main updates the managed agent and the app together.
+#
+#   checks → image (build, push, check it's publicly pullable) → deploy (one terraform apply:
+#   agent, then pods pinned to its new version) → verify (through the deployed pod) → evaluate
+#
+# Everything before the apply can fail without changing anything. The apply itself is not atomic:
+# if the rollout fails, the agent has already been updated (older pods keep their own version).
+#
+# The repository is public, and so are these logs: nothing here prints state, a plan file, a
+# kubeconfig or a key.
+
+name: release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - src/**
+      - agent/**
+      - terraform/application/**
+      - Dockerfile
+      - pyproject.toml
+      - uv.lock
+      - .github/workflows/release.yml
+      - .github/workflows/checks.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# The same queue as the platform workflow: a release never overlaps a cluster change or another
+# release, and a running release is never cancelled part-way.
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+env:
+  CLUSTER: tally
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+
+  image:
+    name: build and push the image
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image: ${{ steps.ref.outputs.image }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Name the image
+        id: name
+        run: echo "repo=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        id: build
+        with:
+          context: .
+          push: true
+          # The commit tag is for people; the release deploys the digest.
+          tags: ${{ steps.name.outputs.repo }}:${{ github.sha }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Pin the digest
+        id: ref
+        run: echo "image=${{ steps.name.outputs.repo }}@${{ steps.build.outputs.digest }}" >> "$GITHUB_OUTPUT"
+
+      # The cluster pulls without credentials, so the package must be public. GitHub creates a new
+      # package as private, and only its settings page can change that: fail here, before the
+      # agent is touched, rather than in the rollout.
+      - name: Check the image can be pulled anonymously
+        env:
+          IMAGE: ${{ steps.ref.outputs.image }}
+        run: |
+          repo="${GITHUB_REPOSITORY,,}"
+          token=$(curl -fsS "https://ghcr.io/token?scope=repository:${repo}:pull" | jq -r .token)
+          status=$(curl -sS -o /dev/null -w '%{http_code}' -I \
+            -H "Authorization: Bearer ${token}" \
+            -H "Accept: application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.v2+json, application/vnd.oci.image.manifest.v1+json" \
+            "https://ghcr.io/v2/${repo}/manifests/${IMAGE#*@}")
+          if [ "$status" != "200" ]; then
+            echo "::error::Anonymous pull of the image failed (HTTP $status). Make the package public: GitHub → Packages → ${repo#*/} → Package settings → Change visibility. Then re-run this workflow."
+            exit 1
+          fi
+          echo "Anonymous pull works: $IMAGE"
+
+  deploy:
+    name: terraform apply
+    needs: image
+    runs-on: ubuntu-24.04
+    environment: production
+    timeout-minutes: 20
+    outputs:
+      release: ${{ steps.manifest.outputs.release }}
+    defaults:
+      run:
+        working-directory: terraform/application
+    # Only what the state backend and Terraform need. The two Anthropic keys share a variable name
+    # (ANTHROPIC_API_KEY), so each is set on the step that uses it, never here.
+    env:
+      TF_IN_AUTOMATION: "1"
+      TF_INPUT: "0"
+      AWS_ACCESS_KEY_ID: ${{ secrets.SPACES_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.SPACES_SECRET_ACCESS_KEY }}
+      TF_VAR_anthropic_organization_id: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+      TF_VAR_anthropic_workspace_id: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+      TF_VAR_image: ${{ needs.image.outputs.image }}
+      TF_VAR_commit: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+
+      - uses: digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f # v2.5.2
+        with:
+          version: 1.173.0
+          token: ${{ secrets.DIGITALOCEAN_TOKEN }}
+
+      # A 30-minute credential for this job only, in the runner's temp dir; never printed.
+      - name: Get cluster credentials
+        run: |
+          echo "KUBE_CONFIG_PATH=$RUNNER_TEMP/kubeconfig" >> "$GITHUB_ENV"
+          KUBECONFIG="$RUNNER_TEMP/kubeconfig" \
+            doctl kubernetes cluster kubeconfig save "$CLUSTER" --expiry-seconds 1800 > /dev/null
+
+      - run: terraform init -lockfile=readonly
+
+      # The runtime key is ephemeral: it isn't saved in the plan file, so both steps pass it.
+      - name: terraform plan
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_DEPLOY_API_KEY }}
+          TF_VAR_anthropic_runtime_api_key: ${{ secrets.ANTHROPIC_RUNTIME_API_KEY }}
+          TF_VAR_logfire_token: ${{ secrets.LOGFIRE_TOKEN }}
+        run: terraform plan -out=release.tfplan
+
+      - name: terraform apply
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_DEPLOY_API_KEY }}
+          TF_VAR_anthropic_runtime_api_key: ${{ secrets.ANTHROPIC_RUNTIME_API_KEY }}
+          TF_VAR_logfire_token: ${{ secrets.LOGFIRE_TOKEN }}
+        run: terraform apply release.tfplan
+
+      - name: Record the release
+        id: manifest
+        run: |
+          release=$(terraform output -json release)
+          echo "release=$release" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Release"
+            echo
+            echo '```json'
+            echo "$release" | jq .
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "$release" | jq . > "$RUNNER_TEMP/release.json"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-${{ github.sha }}
+          path: ${{ runner.temp }}/release.json
+
+  # Through the deployed pod, not around it: only a real conversation through the app proves the
+  # pod has the runtime key and talks to the agent version this release published.
+  verify:
+    name: smoke test the deployed app
+    needs: deploy
+    runs-on: ubuntu-24.04
+    environment: production
+    timeout-minutes: 10
+    env:
+      RELEASE: ${{ needs.deploy.outputs.release }}
+    steps:
+      - uses: digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f # v2.5.2
+        with:
+          version: 1.173.0
+          token: ${{ secrets.DIGITALOCEAN_TOKEN }}
+
+      - uses: azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e # v5.2.0
+        with:
+          version: v1.37.0
+
+      - name: Smoke test
+        run: |
+          doctl kubernetes cluster kubeconfig save "$CLUSTER" --expiry-seconds 900 > /dev/null
+          ns=$(jq -r .namespace <<< "$RELEASE")
+          kubectl -n "$ns" rollout status deployment/tally --timeout=2m
+          kubectl -n "$ns" get pods -L tally/agent-version
+
+          kubectl -n "$ns" port-forward service/tally 8080:80 > /dev/null 2>&1 &
+          for _ in $(seq 30); do curl -fsS http://127.0.0.1:8080/healthz > /dev/null 2>&1 && break; sleep 1; done
+
+          # The pod reports the pairing the apply made.
+          version=$(curl -fsS http://127.0.0.1:8080/version)
+          echo "/version: $version"
+          jq -e --argjson r "$RELEASE" '
+            .commit == $r.commit and .agent_id == $r.agent_id and .agent_version == $r.agent_version
+          ' <<< "$version" > /dev/null || { echo "::error::/version doesn't match the release"; exit 1; }
+
+          # One real conversation through the pod.
+          reply=$(curl -fsS --max-time 180 -X POST http://127.0.0.1:8080/api/conversations \
+            -H 'Content-Type: application/json' \
+            -d '{"question": "Alice paid £30 for lunch for Alice, Bob and Cara."}')
+          jq -e --argjson r "$RELEASE" '.settled and .agent_version == $r.agent_version' \
+            <<< "$reply" > /dev/null || { echo "::error::The smoke conversation didn't settle"; echo "$reply"; exit 1; }
+          echo "Settled on agent v$(jq -r .agent_version <<< "$reply"): $(jq -r .reply <<< "$reply" | head -c 300)"
+
+  # The 13 eval cases, against the agent version this release published (~$0.30). A failure
+  # here doesn't undo the release; it says the release is bad.
+  evaluate:
+    name: evaluations
+    needs: [deploy, verify]
+    runs-on: ubuntu-24.04
+    environment: production
+    timeout-minutes: 20
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_RUNTIME_API_KEY }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --locked --no-dev
+      - name: tally eval
+        env:
+          RELEASE: ${{ needs.deploy.outputs.release }}
+        run: |
+          set -o pipefail  # so a failing eval fails the step despite the tee
+          export TALLY_AGENT_ID=$(jq -r .agent_id <<< "$RELEASE")
+          export TALLY_AGENT_VERSION=$(jq -r .agent_version <<< "$RELEASE")
+          export TALLY_ENVIRONMENT_ID=$(jq -r .environment_id <<< "$RELEASE")
+          export TALLY_COMMIT=${{ github.sha }}
+          uv run --no-dev tally eval | tee "$RUNNER_TEMP/eval.txt"
+          tail -3 "$RUNNER_TEMP/eval.txt" | sed 's/^/    /' >> "$GITHUB_STEP_SUMMARY"
