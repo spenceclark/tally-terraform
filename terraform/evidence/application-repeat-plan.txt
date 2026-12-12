@@ -1,0 +1,22 @@
+kubernetes_namespace_v1.tally: Refreshing state... [id=tally]
+anthropic_beta_environment.tally: Refreshing state... [id=env_01SXABrGWYxCX8Z7DL6eQZtv]
+anthropic_beta_skill.money: Refreshing state... [id=skill_011wvigVTf3JkHwgkr88UD49]
+kubernetes_secret_v1.tally: Refreshing state... [id=tally/tally]
+kubernetes_service_v1.tally: Refreshing state... [id=tally/tally]
+anthropic_beta_agent.tally: Refreshing state... [id=agent_01XPc6TsdtDjFGXMQJaoup9P]
+kubernetes_deployment_v1.tally: Refreshing state... [id=tally/tally]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+
+Warning: Anthropic organization
+
+  with provider["registry.terraform.io/anthropics/anthropic"],
+  on main.tf line 104, in provider "anthropic":
+ 104: provider "anthropic" {
+
+This run reads and changes resources in workspace
+wrkspc_014xvGUma5K8bdDv1k48UgJt of organization
+4f31c0b5-419c-4ac9-979b-6c2a4dbe1fa7.
