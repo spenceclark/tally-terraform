@@ -1,0 +1,3 @@
+# Terraform reads these files from the working copy and publishes them to the agent: keep the bytes
+# identical on every machine, or a Windows checkout would plan a new agent version for line endings.
+agent/** text eol=lf

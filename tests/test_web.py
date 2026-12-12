@@ -6,7 +6,17 @@ from fastapi.testclient import TestClient
 from tally.settings import Settings
 from tally.web.app import create_app
 
-from .fakes import EVEN_SPLIT, REPLY, FakeAnthropic, tally_script
+from .fakes import (
+    EVEN_SPLIT,
+    LEDGER,
+    REPLY,
+    FakeAnthropic,
+    Step,
+    event,
+    idle,
+    tally_script,
+    text_content,
+)
 
 SETTINGS = Settings(agent_id="agent_test", agent_version=2, environment_id="env_test", commit="abc")
 
@@ -71,6 +81,60 @@ def test_a_chat_round_trip(client: TestClient) -> None:
     detail = client.get(f"/api/conversations/{body['id']}").json()
     assert detail["writable"] is True
     assert [m["role"] for m in detail["messages"]] == ["user", "assistant"] * 2
+    assert body["repaid"] == detail["repaid"] == []
+
+
+def test_repayments_come_back_as_data() -> None:
+    message = "Alice paid £60 for dinner for Alice, Bob and Cara. Bob's already paid her back £20."
+    ledger = {
+        **LEDGER,
+        "repayments": [{"from_person": "Bob", "to_person": "Alice", "amount": "20.00"}],
+    }
+    settlement = {
+        "transfers": [{"from_person": "Cara", "to_person": "Alice", "amount": "20.00"}],
+        "explanation": "Cara pays Alice £20; Bob already has.",
+    }
+
+    def script(message: str) -> list[Step]:
+        return [
+            ("tool", "record_ledger", ledger),
+            ("tool", "submit_settlement", settlement),
+            ("text", "Cara pays Alice £20.00."),
+        ]
+
+    fake = FakeAnthropic(script)
+    client = TestClient(create_app(SETTINGS, client_factory=fake.as_client, observability=False))
+    body = client.post("/api/conversations", json={"question": message}).json()
+    assert body["rejections"] == []
+    repaid = [{"from_person": "Bob", "to_person": "Alice", "amount": "20.00"}]
+    assert body["repaid"] == repaid
+    # Another request (another pod) rebuilds them from the session's history.
+    assert client.get(f"/api/conversations/{body['id']}").json()["repaid"] == repaid
+
+
+def test_a_v1_chat_still_opens_when_its_ledger_predates_repayments(
+    client: TestClient, fake: FakeAnthropic
+) -> None:
+    """A V1 session's accepted ledger has no `repayments`, which this release can't read. The
+    chat still opens, read-only, with its messages; it just has no repayments to show."""
+    old = fake.sessions.add("agent_test", 1, title="from v1")
+    v1_ledger = {k: v for k, v in LEDGER.items() if k != "repayments"}
+    use = event("agent.custom_tool_use", name="record_ledger", input=v1_ledger)
+    old.log += [
+        event("user.message", content=text_content(EVEN_SPLIT)),
+        use,
+        event(
+            "user.custom_tool_result", custom_tool_use_id=use.id, content=text_content("Accepted.")
+        ),
+        event("agent.message", content=text_content(REPLY)),
+        idle("end_turn"),
+    ]
+    detail = client.get(f"/api/conversations/{old.id}")
+    assert detail.status_code == 200
+    body = detail.json()
+    assert body["writable"] is False
+    assert [m["text"] for m in body["messages"]] == [EVEN_SPLIT, REPLY]
+    assert body["repaid"] == []
 
 
 def test_a_chat_from_another_agent_version_is_read_only(

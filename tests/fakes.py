@@ -190,6 +190,7 @@ LEDGER: dict[str, Any] = {
     "people": ["Alice", "Bob", "Cara"],
     "currency": "GBP",
     "assumptions": [],
+    "repayments": [],
     "expenses": [
         {
             "description": "dinner",

@@ -216,15 +216,17 @@ jobs:
             .commit == $r.commit and .agent_id == $r.agent_id and .agent_version == $r.agent_version
           ' <<< "$version" > /dev/null || { echo "::error::/version doesn't match the release"; exit 1; }
 
-          # One real conversation through the pod.
+          # One real conversation through the pod, using the current contract: a repayment must
+          # come back as data, which only happens if pod and agent agree on `record_ledger`.
           reply=$(curl -fsS --max-time 180 -X POST http://127.0.0.1:8080/api/conversations \
             -H 'Content-Type: application/json' \
-            -d '{"question": "Alice paid £30 for lunch for Alice, Bob and Cara."}')
-          jq -e --argjson r "$RELEASE" '.settled and .agent_version == $r.agent_version' \
-            <<< "$reply" > /dev/null || { echo "::error::The smoke conversation didn't settle"; echo "$reply"; exit 1; }
+            -d '{"question": "Alice paid £30 for lunch for Alice, Bob and Cara. Bob has already paid her back £10."}')
+          jq -e --argjson r "$RELEASE" '
+            .settled and .agent_version == $r.agent_version and (.repaid | length) == 1
+          ' <<< "$reply" > /dev/null || { echo "::error::The smoke conversation didn't settle with the repayment"; echo "$reply"; exit 1; }
           echo "Settled on agent v$(jq -r .agent_version <<< "$reply"): $(jq -r .reply <<< "$reply" | head -c 300)"
 
-  # The 13 eval cases, against the agent version this release published (~$0.30). A failure
+  # The 15 eval cases, against the agent version this release published (~$0.30). A failure
   # here doesn't undo the release; it says the release is bad.
   evaluate:
     name: evaluations

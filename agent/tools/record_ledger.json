@@ -7,6 +7,7 @@
     "required": [
       "people",
       "expenses",
+      "repayments",
       "currency",
       "assumptions"
     ],
@@ -79,6 +80,33 @@
                   }
                 }
               }
+            }
+          }
+        }
+      },
+      "repayments": {
+        "type": "array",
+        "description": "Money already paid back between people before now, e.g. 'Dan already paid Alice back £20'. Not an expense: nothing was bought. Empty if none.",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from_person",
+            "to_person",
+            "amount"
+          ],
+          "properties": {
+            "from_person": {
+              "type": "string",
+              "description": "Who paid the money back"
+            },
+            "to_person": {
+              "type": "string",
+              "description": "Who received it"
+            },
+            "amount": {
+              "type": "string",
+              "description": "Positive, no symbol, two decimals, e.g. '20.00'"
             }
           }
         }

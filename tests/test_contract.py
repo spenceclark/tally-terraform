@@ -43,6 +43,7 @@ def _compare(tool: dict[str, Any], model: dict[str, Any], defs: dict[str, Any], 
     if tool.get("type") == "object":
         assert model.get("type") == "object", f"{at}: the model isn't an object"
         assert tool.get("additionalProperties") is False, f"{at}: tool allows extra properties"
+        assert model.get("additionalProperties") is False, f"{at}: the model accepts extra fields"
         tool_props, model_props = set(tool["properties"]), set(model["properties"])
         assert tool_props == model_props, (
             f"{at}: tool {sorted(tool_props)} != model {sorted(model_props)}"

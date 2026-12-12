@@ -16,7 +16,7 @@ agent/tools/*.json             custom tool schemas: the agent/app contract
 agent/skills/money/            penny-exact splitting, uploaded as a skill
 src/tally/client.py            sessions: pinned to one agent version, state rebuilt from history
 src/tally/web/                 FastAPI + chat page over sessions; no database, no volume
-src/tally/evals.py             13 eval cases, a pass/fail release check
+src/tally/evals.py             15 eval cases, a pass/fail release check
 tests/test_contract.py         fails if agent/tools/ and the Pydantic models disagree
 ```
 

@@ -153,3 +153,23 @@ def test_loading_a_conversation_changes_nothing(settings: Settings) -> None:
     convo = Conversation.open(fake.as_client(), session.id).load()
     assert len(session.log) == before  # the pending tool call is left alone
     assert [m.role for m in convo.messages] == ["user"]
+
+
+def test_a_repayment_amount_must_be_in_the_message_too(settings: Settings) -> None:
+    with_repayment = copy.deepcopy(LEDGER)
+    with_repayment["repayments"] = [{"from_person": "Bob", "to_person": "Alice", "amount": "15.00"}]
+    fake = FakeAnthropic(lambda _: [("tool", "record_ledger", with_repayment)])
+    convo = Conversation.start(fake.as_client(), settings)
+    convo.send(EVEN_SPLIT)  # mentions £60, not £15
+    [verdict] = verdicts(fake, convo.session_id)
+    assert verdict.startswith("Rejected: 15.00 isn't in the message")
+
+
+def test_a_v1_ledger_is_rejected_for_the_missing_field(settings: Settings) -> None:
+    """What a V2 app says to the V1 agent: the field it has never heard of is required."""
+    v1 = {k: v for k, v in LEDGER.items() if k != "repayments"}
+    fake = FakeAnthropic(lambda _: [("tool", "record_ledger", v1)])
+    convo = Conversation.start(fake.as_client(), settings)
+    turn = convo.send(EVEN_SPLIT)
+    assert verdicts(fake, convo.session_id) == ["Rejected: repayments: Field required"]
+    assert turn.rejections == ["record_ledger: repayments: Field required"]

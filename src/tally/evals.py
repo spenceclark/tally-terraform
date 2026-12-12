@@ -1,7 +1,8 @@
-"""Tally's 13 eval cases, run against the agent version this release is configured for.
+"""Tally's 15 eval cases, run against the agent version this release is configured for.
 
-Copied from the CMA build unchanged, except that the agent comes from `Settings` (set by Terraform)
-instead of `claude-lock.json`. In this project they are a pass/fail release check, nothing more.
+The first 13 are copied from the CMA build unchanged, except that the agent comes from
+`Settings` (set by Terraform) instead of `claude-lock.json`. The last 2 came with repayments (V2).
+In this project they are a pass/fail release check, nothing more.
 """
 
 import asyncio
@@ -211,6 +212,29 @@ def build_dataset() -> Dataset[str, Output, CaseMeta]:
             expected_output=expected_result(("Priya", "Dan", "6.00"), ("Erin", "Dan", "2.70")),
             evaluators=SETTLES,
             metadata=CaseMeta(difficulty="hard"),
+        ),
+        # V2: repayments. A smoke check that the new contract works end to end, not a study of
+        # how well the agent handles them.
+        Case(
+            name="repaid_in_part",
+            inputs=(
+                "Alice paid £60 for dinner for Alice, Bob and Cara. "
+                "Bob has already paid Alice back £15."
+            ),
+            expected_output=expected_result(("Bob", "Alice", "5.00"), ("Cara", "Alice", "20.00")),
+            evaluators=SETTLES,
+            metadata=CaseMeta(difficulty="medium"),
+        ),
+        Case(
+            # A promise to pay isn't a repayment.
+            name="repaid_and_promised",
+            inputs=(
+                "Dan paid £90 for the cabin for Dan, Eve and Finn. Eve has already sent Dan her "
+                "£30. Finn says he'll pay Dan back next week."
+            ),
+            expected_output=expected_result(("Finn", "Dan", "30.00")),
+            evaluators=SETTLES,
+            metadata=CaseMeta(difficulty="medium"),
         ),
     ]
     return Dataset[str, Output, CaseMeta](
