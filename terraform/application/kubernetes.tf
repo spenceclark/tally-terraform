@@ -134,25 +134,28 @@ resource "kubernetes_deployment_v1" "tally" {
             }
           }
 
-          # Sized for a single s-1vcpu-2gb node with two pods during a rollout.
+          # Sized for a single s-1vcpu-2gb node with two pods during a rollout. The request is
+          # what the scheduler reserves. No CPU limit: startup is Python imports (Logfire
+          # mostly), and a 500m limit made it take 13 s on the node, twice as long as unthrottled.
           resources {
             requests = {
               cpu    = "100m"
               memory = "192Mi"
             }
             limits = {
-              cpu    = "500m"
               memory = "384Mi"
             }
           }
 
+          # The first check waits out startup, so a normal start logs no "probe failed" warnings.
           readiness_probe {
             http_get {
               path = "/healthz"
               port = "http"
             }
-            period_seconds    = 5
-            failure_threshold = 3
+            initial_delay_seconds = 10
+            period_seconds        = 5
+            failure_threshold     = 3
           }
 
           liveness_probe {
@@ -160,7 +163,7 @@ resource "kubernetes_deployment_v1" "tally" {
               path = "/healthz"
               port = "http"
             }
-            initial_delay_seconds = 10
+            initial_delay_seconds = 30
             period_seconds        = 20
             failure_threshold     = 3
           }
