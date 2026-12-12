@@ -1,0 +1,20 @@
+# After teardown, 12 Dec (UTC)
+
+## Claude Managed Agents (queried with the runtime key, 11:55)
+agent agent_01XPc6TsdtDjFGXMQJaoup9P   still retrievable: version 3, archived_at 2026-12-12T11:53:59Z
+                                       98 sessions still listed for it
+                                       new session -> 400 "is archived and cannot be used to create a session"
+environment env_01SXABrGWYxCX8Z7DL6eQZtv  404 not found (deleted)
+skill skill_011wvigVTf3JkHwgkr88UD49     404 not found (deleted, with its one version)
+=> The provider's destroy archives an agent (the API has no agent delete) but deletes environments and skills.
+
+## DigitalOcean (doctl, 11:56:35)
+kubernetes clusters: none      droplets: none        volumes: none
+load balancers: none           snapshots: none       reserved IPs: none
+container registry: none (404) databases: none
+VPCs: default-ams3, default-lon1 (account defaults, free)
+
+## Terraform state (Spaces bucket tally-terraform-state, kept)
+platform/     0 resources
+application/  0 resources
+bootstrap (local state): digitalocean_spaces_bucket.state, kept deliberately (prevent_destroy)

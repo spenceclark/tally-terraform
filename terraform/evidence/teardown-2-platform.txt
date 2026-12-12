@@ -1,0 +1,325 @@
+# Teardown, 12 Dec: platform workflow, action destroy. https://github.com/spenceclark/tally-terraform/actions/runs/48971139273
+destroy	Set up job	﻿2026-12-12T11:54:46.7724300Z Current runner version: '2.338.2'
+destroy	Set up job	2026-12-12T11:54:46.7750772Z ##[group]Runner Image Provisioner
+destroy	Set up job	2026-12-12T11:54:46.7751765Z Hosted Compute Agent
+destroy	Set up job	2026-12-12T11:54:46.7752457Z Version: 20261111.635
+destroy	Set up job	2026-12-12T11:54:46.7753204Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+destroy	Set up job	2026-12-12T11:54:46.7753990Z Build Date: 2026-11-11T01:49:01Z
+destroy	Set up job	2026-12-12T11:54:46.7754735Z Worker ID: {f14f22fd-d771-4b0c-b0d3-3064c1183ebe}
+destroy	Set up job	2026-12-12T11:54:46.7755826Z Region: northcentralus
+destroy	Set up job	2026-12-12T11:54:46.7756485Z Cloud: Azure
+destroy	Set up job	2026-12-12T11:54:46.7757164Z ##[endgroup]
+destroy	Set up job	2026-12-12T11:54:46.7758752Z ##[group]Operating System
+destroy	Set up job	2026-12-12T11:54:46.7759719Z Ubuntu
+destroy	Set up job	2026-12-12T11:54:46.7760407Z 24.04.5
+destroy	Set up job	2026-12-12T11:54:46.7761036Z LTS
+destroy	Set up job	2026-12-12T11:54:46.7762008Z ##[endgroup]
+destroy	Set up job	2026-12-12T11:54:46.7762712Z ##[group]Runner Image
+destroy	Set up job	2026-12-12T11:54:46.7763441Z Image: ubuntu-24.04
+destroy	Set up job	2026-12-12T11:54:46.7764080Z Version: 20261129.29.1
+destroy	Set up job	2026-12-12T11:54:46.7765223Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+destroy	Set up job	2026-12-12T11:54:46.7767070Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+destroy	Set up job	2026-12-12T11:54:46.7768193Z ##[endgroup]
+destroy	Set up job	2026-12-12T11:54:46.7769647Z ##[group]GITHUB_TOKEN Permissions
+destroy	Set up job	2026-12-12T11:54:46.7771879Z Contents: read
+destroy	Set up job	2026-12-12T11:54:46.7772602Z Metadata: read
+destroy	Set up job	2026-12-12T11:54:46.7773277Z ##[endgroup]
+destroy	Set up job	2026-12-12T11:54:46.7775709Z Secret source: Actions
+destroy	Set up job	2026-12-12T11:54:46.7776813Z Cache mode: write
+destroy	Set up job	2026-12-12T11:54:46.7777713Z Prepare workflow directory
+destroy	Set up job	2026-12-12T11:54:46.9067730Z Prepare all required actions
+destroy	Set up job	2026-12-12T11:54:46.9139308Z Getting action download info
+destroy	Set up job	2026-12-12T11:54:47.2243130Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+destroy	Set up job	2026-12-12T11:54:47.3501233Z Download action repository 'hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e' (SHA:dfe3c3f87815947d99a8997f908cb6525fc44e9e)
+destroy	Set up job	2026-12-12T11:54:47.6017106Z Download action repository 'digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f' (SHA:3cb3953159719656269e044e0e24ca16dd2a690f)
+destroy	Set up job	2026-12-12T11:54:47.7664719Z Download action repository 'azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e' (SHA:bda439f5f36b99b262ebdcd3613869bddb064c8e)
+destroy	Set up job	2026-12-12T11:54:48.0748382Z Complete job name: destroy
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-12T11:54:48.1823797Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.1825646Z with:
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.1826559Z   repository: spenceclark/tally-terraform
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.1835717Z   token: ***
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.1836604Z   ssh-strict: true
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.1837488Z   ssh-user: git
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.1838386Z   persist-credentials: true
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.1839660Z   clean: true
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.1840589Z   sparse-checkout-cone-mode: true
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.1841642Z   fetch-depth: 1
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.1842526Z   fetch-tags: false
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.1843448Z   show-progress: true
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.1844381Z   lfs: false
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.1845213Z   submodules: false
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.1847115Z   allow-unsafe-pr-checkout: false
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.1848469Z env:
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.1849740Z   TF_IN_AUTOMATION: 1
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.1850704Z   TF_INPUT: 0
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.1851680Z   AWS_ACCESS_KEY_ID: ***
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.1853068Z   AWS_SECRET_ACCESS_KEY: ***
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.1854948Z   DIGITALOCEAN_TOKEN: ***
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.1856344Z   TF_VAR_region: ams3
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.1857252Z ##[endgroup]
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.4763403Z Syncing repository: spenceclark/tally-terraform
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.4766422Z ##[group]Getting Git version info
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.4767981Z Working directory is '/home/runner/work/tally-terraform/tally-terraform'
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.4770477Z [command]/usr/bin/git version
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.4844376Z git version 2.56.1
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.4867025Z ##[endgroup]
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.4930099Z Deleting the contents of '/home/runner/work/tally-terraform/tally-terraform'
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.4933461Z ##[group]Determining repository object format
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.4936373Z ##[endgroup]
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.4938713Z ##[group]Initializing the repository
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.4940853Z [command]/usr/bin/git init /home/runner/work/tally-terraform/tally-terraform
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.5041914Z hint: Using 'master' as the name for the initial branch. This default branch name
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.5044347Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.5046567Z hint: to use in all of your new repositories, which will suppress this warning,
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.5048891Z hint: call:
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.5050803Z hint:
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.5055214Z hint:
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.5057253Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.5060972Z hint: 'development'. The just-created branch can be renamed via this command:
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.5062926Z hint:
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.5063828Z hint: 	git branch -m <name>
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.5064782Z hint:
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.5068401Z Initialized empty Git repository in /home/runner/work/tally-terraform/tally-terraform/.git/
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.5072126Z [command]/usr/bin/git remote add origin https://github.com/spenceclark/tally-terraform
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.5113067Z ##[endgroup]
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.5114565Z ##[group]Disabling automatic garbage collection
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.5148919Z ##[endgroup]
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.5150796Z ##[group]Setting up auth
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.6281068Z ##[endgroup]
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.6282532Z ##[group]Fetching the repository
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:48.6288164Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +05cd853622a1252a062b94c8e444e158323863c1:refs/remotes/origin/main
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:49.0193701Z From https://github.com/spenceclark/tally-terraform
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:49.0195568Z  * [new ref]         05cd853622a1252a062b94c8e444e158323863c1 -> origin/main
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:49.0204189Z [command]/usr/bin/git branch --list --remote origin/main
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:49.0239030Z   origin/main
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:49.0249896Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:49.0275730Z 05cd853622a1252a062b94c8e444e158323863c1
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:49.0281437Z ##[endgroup]
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:49.0282927Z ##[group]Determining the checkout info
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:49.0284571Z ##[endgroup]
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:49.0286639Z [command]/usr/bin/git sparse-checkout disable
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:49.0385705Z ##[group]Checking out the ref
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:49.0388949Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:49.0569383Z Switched to a new branch 'main'
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:49.0576832Z branch 'main' set up to track 'origin/main'.
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:49.0587516Z ##[endgroup]
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:49.0632599Z [command]/usr/bin/git log -1 --format=%H
+destroy	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:54:49.0663420Z 05cd853622a1252a062b94c8e444e158323863c1
+destroy	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	﻿2026-12-12T11:54:49.0962713Z ##[group]Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e
+destroy	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:54:49.0964300Z with:
+destroy	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:54:49.0965109Z   terraform_version: 1.17.3
+destroy	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:54:49.0966090Z   terraform_wrapper: false
+destroy	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:54:49.0967174Z   cli_config_credentials_hostname: app.terraform.io
+destroy	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:54:49.0968333Z env:
+destroy	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:54:49.0969263Z   TF_IN_AUTOMATION: 1
+destroy	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:54:49.0970145Z   TF_INPUT: 0
+destroy	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:54:49.0971132Z   AWS_ACCESS_KEY_ID: ***
+destroy	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:54:49.0972481Z   AWS_SECRET_ACCESS_KEY: ***
+destroy	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:54:49.0974108Z   DIGITALOCEAN_TOKEN: ***
+destroy	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:54:49.0975047Z   TF_VAR_region: ams3
+destroy	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:54:49.0975919Z ##[endgroup]
+destroy	Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e	2026-12-12T11:54:49.5850445Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/134fc0b5-7ea1-40cc-899f-74f208ffbd67
+destroy	terraform init	﻿2026-12-12T11:54:50.4158535Z ##[group]Run terraform init -lockfile=readonly
+destroy	terraform init	2026-12-12T11:54:50.4159308Z terraform init -lockfile=readonly
+destroy	terraform init	2026-12-12T11:54:50.4208592Z shell: /usr/bin/bash -e {0}
+destroy	terraform init	2026-12-12T11:54:50.4209019Z env:
+destroy	terraform init	2026-12-12T11:54:50.4209508Z   TF_IN_AUTOMATION: 1
+destroy	terraform init	2026-12-12T11:54:50.4209832Z   TF_INPUT: 0
+destroy	terraform init	2026-12-12T11:54:50.4210340Z   AWS_ACCESS_KEY_ID: ***
+destroy	terraform init	2026-12-12T11:54:50.4210829Z   AWS_SECRET_ACCESS_KEY: ***
+destroy	terraform init	2026-12-12T11:54:50.4211425Z   DIGITALOCEAN_TOKEN: ***
+destroy	terraform init	2026-12-12T11:54:50.4211756Z   TF_VAR_region: ams3
+destroy	terraform init	2026-12-12T11:54:50.4212059Z ##[endgroup]
+destroy	terraform init	2026-12-12T11:54:50.4575740Z Initializing the backend...
+destroy	terraform init	2026-12-12T11:54:50.7964452Z 
+destroy	terraform init	2026-12-12T11:54:50.7965150Z Successfully configured the backend "s3"! Terraform will automatically
+destroy	terraform init	2026-12-12T11:54:50.7965967Z use this backend unless the backend configuration changes.
+destroy	terraform init	2026-12-12T11:54:50.7966362Z 
+destroy	terraform init	2026-12-12T11:54:51.1691946Z Initializing provider plugins...
+destroy	terraform init	2026-12-12T11:54:51.1693448Z - Reusing version 2.111.0 of digitalocean/digitalocean from the dependency lock file
+destroy	terraform init	2026-12-12T11:54:51.5148285Z - Installing digitalocean/digitalocean v2.111.0...
+destroy	terraform init	2026-12-12T11:54:52.0701995Z - Installed digitalocean/digitalocean v2.111.0 (signed by a HashiCorp partner, key ID F82037E524B9C0E8)
+destroy	terraform init	2026-12-12T11:54:52.0704130Z Partner and community providers are signed by their developers.
+destroy	terraform init	2026-12-12T11:54:52.0705416Z If you'd like to know more about provider signing, you can read about it here:
+destroy	terraform init	2026-12-12T11:54:52.0706498Z https://developer.hashicorp.com/terraform/cli/plugins/signing
+destroy	terraform init	2026-12-12T11:54:52.0707296Z 
+destroy	terraform init	2026-12-12T11:54:52.0707934Z Terraform has been successfully initialized!
+destroy	terraform destroy	﻿2026-12-12T11:54:52.0792011Z ##[group]Run terraform destroy -auto-approve
+destroy	terraform destroy	2026-12-12T11:54:52.0792437Z terraform destroy -auto-approve
+destroy	terraform destroy	2026-12-12T11:54:52.0833966Z shell: /usr/bin/bash -e {0}
+destroy	terraform destroy	2026-12-12T11:54:52.0834251Z env:
+destroy	terraform destroy	2026-12-12T11:54:52.0834460Z   TF_IN_AUTOMATION: 1
+destroy	terraform destroy	2026-12-12T11:54:52.0834706Z   TF_INPUT: 0
+destroy	terraform destroy	2026-12-12T11:54:52.0835197Z   AWS_ACCESS_KEY_ID: ***
+destroy	terraform destroy	2026-12-12T11:54:52.0835578Z   AWS_SECRET_ACCESS_KEY: ***
+destroy	terraform destroy	2026-12-12T11:54:52.0836053Z   DIGITALOCEAN_TOKEN: ***
+destroy	terraform destroy	2026-12-12T11:54:52.0836316Z   TF_VAR_region: ams3
+destroy	terraform destroy	2026-12-12T11:54:52.0836549Z ##[endgroup]
+destroy	terraform destroy	2026-12-12T11:54:53.0300260Z digitalocean_kubernetes_cluster.tally: Refreshing state... [id=04e3ef50-32a0-4acb-bf32-35e5336be8d3]
+destroy	terraform destroy	2026-12-12T11:54:53.4307291Z 
+destroy	terraform destroy	2026-12-12T11:54:53.4308211Z Terraform used the selected providers to generate the following execution
+destroy	terraform destroy	2026-12-12T11:54:53.4309279Z plan. Resource actions are indicated with the following symbols:
+destroy	terraform destroy	2026-12-12T11:54:53.4310192Z   - destroy
+destroy	terraform destroy	2026-12-12T11:54:53.4310454Z 
+destroy	terraform destroy	2026-12-12T11:54:53.4310774Z Terraform will perform the following actions:
+destroy	terraform destroy	2026-12-12T11:54:53.4312977Z 
+destroy	terraform destroy	2026-12-12T11:54:53.4313631Z   # digitalocean_kubernetes_cluster.tally will be destroyed
+destroy	terraform destroy	2026-12-12T11:54:53.4314696Z   - resource "digitalocean_kubernetes_cluster" "tally" {
+destroy	terraform destroy	2026-12-12T11:54:53.4315938Z       - auto_upgrade                     = false -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4316886Z       - cluster_subnet                   = "10.111.0.0/16" -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4317973Z       - created_at                       = "2026-12-11 23:52:33 +0000 UTC" -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4318741Z       - destroy_all_associated_resources = true -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4319817Z       - endpoint                         = "https://04e3ef50-32a0-4acb-bf32-35e5336be8d3.k8s.ondigitalocean.com" -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4320614Z       - gpu_operator_ready               = false -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4321139Z       - ha                               = false -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4321697Z       - id                               = "04e3ef50-32a0-4acb-bf32-35e5336be8d3" -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4322265Z       - isolated_workers                 = false -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4322819Z       - kube_config                      = (sensitive value) -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4323364Z       - max_pods_per_node                = 110 -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4323914Z       - name                             = "tally" -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4324815Z       - region                           = "ams3" -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4325860Z       - registry_integration             = false -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4326604Z       - service_subnet                   = "10.110.32.0/19" -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4327136Z       - status                           = "running" -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4327639Z       - surge_upgrade                    = false -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4328084Z       - tags                             = [
+destroy	terraform destroy	2026-12-12T11:54:53.4328431Z           - "tally",
+destroy	terraform destroy	2026-12-12T11:54:53.4329050Z           - "terraform",
+destroy	terraform destroy	2026-12-12T11:54:53.4329713Z         ] -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4330197Z       - updated_at                       = "2026-12-12 00:00:05 +0000 UTC" -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4330908Z       - urn                              = "do:kubernetes:04e3ef50-32a0-4acb-bf32-35e5336be8d3" -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4331533Z       - version                          = "1.37.2-do.1" -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4332402Z       - vpc_uuid                         = "78aa7c22-d0fc-487b-b750-e175051c35ef" -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4333096Z       - worker_subnet_uuid               = "01ed3aa5-5048-439b-8eee-86fb47e3c87b" -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4333637Z         # (1 unchanged attribute hidden)
+destroy	terraform destroy	2026-12-12T11:54:53.4333861Z 
+destroy	terraform destroy	2026-12-12T11:54:53.4334063Z       - amd_gpu_device_metrics_exporter_plugin {
+destroy	terraform destroy	2026-12-12T11:54:53.4334514Z           - enabled = false -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4334842Z         }
+destroy	terraform destroy	2026-12-12T11:54:53.4334967Z 
+destroy	terraform destroy	2026-12-12T11:54:53.4335124Z       - amd_gpu_device_plugin {
+destroy	terraform destroy	2026-12-12T11:54:53.4335499Z           - enabled = false -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4335795Z         }
+destroy	terraform destroy	2026-12-12T11:54:53.4335909Z 
+destroy	terraform destroy	2026-12-12T11:54:53.4336053Z       - amd_gpu_dra_driver {
+destroy	terraform destroy	2026-12-12T11:54:53.4336419Z           - enabled = false -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4336734Z         }
+destroy	terraform destroy	2026-12-12T11:54:53.4336846Z 
+destroy	terraform destroy	2026-12-12T11:54:53.4336988Z       - coredns_autoscaler {
+destroy	terraform destroy	2026-12-12T11:54:53.4337351Z           - enabled = true -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4337677Z         }
+destroy	terraform destroy	2026-12-12T11:54:53.4337787Z 
+destroy	terraform destroy	2026-12-12T11:54:53.4337931Z       - maintenance_policy {
+destroy	terraform destroy	2026-12-12T11:54:53.4338299Z           - day        = "any" -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4338720Z           - duration   = "4h0m0s" -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4339478Z           - start_time = "6:00" -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4339837Z         }
+destroy	terraform destroy	2026-12-12T11:54:53.4339957Z 
+destroy	terraform destroy	2026-12-12T11:54:53.4340107Z       - nfs_csi_plugin {
+destroy	terraform destroy	2026-12-12T11:54:53.4340473Z           - enabled = false -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4340775Z         }
+destroy	terraform destroy	2026-12-12T11:54:53.4340889Z 
+destroy	terraform destroy	2026-12-12T11:54:53.4341015Z       - node_pool {
+destroy	terraform destroy	2026-12-12T11:54:53.4341398Z           - actual_node_count  = 1 -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4341873Z           - auto_scale         = false -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4342440Z           - id                 = "f22d4220-d1db-4206-88fc-eaa690bcc6f1" -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4342960Z           - labels             = {} -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4343396Z           - max_nodes          = 0 -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4343813Z           - min_nodes          = 0 -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4344249Z           - name               = "default" -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4344687Z           - node_count         = 1 -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4345060Z           - nodes              = [
+destroy	terraform destroy	2026-12-12T11:54:53.4345378Z               - {
+destroy	terraform destroy	2026-12-12T11:54:53.4345752Z                   - created_at = "2026-12-11 23:52:33 +0000 UTC"
+destroy	terraform destroy	2026-12-12T11:54:53.4346240Z                   - droplet_id = "629032563"
+destroy	terraform destroy	2026-12-12T11:54:53.4346704Z                   - id         = "7438290d-51cc-4154-998c-ae7679caa103"
+destroy	terraform destroy	2026-12-12T11:54:53.4347137Z                   - name       = "default-3tehs4"
+destroy	terraform destroy	2026-12-12T11:54:53.4347511Z                   - status     = "running"
+destroy	terraform destroy	2026-12-12T11:54:53.4348117Z                   - updated_at = "2026-12-12 00:00:04 +0000 UTC"
+destroy	terraform destroy	2026-12-12T11:54:53.4348447Z                 },
+destroy	terraform destroy	2026-12-12T11:54:53.4348723Z             ] -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4349350Z           - size               = "s-1vcpu-2gb" -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4349784Z           - tags               = [
+destroy	terraform destroy	2026-12-12T11:54:53.4350106Z               - "tally",
+destroy	terraform destroy	2026-12-12T11:54:53.4350409Z             ] -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4350749Z             # (1 unchanged attribute hidden)
+destroy	terraform destroy	2026-12-12T11:54:53.4351212Z         }
+destroy	terraform destroy	2026-12-12T11:54:53.4351329Z 
+destroy	terraform destroy	2026-12-12T11:54:53.4351494Z       - nvidia_gpu_device_plugin {
+destroy	terraform destroy	2026-12-12T11:54:53.4351877Z           - enabled = false -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4352191Z         }
+destroy	terraform destroy	2026-12-12T11:54:53.4352306Z 
+destroy	terraform destroy	2026-12-12T11:54:53.4352455Z       - nvidia_gpu_dra_driver {
+destroy	terraform destroy	2026-12-12T11:54:53.4352821Z           - enabled = false -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4353125Z         }
+destroy	terraform destroy	2026-12-12T11:54:53.4353235Z 
+destroy	terraform destroy	2026-12-12T11:54:53.4353396Z       - p2p_oci_registry_plugin {
+destroy	terraform destroy	2026-12-12T11:54:53.4353774Z           - enabled = false -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4354070Z         }
+destroy	terraform destroy	2026-12-12T11:54:53.4354183Z 
+destroy	terraform destroy	2026-12-12T11:54:53.4354343Z       - rdma_shared_device_plugin {
+destroy	terraform destroy	2026-12-12T11:54:53.4354713Z           - enabled = false -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4355008Z         }
+destroy	terraform destroy	2026-12-12T11:54:53.4355127Z 
+destroy	terraform destroy	2026-12-12T11:54:53.4355259Z       - routing_agent {
+destroy	terraform destroy	2026-12-12T11:54:53.4355617Z           - enabled = false -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4355914Z         }
+destroy	terraform destroy	2026-12-12T11:54:53.4356098Z     }
+destroy	terraform destroy	2026-12-12T11:54:53.4356208Z 
+destroy	terraform destroy	2026-12-12T11:54:53.4356393Z Plan: 0 to add, 0 to change, 1 to destroy.
+destroy	terraform destroy	2026-12-12T11:54:53.4356614Z 
+destroy	terraform destroy	2026-12-12T11:54:53.4356712Z Changes to Outputs:
+destroy	terraform destroy	2026-12-12T11:54:53.4357166Z   - cluster_id         = "04e3ef50-32a0-4acb-bf32-35e5336be8d3" -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4357706Z   - cluster_name       = "tally" -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4358172Z   - kubernetes_version = "1.37.2-do.1" -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4358626Z   - region             = "ams3" -> null
+destroy	terraform destroy	2026-12-12T11:54:53.4888405Z digitalocean_kubernetes_cluster.tally: Destroying... [id=04e3ef50-32a0-4acb-bf32-35e5336be8d3]
+destroy	terraform destroy	2026-12-12T11:54:55.2630261Z digitalocean_kubernetes_cluster.tally: Destruction complete after 2s
+destroy	terraform destroy	2026-12-12T11:54:55.6687043Z 
+destroy	terraform destroy	2026-12-12T11:54:55.6687863Z Destroy complete! Resources: 1 destroyed.
+destroy	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	﻿2026-12-12T11:54:55.6771968Z ##[group]Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f
+destroy	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:54:55.6772419Z with:
+destroy	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:54:55.6772622Z   version: 1.173.0
+destroy	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:54:55.6773223Z   token: ***
+destroy	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:54:55.6773466Z   no_auth: false
+destroy	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:54:55.6773682Z env:
+destroy	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:54:55.6773884Z   TF_IN_AUTOMATION: 1
+destroy	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:54:55.6774108Z   TF_INPUT: 0
+destroy	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:54:55.6774345Z   AWS_ACCESS_KEY_ID: ***
+destroy	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:54:55.6774707Z   AWS_SECRET_ACCESS_KEY: ***
+destroy	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:54:55.6775148Z   DIGITALOCEAN_TOKEN: ***
+destroy	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:54:55.6775389Z   TF_VAR_region: ams3
+destroy	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:54:55.6775614Z ##[endgroup]
+destroy	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:54:55.7461109Z (node:2432) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+destroy	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:54:55.7463464Z (Use `node --trace-deprecation ...` to show where the warning was created)
+destroy	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:54:56.0541337Z [command]/usr/bin/tar xz --warning=no-unknown-keyword -C /home/runner/work/_temp/9c89b268-498a-4cc0-86da-806678377c14 -f /home/runner/work/_temp/8aa1d8e1-cb88-4056-af1f-638c379c3c6e
+destroy	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:54:56.3684673Z >>> doctl version v1.173.0 installed to /opt/hostedtoolcache/doctl/1.173.0/x64
+destroy	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:54:56.3689460Z [command]/opt/hostedtoolcache/doctl/1.173.0/x64/doctl auth init -t ***
+destroy	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:54:56.3967751Z Using token for context default
+destroy	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:54:56.3968458Z 
+destroy	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:54:56.6134091Z Validating token... ✔
+destroy	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:54:56.6134537Z 
+destroy	Run digitalocean/action-doctl@3cb3953159719656269e044e0e24ca16dd2a690f	2026-12-12T11:55:00.4702885Z >>> Successfully logged into doctl
+destroy	Check nothing billable is left	﻿2026-12-12T11:55:00.4838064Z ##[group]Run left=$(doctl kubernetes cluster list --format Name --no-header | grep -cx tally || true)
+destroy	Check nothing billable is left	2026-12-12T11:55:00.4838835Z left=$(doctl kubernetes cluster list --format Name --no-header | grep -cx tally || true)
+destroy	Check nothing billable is left	2026-12-12T11:55:00.4839632Z if [ "$left" != "0" ]; then
+destroy	Check nothing billable is left	2026-12-12T11:55:00.4839971Z   echo "::error::A cluster named tally still exists."
+destroy	Check nothing billable is left	2026-12-12T11:55:00.4840318Z   exit 1
+destroy	Check nothing billable is left	2026-12-12T11:55:00.4840527Z fi
+destroy	Check nothing billable is left	2026-12-12T11:55:00.4840879Z # Counts only: the names are account-wide and the logs are public.
+destroy	Check nothing billable is left	2026-12-12T11:55:00.4841473Z lbs=$(doctl compute load-balancer list --format Name --no-header | grep -c . || true)
+destroy	Check nothing billable is left	2026-12-12T11:55:00.4842082Z volumes=$(doctl compute volume list --format Name --no-header | grep -c . || true)
+destroy	Check nothing billable is left	2026-12-12T11:55:00.4842734Z echo "No cluster named tally remains. Load balancers on the account: $lbs. Volumes: $volumes." \
+destroy	Check nothing billable is left	2026-12-12T11:55:00.4843258Z   | tee -a "$GITHUB_STEP_SUMMARY"
+destroy	Check nothing billable is left	2026-12-12T11:55:00.4884757Z shell: /usr/bin/bash -e {0}
+destroy	Check nothing billable is left	2026-12-12T11:55:00.4885039Z env:
+destroy	Check nothing billable is left	2026-12-12T11:55:00.4885254Z   TF_IN_AUTOMATION: 1
+destroy	Check nothing billable is left	2026-12-12T11:55:00.4885492Z   TF_INPUT: 0
+destroy	Check nothing billable is left	2026-12-12T11:55:00.4885819Z   AWS_ACCESS_KEY_ID: ***
+destroy	Check nothing billable is left	2026-12-12T11:55:00.4886194Z   AWS_SECRET_ACCESS_KEY: ***
+destroy	Check nothing billable is left	2026-12-12T11:55:00.4886653Z   DIGITALOCEAN_TOKEN: ***
+destroy	Check nothing billable is left	2026-12-12T11:55:00.4886981Z   TF_VAR_region: ams3
+destroy	Check nothing billable is left	2026-12-12T11:55:00.4887216Z ##[endgroup]
+destroy	Check nothing billable is left	2026-12-12T11:55:01.5307958Z No cluster named tally remains. Load balancers on the account: 0. Volumes: 0.
+destroy	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:55:01.6292081Z [command]/usr/bin/git version
+destroy	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-12T11:55:01.6340117Z git version 2.56.1
