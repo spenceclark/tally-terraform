@@ -308,10 +308,11 @@ class Conversation:
         parsed = TOOL_MODELS[name].model_validate(data)
         if isinstance(parsed, Ledger):
             allowed = allowed_amounts(" ".join(self._user_texts))
-            for expense in parsed.expenses:
-                if expense.amount not in allowed:
+            amounts = [e.amount for e in parsed.expenses] + [r.amount for r in parsed.repayments]
+            for amount in amounts:
+                if amount not in allowed:
                     raise Rejected(
-                        f"{expense.amount} isn't in the message. Record each amount as written, "
+                        f"{amount} isn't in the message. Record each amount as written, "
                         "or as quantity * unit price; never add separate amounts together."
                     )
         elif isinstance(parsed, Settlement):

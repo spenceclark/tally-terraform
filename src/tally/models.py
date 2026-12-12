@@ -5,6 +5,10 @@ Everything else in the app passes these around: they're the extractor's output t
 settler's input and output, and the evals' expected output. Make invalid states impossible
 to build here, so the agents can't hand you rubbish.
 
+Every model forbids fields it doesn't define. The agent's tool schemas say the same
+(`additionalProperties: false`), but the agent and this app are released separately and can be
+out of step: a field one side added and the other doesn't know must be rejected, not dropped.
+
 """
 
 from collections import defaultdict
@@ -35,9 +39,13 @@ def _unique(names: list[str]) -> list[str]:
 
 type Names = Annotated[list[str], AfterValidator(_unique)]
 
+STRICT = ConfigDict(extra="forbid")
+
 
 class NeedsClarification(BaseModel):
     """What the extractor can't fill in without asking the sender."""
+
+    model_config = STRICT
 
     questions: list[str] = Field(
         min_length=1,
@@ -49,12 +57,16 @@ class NeedsClarification(BaseModel):
 class Share(BaseModel):
     """One person's portion of an unevenly split expense."""
 
+    model_config = STRICT
+
     person: str = Field(description="Someone in the expense's split_between")
     weight: PositiveInt = Field(description="Their portion: 2 pays twice what 1 pays")
 
 
 class Expense(BaseModel):
     """Each separate cost mentioned, one entry per payment."""
+
+    model_config = STRICT
 
     description: str = Field(description="What it was for, e.g. 'dinner' or 'taxi home'")
     amount: Money = Field(
@@ -94,7 +106,7 @@ class Expense(BaseModel):
 class Transfer(BaseModel):
     """`from_person` pays `to_person` `amount`."""
 
-    model_config = ConfigDict(frozen=True)  # Make Transfer instances immutable
+    model_config = ConfigDict(frozen=True, extra="forbid")  # immutable, and strict
 
     from_person: str = Field(description="Who sends the money. Must be one of the ledger's people")
     to_person: str = Field(description="Who receives it. Must be one of the ledger's people")
@@ -110,8 +122,28 @@ class Transfer(BaseModel):
         return self
 
 
+class Repayment(BaseModel):
+    """Money already paid back before this settlement: `from_person` gave `to_person` `amount`."""
+
+    model_config = STRICT
+
+    from_person: str = Field(description="Who paid the money back. One of the ledger's people")
+    to_person: str = Field(description="Who received it. One of the ledger's people")
+    amount: Money = Field(
+        description="Amount repaid, in the ledger's currency, without the symbol, e.g. 20.00"
+    )
+
+    @model_validator(mode="after")
+    def not_repaying_yourself(self) -> Self:
+        if self.from_person == self.to_person:
+            raise ValueError("from_person must not be the same as to_person")
+        return self
+
+
 class Ledger(BaseModel):
     """Everything the extractor pulled out of the user's message."""
+
+    model_config = STRICT
 
     people: Names = Field(
         min_length=2,
@@ -123,6 +155,10 @@ class Ledger(BaseModel):
     )
     currency: str = Field(
         pattern="^[A-Z]{3}$", description="The currency used in the ledger, e.g. 'GBP'"
+    )
+    repayments: list[Repayment] = Field(
+        description="Money people have already paid back to each other, e.g. 'Dan already paid "
+        "Alice back £20'. Not expenses: nothing was bought. Empty if none."
     )
     assumptions: list[str] = Field(
         default_factory=list,
@@ -147,6 +183,12 @@ class Ledger(BaseModel):
                 balances[name] -= share
             balances[expense.paid_by] += expense.amount
 
+        # Paying someone back settles part of what you owe: the payer is owed more (or owes
+        # less), the receiver is owed less.
+        for repayment in self.repayments:
+            balances[repayment.from_person] += repayment.amount
+            balances[repayment.to_person] -= repayment.amount
+
         return {person: balance for person, balance in balances.items() if balance != 0}
 
     # Ensure that all people mentioned in expenses are listed in the ledger's people
@@ -159,11 +201,17 @@ class Ledger(BaseModel):
             for name in expense.split_between:
                 if name not in all_names:
                     raise ValueError(f"split_between name '{name}' not in people")
+        for repayment in self.repayments:
+            for name in (repayment.from_person, repayment.to_person):
+                if name not in all_names:
+                    raise ValueError(f"repayment name '{name}' not in people")
         return self
 
 
 class Settlement(BaseModel):
     """The final answer: who pays whom."""
+
+    model_config = STRICT
 
     transfers: list[Transfer] = Field(description="All the transfers required to settle the ledger")
 

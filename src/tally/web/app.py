@@ -33,6 +33,7 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from tally.client import ChatMessage, Conversation, Turn
+from tally.models import Repayment
 from tally.settings import Settings
 
 INDEX_PAGE = Path(__file__).parent / "static" / "index.html"
@@ -78,6 +79,10 @@ class ConversationDetail(BaseModel):
     agent_version: int
     writable: bool
     messages: list[ChatMessage]
+    repaid: list[Repayment] = Field(
+        description="Repayments in the conversation's current ledger. Empty when there's no "
+        "ledger, or it was recorded under an older contract this release can't read"
+    )
 
 
 class Question(BaseModel):
@@ -91,6 +96,11 @@ class Reply(BaseModel):
     rejections: list[str] = Field(description="Answers the client's checks sent back this turn")
     used_sandbox: bool
     settled: bool = Field(description="The turn ended with an accepted settlement or questions")
+    repaid: list[Repayment] = Field(description="Repayments the settlement took into account")
+
+
+def repaid(convo: Conversation) -> list[Repayment]:
+    return list(convo.ledger.repayments) if convo.ledger is not None else []
 
 
 def short_title(question: str) -> str:
@@ -149,6 +159,7 @@ def create_app(
             rejections=turn.rejections,
             used_sandbox=turn.used_sandbox,
             settled=turn.output is not None,
+            repaid=repaid(convo),
         )
 
     @app.get("/", include_in_schema=False)
@@ -199,6 +210,7 @@ def create_app(
                 agent_version=convo.agent_version,
                 writable=compatible(convo),
                 messages=convo.messages,
+                repaid=repaid(convo),
             )
 
     @app.post("/api/conversations/{session_id}/messages")

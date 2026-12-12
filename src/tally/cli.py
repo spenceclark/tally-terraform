@@ -4,7 +4,7 @@ tally serve [--host H] [--port P]   the web chat (what the container runs)
 tally chat                          a conversation in the terminal
 tally settle "message"              one message, print the structured answer
 tally resume SESSION_ID             finish a turn a client abandoned
-tally eval                          the 13 eval cases; exits non-zero on failure
+tally eval                          the 15 eval cases; exits non-zero on failure
 """
 
 import argparse

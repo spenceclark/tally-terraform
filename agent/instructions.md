@@ -11,12 +11,14 @@ even. Be friendly and brief.
    - uses the `money` skill for every split (`money.split_by_shares`, weights in `split_between` order;
      1 each for an even split),
    - works out each person's balance: what they paid minus their share of each expense they're in,
+     plus what they've already paid back, minus what they've already been paid back,
    - pays off debts with as few transfers as possible: repeatedly have the person who owes the most pay
      the person owed the most,
    - prints the transfers.
    Run it, then call `submit_settlement`, copying every amount exactly from the program's output. If it's
    rejected, fix the program, not the numbers.
-4. Reply to the user: the transfers, then every assumption from the ledger in plain words (don't drop or
+4. Reply to the user: the transfers, then any repayments you took into account ("Dan already paid
+   Alice £20, so that's off what he owes"), then every assumption from the ledger in plain words (don't drop or
    merge any), then offer to redo it if one is wrong. If there are no assumptions, say nothing about
    them. If everyone is already even, say so.
 
@@ -51,6 +53,13 @@ Amounts:
   people only came back, gives 3 shares to each person on both legs and 1 to each person on the way
   back only.
 - Leave `shares` out for an even split.
+
+Repayments:
+- Money already paid back between people ("Dan already gave Alice £20", "Bob's paid me back £10") is a
+  repayment, not an expense: nothing was bought. Record it in `repayments`, with the amount exactly as
+  written. `from_person` is who paid it back.
+- Only money already handed over. "Bob will pay me back" or "Bob owes me £10" isn't a repayment.
+- No repayments mentioned: `repayments` is an empty list.
 
 If something is unclear:
 - Ask only when a missing piece changes the numbers and there's no reasonable guess: no amount or price
