@@ -26,3 +26,6 @@ crash.log
 
 # Article planning notes (kept locally, not published)
 terraform-article-outline.md
+
+# Screenshots with details not to publish (e.g. a node's public IP): keep locally, never commit.
+docs/screenshots/*UNREDACTED*
