@@ -67,6 +67,28 @@ variable "commit" {
   description = "The Git SHA being released, shown by the app's /version."
 }
 
+# Empty for a normal release: the pods use the agent version this apply leaves current. A rollback
+# sets it, with the image and commit of an earlier release, to put that exact pairing back without
+# touching the agent. A string, because the workflow passes an empty input as "", not null.
+variable "pinned_agent_version" {
+  type    = string
+  default = ""
+
+  validation {
+    condition     = can(regex("^([1-9][0-9]*)?$", var.pinned_agent_version))
+    error_message = "pinned_agent_version must be empty or a version number like 2."
+  }
+}
+
+locals {
+  # The agent version the pods talk to.
+  deployed_agent_version = (
+    var.pinned_agent_version == ""
+    ? anthropic_beta_agent.tally.version
+    : tonumber(var.pinned_agent_version)
+  )
+}
+
 # The app's own API key: a different key from the one Terraform deploys with. Ephemeral, so it
 # reaches the cluster through a write-only argument and is never stored in state or a saved plan.
 variable "anthropic_runtime_api_key" {
@@ -116,7 +138,9 @@ output "release" {
     commit         = var.commit
     image          = var.image
     agent_id       = anthropic_beta_agent.tally.id
-    agent_version  = anthropic_beta_agent.tally.version
+    agent_version  = local.deployed_agent_version       # what the pods use
+    agent_latest   = anthropic_beta_agent.tally.version # what this config last published
+    pinned         = var.pinned_agent_version != ""     # true for a rollback
     skill_id       = anthropic_beta_skill.money.id
     skill_version  = anthropic_beta_skill.money.latest_version_id
     environment_id = anthropic_beta_environment.tally.id

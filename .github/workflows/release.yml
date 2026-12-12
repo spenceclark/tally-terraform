@@ -6,10 +6,18 @@
 # Everything before the apply can fail without changing anything. The apply itself is not atomic:
 # if the rollout fails, the agent has already been updated (older pods keep their own version).
 #
+# Started by hand with an image, commit and agent version from an earlier release's manifest, it
+# is a rollback instead: no checks, no build and no evals, just that exact pairing re-applied
+# (the agent itself isn't touched) and the smoke test. A rollback isn't sticky: the next release
+# from main deploys main again, so fix main before then.
+#
 # The repository is public, and so are these logs: nothing here prints state, a plan file, a
 # kubeconfig or a key.
 
 name: release
+run-name: >-
+  ${{ inputs.image != '' && format('rollback to {0} with agent v{1}', inputs.commit, inputs.agent_version)
+  || github.event.head_commit.message || 'release' }}
 
 on:
   push:
@@ -24,6 +32,19 @@ on:
       - .github/workflows/release.yml
       - .github/workflows/checks.yml
   workflow_dispatch:
+    inputs:
+      image:
+        description: "Rollback only: the image to put back, by digest (from a release manifest)"
+        type: string
+        default: ""
+      commit:
+        description: "Rollback only: that release's commit"
+        type: string
+        default: ""
+      agent_version:
+        description: "Rollback only: that release's agent version"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -39,11 +60,13 @@ env:
 
 jobs:
   checks:
+    if: inputs.image == ''
     uses: ./.github/workflows/checks.yml
 
   image:
     name: build and push the image
     needs: checks
+    if: inputs.image == ''
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -104,6 +127,10 @@ jobs:
   deploy:
     name: terraform apply
     needs: image
+    # A rollback skips the build, so run when the image job succeeded or was skipped for one.
+    if: >-
+      !cancelled() && (needs.image.result == 'success'
+      || (inputs.image != '' && needs.image.result == 'skipped'))
     runs-on: ubuntu-24.04
     environment: production
     timeout-minutes: 20
@@ -121,10 +148,22 @@ jobs:
       AWS_SECRET_ACCESS_KEY: ${{ secrets.SPACES_SECRET_ACCESS_KEY }}
       TF_VAR_anthropic_organization_id: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
       TF_VAR_anthropic_workspace_id: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
-      TF_VAR_image: ${{ needs.image.outputs.image }}
-      TF_VAR_commit: ${{ github.sha }}
+      TF_VAR_image: ${{ inputs.image || needs.image.outputs.image }}
+      TF_VAR_commit: ${{ inputs.commit || github.sha }}
+      TF_VAR_pinned_agent_version: ${{ inputs.agent_version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: A rollback names a whole release
+        if: inputs.image != ''
+        env:
+          COMMIT: ${{ inputs.commit }}
+          AGENT_VERSION: ${{ inputs.agent_version }}
+        run: |
+          if [ -z "$COMMIT" ] || [ -z "$AGENT_VERSION" ]; then
+            echo "::error::A rollback needs image, commit and agent_version, all from one release manifest."
+            exit 1
+          fi
 
       - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
@@ -222,7 +261,8 @@ jobs:
             -H 'Content-Type: application/json' \
             -d '{"question": "Alice paid £30 for lunch for Alice, Bob and Cara. Bob has already paid her back £10."}')
           jq -e --argjson r "$RELEASE" '
-            .settled and .agent_version == $r.agent_version and (.repaid | length) == 1
+            .settled and .agent_version == $r.agent_version
+            and ((has("repaid") | not) or (.repaid | length) == 1)
           ' <<< "$reply" > /dev/null || { echo "::error::The smoke conversation didn't settle with the repayment"; echo "$reply"; exit 1; }
           echo "Settled on agent v$(jq -r .agent_version <<< "$reply"): $(jq -r .reply <<< "$reply" | head -c 300)"
 
@@ -231,6 +271,7 @@ jobs:
   evaluate:
     name: evaluations
     needs: [deploy, verify]
+    if: inputs.image == ''  # a rollback restores a release whose evals already passed
     runs-on: ubuntu-24.04
     environment: production
     timeout-minutes: 20

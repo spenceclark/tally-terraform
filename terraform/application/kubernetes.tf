@@ -33,6 +33,13 @@ resource "kubernetes_deployment_v1" "tally" {
     labels    = local.labels
   }
 
+  lifecycle {
+    precondition {
+      condition     = local.deployed_agent_version <= anthropic_beta_agent.tally.version
+      error_message = "pinned_agent_version is newer than any version the agent has."
+    }
+  }
+
   # Wait for the new pods to be ready. If they never are, the apply fails here, after the agent
   # has already been updated: Terraform orders the two platforms, it can't roll one back.
   wait_for_rollout = true
@@ -65,7 +72,7 @@ resource "kubernetes_deployment_v1" "tally" {
     template {
       metadata {
         labels = merge(local.labels, {
-          "tally/agent-version" = tostring(anthropic_beta_agent.tally.version)
+          "tally/agent-version" = tostring(local.deployed_agent_version)
         })
         annotations = {
           # Pods restart when the secrets are re-sent; the secret itself has no checksum to watch.
@@ -104,7 +111,7 @@ resource "kubernetes_deployment_v1" "tally" {
           }
           env {
             name  = "TALLY_AGENT_VERSION"
-            value = tostring(anthropic_beta_agent.tally.version)
+            value = tostring(local.deployed_agent_version)
           }
           env {
             name  = "TALLY_ENVIRONMENT_ID"
