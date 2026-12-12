@@ -1,10 +1,11 @@
-# TerraFormTally
+# Terraform and Tally
 
 Tally, the bill splitter, released to two platforms from one commit: the agent to Claude Managed
 Agents and the web app to Kubernetes, both with Terraform and GitHub Actions. Written for
-the article "One Commit, Two Platforms".
+the article ["One Commit, Two Platforms"](https://spencerclark.dev/blog/one-commit-two-platforms/).
 
 Built from two earlier versions:
+
 - [Tally](https://github.com/spenceclark/Tally): the self-hosted original. The chat page and
   API come from here.
 - [Tally on Claude Managed Agents](https://github.com/spenceclark/cma-tallky): the session client,
